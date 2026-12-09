@@ -33,6 +33,11 @@ test.describe('Portfolio Terminal E2E', () => {
 
     await page.goto('/');
 
+    // Work in progress modal appears on entry and can be dismissed
+    await expect(page.locator('#wip-modal')).toBeVisible();
+    await page.locator('#close-wip-btn').click();
+    await expect(page.locator('#wip-modal')).toBeHidden();
+
     // Profile, LinkedIn, and terminal hidden by default
     await expect(page.getByRole('heading', { name: 'Francisco Valentin Recalde' })).toBeVisible();
     await expect(page.locator(`a[href="${LINKEDIN_URL}"]`).first()).toBeVisible();

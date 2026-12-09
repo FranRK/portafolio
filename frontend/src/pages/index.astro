@@ -308,6 +308,33 @@ import '../styles/portfolio.css';
 					/>
 				</form>
 			</aside>
+
+			<div
+				id="wip-modal"
+				class="wip-backdrop"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="wip-title"
+			>
+				<div class="wip-modal">
+					<div class="tui-frame-bar">
+						<span class="tui-frame-title">┌─ NOTICE :: WORK IN PROGRESS</span>
+						<span class="wip-badge">[ WIP ]</span>
+					</div>
+					<div class="wip-body">
+						<h2 id="wip-title" class="wip-title">Sitio en construcción</h2>
+						<p class="wip-copy">
+							Este portafolio está en desarrollo activo: sigo sumando proyectos, secciones y
+							mejoras. Podés recorrer lo que ya está publicado o abrir la consola interactiva.
+						</p>
+						<div class="wip-actions">
+							<button type="button" id="close-wip-btn" class="tui-btn tui-btn-primary">
+								[ continuar al sitio ]
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
 		</div>
 
 		<script>

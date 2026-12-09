@@ -157,6 +157,8 @@ export function initPortfolio(): void {
 	const visualFeedback = document.getElementById('visual-feedback');
 
 	const terminalPanel = document.getElementById('terminal-panel');
+	const wipModal = document.getElementById('wip-modal');
+	const closeWipBtn = document.getElementById('close-wip-btn') as HTMLButtonElement | null;
 	const toggleTerminalBtn = document.getElementById(
 		'toggle-terminal-btn'
 	) as HTMLButtonElement | null;
@@ -641,11 +643,28 @@ export function initPortfolio(): void {
 		void loadShowcaseProjects();
 	});
 
+	function closeWipModal(): void {
+		if (!wipModal) return;
+		wipModal.hidden = true;
+	}
+
+	closeWipBtn?.addEventListener('click', closeWipModal);
+	wipModal?.addEventListener('click', (event: MouseEvent) => {
+		if (event.target === wipModal) {
+			closeWipModal();
+		}
+	});
+
 	toggleTerminalBtn?.addEventListener('click', toggleTerminal);
 	openTerminalHeroBtn?.addEventListener('click', openTerminal);
 	closeTerminalBtn?.addEventListener('click', closeTerminal);
 
 	document.addEventListener('keydown', (event: KeyboardEvent) => {
+		if (event.key === 'Escape' && wipModal && !wipModal.hidden) {
+			closeWipModal();
+			return;
+		}
+
 		if (event.key === 'Escape' && terminalPanel && !terminalPanel.hidden) {
 			closeTerminal();
 			return;
