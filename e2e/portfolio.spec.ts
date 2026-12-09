@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/francisco-valentin-recalde-9622133a5/';
 
 test.describe('Portfolio Terminal E2E', () => {
-  test('loads hybrid UI cleanly, verifies LinkedIn & health, loads GitHub projects, and submits contact form', async ({
+  test('loads TUI cleanly with terminal hidden by default, opens optional shell, queries projects, and submits contact form', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -33,11 +33,12 @@ test.describe('Portfolio Terminal E2E', () => {
 
     await page.goto('/');
 
-    // Profile & LinkedIn visibility
+    // Profile, LinkedIn, and terminal hidden by default
     await expect(page.getByRole('heading', { name: 'Francisco Valentin Recalde' })).toBeVisible();
     await expect(page.locator(`a[href="${LINKEDIN_URL}"]`).first()).toBeVisible();
+    await expect(page.locator('#terminal-panel')).toBeHidden();
 
-    // Live /api/health status bar check
+    // Live /api/health status check
     const healthResponse = await healthResponsePromise;
     expect(healthResponse.status()).toBe(200);
     const healthJson = (await healthResponse.json()) as { status: string; service: string };
@@ -66,7 +67,11 @@ test.describe('Portfolio Terminal E2E', () => {
       );
     }
 
-    // Trigger "projects" via command button in terminal panel and verify /api/github output
+    // Open optional terminal drawer via topbar toggle button
+    await page.locator('#toggle-terminal-btn').click();
+    await expect(page.locator('#terminal-panel')).toBeVisible();
+
+    // Trigger "projects" via command button in terminal drawer
     const terminalGithubPromise = page.waitForResponse(
       (res) => res.url().includes('/api/github') && res.request().method() === 'GET'
     );
@@ -93,7 +98,7 @@ test.describe('Portfolio Terminal E2E', () => {
       await expect(page.locator('#terminal-output')).toContainText('Error al consultar GitHub:');
     }
 
-    // Trigger "contact" by typing in the terminal input and submit a valid POST /api/contact
+    // Trigger "contact" by typing in the terminal input and submit POST /api/contact
     const commandInput = page.locator('#command-input');
     await commandInput.fill('contact');
     await commandInput.press('Enter');
@@ -115,6 +120,10 @@ test.describe('Portfolio Terminal E2E', () => {
     const contactJson = (await contactResponse.json()) as { ok: boolean };
     expect(contactJson).toEqual({ ok: true });
     await expect(contactForm).toContainText('Mensaje enviado correctamente.');
+
+    // Close terminal drawer
+    await page.locator('#close-terminal-btn').click();
+    await expect(page.locator('#terminal-panel')).toBeHidden();
 
     const unexpectedConsoleErrors = githubRateLimited
       ? consoleErrors.filter((msg) => !msg.includes('status of 502'))

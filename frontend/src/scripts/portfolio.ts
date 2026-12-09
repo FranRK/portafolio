@@ -43,6 +43,12 @@ function isSafeExternalUrl(url: string): boolean {
 	return url.startsWith('https://') || url.startsWith('http://');
 }
 
+function isEditableTarget(target: EventTarget | null): boolean {
+	if (!(target instanceof HTMLElement)) return false;
+	const tag = target.tagName;
+	return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
+}
+
 async function fetchGithubRepos(userArg?: string): Promise<GithubRepo[]> {
 	const query = userArg ? `?user=${encodeURIComponent(userArg)}` : '';
 	const response = await fetch(`/api/github${query}`);
@@ -150,6 +156,17 @@ export function initPortfolio(): void {
 	const visualSubmit = document.getElementById('visual-submit') as HTMLButtonElement | null;
 	const visualFeedback = document.getElementById('visual-feedback');
 
+	const terminalPanel = document.getElementById('terminal-panel');
+	const toggleTerminalBtn = document.getElementById(
+		'toggle-terminal-btn'
+	) as HTMLButtonElement | null;
+	const openTerminalHeroBtn = document.getElementById(
+		'open-terminal-hero-btn'
+	) as HTMLButtonElement | null;
+	const closeTerminalBtn = document.getElementById(
+		'close-terminal-btn'
+	) as HTMLButtonElement | null;
+
 	const terminalOutput = document.getElementById('terminal-output');
 	const promptForm = document.getElementById('prompt-form');
 	const commandInput = document.getElementById('command-input') as HTMLInputElement | null;
@@ -161,6 +178,31 @@ export function initPortfolio(): void {
 	function scrollToBottom(): void {
 		if (terminalOutput) {
 			terminalOutput.scrollTop = terminalOutput.scrollHeight;
+		}
+	}
+
+	function openTerminal(): void {
+		if (!terminalPanel) return;
+		terminalPanel.hidden = false;
+		toggleTerminalBtn?.setAttribute('aria-expanded', 'true');
+		toggleTerminalBtn?.classList.add('is-active');
+		scrollToBottom();
+		commandInput?.focus();
+	}
+
+	function closeTerminal(): void {
+		if (!terminalPanel) return;
+		terminalPanel.hidden = true;
+		toggleTerminalBtn?.setAttribute('aria-expanded', 'false');
+		toggleTerminalBtn?.classList.remove('is-active');
+	}
+
+	function toggleTerminal(): void {
+		if (!terminalPanel) return;
+		if (terminalPanel.hidden) {
+			openTerminal();
+		} else {
+			closeTerminal();
 		}
 	}
 
@@ -219,7 +261,7 @@ export function initPortfolio(): void {
 				const titleLink = createSafeLink(repo.html_url, repo.name, 'project-title');
 				const extTag = document.createElement('span');
 				extTag.className = 'project-ext';
-				extTag.textContent = 'GitHub ↗';
+				extTag.textContent = '[↗]';
 
 				top.append(titleLink, extTag);
 
@@ -233,7 +275,7 @@ export function initPortfolio(): void {
 				if (repo.language) {
 					const lang = document.createElement('span');
 					lang.className = 'project-lang';
-					lang.textContent = repo.language;
+					lang.textContent = `[${repo.language}]`;
 					meta.appendChild(lang);
 				}
 
@@ -322,7 +364,7 @@ export function initPortfolio(): void {
 		}
 
 		container.appendChild(grid);
-		appendLine(container, 'Atajos: ↑/↓ historial · Tab autocompletar · Ctrl+L limpiar', 'muted');
+		appendLine(container, 'Atajos: ↑/↓ historial · Tab autocompletar · Ctrl+L limpiar · Esc cerrar', 'muted');
 	}
 
 	function renderAbout(container: HTMLElement): void {
@@ -483,7 +525,7 @@ export function initPortfolio(): void {
 		nameField.className = 'field';
 		const nameLabel = document.createElement('label');
 		nameLabel.htmlFor = `contact-name-${uid}`;
-		nameLabel.textContent = 'Nombre';
+		nameLabel.textContent = '> nombre';
 		const nameInput = document.createElement('input');
 		nameInput.id = `contact-name-${uid}`;
 		nameInput.type = 'text';
@@ -495,7 +537,7 @@ export function initPortfolio(): void {
 		emailField.className = 'field';
 		const emailLabel = document.createElement('label');
 		emailLabel.htmlFor = `contact-email-${uid}`;
-		emailLabel.textContent = 'Email';
+		emailLabel.textContent = '> email';
 		const emailInput = document.createElement('input');
 		emailInput.id = `contact-email-${uid}`;
 		emailInput.type = 'email';
@@ -507,7 +549,7 @@ export function initPortfolio(): void {
 		msgField.className = 'field';
 		const msgLabel = document.createElement('label');
 		msgLabel.htmlFor = `contact-msg-${uid}`;
-		msgLabel.textContent = 'Mensaje';
+		msgLabel.textContent = '> mensaje';
 		const msgInput = document.createElement('textarea');
 		msgInput.id = `contact-msg-${uid}`;
 		msgInput.rows = 3;
@@ -521,7 +563,7 @@ export function initPortfolio(): void {
 		const submitBtn = document.createElement('button');
 		submitBtn.type = 'submit';
 		submitBtn.className = 'submit-btn';
-		submitBtn.textContent = 'Enviar mensaje';
+		submitBtn.textContent = '[ enviar ]';
 
 		const feedback = document.createElement('span');
 		feedback.className = 'muted';
@@ -599,6 +641,30 @@ export function initPortfolio(): void {
 		void loadShowcaseProjects();
 	});
 
+	toggleTerminalBtn?.addEventListener('click', toggleTerminal);
+	openTerminalHeroBtn?.addEventListener('click', openTerminal);
+	closeTerminalBtn?.addEventListener('click', closeTerminal);
+
+	document.addEventListener('keydown', (event: KeyboardEvent) => {
+		if (event.key === 'Escape' && terminalPanel && !terminalPanel.hidden) {
+			closeTerminal();
+			return;
+		}
+
+		if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+			event.preventDefault();
+			toggleTerminal();
+			return;
+		}
+
+		if (event.key === '`' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+			if (!isEditableTarget(event.target)) {
+				event.preventDefault();
+				toggleTerminal();
+			}
+		}
+	});
+
 	for (const button of commandButtons) {
 		button.addEventListener('click', () => {
 			const cmd = button.dataset.cmd;
@@ -649,11 +715,6 @@ export function initPortfolio(): void {
 	function renderWelcome(): void {
 		const { body } = createEntry();
 		appendLine(body, `Consola interactiva de ${PROFILE.name}`, 'ok');
-		appendLine(
-			body,
-			'Navegá desde el panel visual o ejecutá comandos acá abajo.',
-			'muted'
-		);
 		renderHelp(body);
 	}
 
