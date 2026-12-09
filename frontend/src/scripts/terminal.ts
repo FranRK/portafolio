@@ -163,8 +163,8 @@ export function initTerminal(): TerminalController {
 		linksLine.style.marginTop = '8px';
 
 		linksLine.append(
-			createSafeLink(PROFILE.linkedinUrl, 'LinkedIn ↗'),
-			createSafeLink(PROFILE.githubUrl, `GitHub (${PROFILE.githubUser}) ↗`)
+			createSafeLink(PROFILE.linkedinUrl, 'LinkedIn'),
+			createSafeLink(PROFILE.githubUrl, `GitHub (${PROFILE.githubUser})`)
 		);
 
 		box.appendChild(linksLine);
@@ -297,7 +297,7 @@ export function initTerminal(): TerminalController {
 		nameField.className = 'field';
 		const nameLabel = document.createElement('label');
 		nameLabel.htmlFor = `contact-name-${uid}`;
-		nameLabel.textContent = '> nombre';
+		nameLabel.textContent = 'Nombre';
 		const nameInput = document.createElement('input');
 		nameInput.id = `contact-name-${uid}`;
 		nameInput.type = 'text';
@@ -309,7 +309,7 @@ export function initTerminal(): TerminalController {
 		emailField.className = 'field';
 		const emailLabel = document.createElement('label');
 		emailLabel.htmlFor = `contact-email-${uid}`;
-		emailLabel.textContent = '> email';
+		emailLabel.textContent = 'Email';
 		const emailInput = document.createElement('input');
 		emailInput.id = `contact-email-${uid}`;
 		emailInput.type = 'email';
@@ -321,7 +321,7 @@ export function initTerminal(): TerminalController {
 		msgField.className = 'field';
 		const msgLabel = document.createElement('label');
 		msgLabel.htmlFor = `contact-msg-${uid}`;
-		msgLabel.textContent = '> mensaje';
+		msgLabel.textContent = 'Mensaje';
 		const msgInput = document.createElement('textarea');
 		msgInput.id = `contact-msg-${uid}`;
 		msgInput.rows = 3;
@@ -335,7 +335,7 @@ export function initTerminal(): TerminalController {
 		const submitBtn = document.createElement('button');
 		submitBtn.type = 'submit';
 		submitBtn.className = 'submit-btn';
-		submitBtn.textContent = '[ enviar ]';
+		submitBtn.textContent = 'Enviar mensaje';
 
 		const feedback = document.createElement('span');
 		feedback.className = 'muted';

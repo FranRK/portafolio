@@ -2,23 +2,19 @@
 import { PROFILE } from '../data/profile';
 ---
 
-<section id="stack" class="tui-frame">
-	<div class="tui-frame-bar">
-		<span class="tui-frame-title">┌─ 03 / STACK</span>
-		<span class="tui-frame-meta">cat stack.toml</span>
+<section id="stack" class="term-section">
+	<div class="section-bar">
+		<h2 class="section-path">~/stack</h2>
+		<span class="section-hint">herramientas y entorno</span>
 	</div>
-	<div class="tui-frame-body">
-		<div class="stack-cards">
-			{
-				PROFILE.stackGroups.map((group) => (
-					<article class="stack-card">
-						<h2 class="stack-card-title">{group.title}</h2>
-						<ul class="stack-card-list">
-							{group.items.map((item) => <li>{item}</li>)}
-						</ul>
-					</article>
-				))
-			}
-		</div>
+	<div class="stack-list">
+		{
+			PROFILE.stackGroups.map((group) => (
+				<div class="stack-row">
+					<span class="stack-key">{group.title}</span>
+					<span class="stack-values">{group.items.join(', ')}</span>
+				</div>
+			))
+		}
 	</div>
 </section>

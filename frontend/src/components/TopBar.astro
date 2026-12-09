@@ -5,47 +5,37 @@ import { PROFILE } from '../data/profile';
 <header class="topbar">
 	<div class="topbar-left">
 		<a href="#sobre-mi" class="brand-handle">
-			<span class="brand-slot">[0]</span>
-			<span>{PROFILE.shortHandle}@portfolio:~</span>
+			<span>{PROFILE.shortHandle}@portafolio:</span><span class="brand-path">~</span>
 		</a>
+		<span class="topbar-sep" aria-hidden="true">|</span>
 		<nav class="topbar-nav" aria-label="Secciones">
-			<a href="#sobre-mi" class="nav-link">[1] about</a>
-			<a href="#proyectos" class="nav-link">[2] projects</a>
-			<a href="#stack" class="nav-link">[3] stack</a>
-			<a href="#contacto" class="nav-link">[4] contact</a>
+			<a href="#sobre-mi" class="nav-link">sobre-mi</a>
+			<a href="#proyectos" class="nav-link">proyectos</a>
+			<a href="#stack" class="nav-link">stack</a>
+			<a href="#contacto" class="nav-link">contacto</a>
 		</nav>
 	</div>
 
 	<div class="topbar-right">
-		<a
-			href={PROFILE.linkedinUrl}
-			target="_blank"
-			rel="noopener noreferrer"
-			class="tui-btn tui-btn-cyan"
-		>
-			[ ↗ LinkedIn ]
+		<a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" class="nav-link">
+			LinkedIn
 		</a>
-		<a
-			href={PROFILE.githubUrl}
-			target="_blank"
-			rel="noopener noreferrer"
-			class="tui-btn"
-		>
-			[ ↗ GitHub ]
+		<a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" class="nav-link">
+			GitHub
 		</a>
 		<button
 			type="button"
 			id="toggle-terminal-btn"
-			class="tui-btn tui-btn-primary shell-toggle-btn"
+			class="term-action term-action-accent shell-toggle-btn"
 			aria-expanded="false"
 			aria-controls="terminal-panel"
-			title="Abrir o cerrar consola interactiva (atajo: `)"
+			title="Abrir o cerrar la consola interactiva (tecla `)"
 		>
-			[ &gt;_ shell ]
+			Consola
 		</button>
 		<div class="health-readout" title="Estado del backend en vivo">
 			<span id="health-dot" class="health-dot is-checking" aria-hidden="true"></span>
-			<span id="health-text" class="health-text">checking /api/health...</span>
+			<span id="health-text" class="health-text">comprobando /api/health</span>
 		</div>
 	</div>
 </header>

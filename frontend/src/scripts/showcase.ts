@@ -44,52 +44,46 @@ export async function loadShowcaseProjects(refreshBtn: HTMLButtonElement | null)
 			return;
 		}
 
-		const grid = document.createElement('div');
-		grid.className = 'projects-grid';
+		const table = document.createElement('div');
+		table.className = 'projects-table';
+
+		const head = document.createElement('div');
+		head.className = 'projects-head';
+		for (const label of ['repositorio', 'descripción', 'lenguaje', 'stats', 'actualizado']) {
+			const cell = document.createElement('span');
+			cell.textContent = label;
+			if (label === 'actualizado') cell.style.textAlign = 'right';
+			head.appendChild(cell);
+		}
+		table.appendChild(head);
 
 		for (const repo of repos) {
-			const card = document.createElement('article');
-			card.className = 'project-card';
-
-			const top = document.createElement('div');
-			top.className = 'project-card-top';
+			const row = document.createElement('article');
+			row.className = 'project-card';
 
 			const titleLink = createSafeLink(repo.html_url, repo.name, 'project-title');
-			const extTag = document.createElement('span');
-			extTag.className = 'project-ext';
-			extTag.textContent = '[↗]';
-
-			top.append(titleLink, extTag);
 
 			const desc = document.createElement('p');
 			desc.className = 'project-desc';
-			desc.textContent = repo.description ?? 'Repositorio público sin descripción.';
+			desc.textContent = repo.description ?? 'Sin descripción';
 
-			const meta = document.createElement('div');
-			meta.className = 'project-meta';
+			const lang = document.createElement('span');
+			lang.className = 'project-lang';
+			lang.textContent = repo.language ?? '—';
 
-			if (repo.language) {
-				const lang = document.createElement('span');
-				lang.className = 'project-lang';
-				lang.textContent = `[${repo.language}]`;
-				meta.appendChild(lang);
-			}
-
-			const stars = document.createElement('span');
-			stars.textContent = `★ ${repo.stargazers_count}`;
-
-			const forks = document.createElement('span');
-			forks.textContent = `⑂ ${repo.forks_count}`;
+			const stats = document.createElement('span');
+			stats.className = 'project-stats';
+			stats.textContent = `★ ${repo.stargazers_count}  ⑂ ${repo.forks_count}`;
 
 			const updated = document.createElement('span');
-			updated.textContent = `upd ${repo.updated_at.slice(0, 10)}`;
+			updated.className = 'project-date';
+			updated.textContent = repo.updated_at.slice(0, 10);
 
-			meta.append(stars, forks, updated);
-			card.append(top, desc, meta);
-			grid.appendChild(card);
+			row.append(titleLink, desc, lang, stats, updated);
+			table.appendChild(row);
 		}
 
-		projectsShowcase.appendChild(grid);
+		projectsShowcase.appendChild(table);
 	} catch (error) {
 		const message = error instanceof Error ? error.message : 'Error desconocido';
 		projectsShowcase.replaceChildren();

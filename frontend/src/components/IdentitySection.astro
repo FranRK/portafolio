@@ -2,13 +2,15 @@
 import { PROFILE } from '../data/profile';
 ---
 
-<section id="sobre-mi" class="tui-frame">
-	<div class="tui-frame-bar">
-		<span class="tui-frame-title">┌─ 01 / IDENTITY</span>
-		<span class="tui-frame-meta">whoami · perfil</span>
+<section id="sobre-mi" class="term-section">
+	<div class="hero-prompt">
+		<span class="hero-prompt-user">{PROFILE.shortHandle}@portafolio:~$</span>
+		<span>whoami</span>
+		<span class="cursor-block" aria-hidden="true"></span>
 	</div>
-	<div class="tui-frame-body identity-grid">
-		<div class="identity-intro">
+
+	<div class="identity-layout">
+		<div class="identity-copy">
 			<h1 class="hero-name">{PROFILE.name}</h1>
 			<p class="hero-role">{PROFILE.role}</p>
 			<div class="hero-bio">
@@ -19,53 +21,53 @@ import { PROFILE } from '../data/profile';
 					href={PROFILE.linkedinUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="tui-btn tui-btn-cyan"
+					class="term-action term-action-accent"
 				>
-					[ ↗ LinkedIn ]
+					LinkedIn
 				</a>
 				<a
 					href={PROFILE.githubUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="tui-btn"
+					class="term-action"
 				>
-					[ ↗ GitHub ({PROFILE.githubUser}) ]
+					GitHub ({PROFILE.githubUser})
 				</a>
-				<a href="#contacto" class="tui-btn">[ contacto ]</a>
-				<button type="button" id="open-terminal-hero-btn" class="tui-btn tui-btn-primary">
-					[ &gt;_ consola ]
+				<a href="#contacto" class="term-action">Contacto</a>
+				<button type="button" id="open-terminal-hero-btn" class="term-action">
+					Abrir consola
 				</button>
 			</div>
 		</div>
 
-		<div class="specs-table" aria-label="Resumen técnico">
-			<div class="spec-row">
-				<span class="spec-key">USER</span>
-				<span class="spec-val">{PROFILE.name}</span>
+		<div class="meta-table" aria-label="Datos principales">
+			<div class="meta-row">
+				<span class="meta-key">usuario</span>
+				<span class="meta-val">{PROFILE.name}</span>
 			</div>
-			<div class="spec-row">
-				<span class="spec-key">CARRERA</span>
-				<span class="spec-val">{PROFILE.role}</span>
+			<div class="meta-row">
+				<span class="meta-key">carrera</span>
+				<span class="meta-val">{PROFILE.role}</span>
 			</div>
-			<div class="spec-row">
-				<span class="spec-key">GITHUB</span>
-				<span class="spec-val">
-					<a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
-						github.com/{PROFILE.githubUser} ↗
-					</a>
-				</span>
-			</div>
-			<div class="spec-row">
-				<span class="spec-key">LINKEDIN</span>
-				<span class="spec-val">
+			<div class="meta-row">
+				<span class="meta-key">linkedin</span>
+				<span class="meta-val">
 					<a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">
-						in/francisco-valentin-recalde ↗
+						linkedin.com/in/francisco-valentin-recalde-9622133a5
 					</a>
 				</span>
 			</div>
-			<div class="spec-row">
-				<span class="spec-key">RUNTIME</span>
-				<span class="spec-val">Rust / Axum + Astro static</span>
+			<div class="meta-row">
+				<span class="meta-key">github</span>
+				<span class="meta-val">
+					<a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
+						github.com/{PROFILE.githubUser}
+					</a>
+				</span>
+			</div>
+			<div class="meta-row">
+				<span class="meta-key">entorno</span>
+				<span class="meta-val">Rust / Axum + Astro estático</span>
 			</div>
 		</div>
 	</div>

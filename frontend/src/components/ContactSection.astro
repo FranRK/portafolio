@@ -2,51 +2,45 @@
 import { PROFILE } from '../data/profile';
 ---
 
-<section id="contacto" class="tui-frame">
-	<div class="tui-frame-bar">
-		<span class="tui-frame-title">┌─ 04 / CONTACT</span>
-		<span class="tui-frame-meta">POST /api/contact</span>
+<section id="contacto" class="term-section">
+	<div class="section-bar">
+		<h2 class="section-path">~/contacto</h2>
+		<span class="section-hint">POST /api/contact</span>
 	</div>
-	<div class="tui-frame-body contact-layout">
-		<div class="contact-links-card">
-			<h2 class="contact-links-title">Canales directos</h2>
-			<p class="contact-links-copy">
-				Podés contactarme por LinkedIn, ver mi actividad en GitHub o enviar un mensaje directo
-				desde el formulario.
+
+	<div class="contact-layout">
+		<div class="contact-channels">
+			<p class="contact-copy">
+				Podés escribirme por LinkedIn, revisar mis repositorios en GitHub o mandar un mensaje
+				directo desde el formulario.
 			</p>
-			<div class="channel-list">
-				<div class="channel-row">
-					<span class="channel-label">LINKEDIN</span>
-					<a
-						href={PROFILE.linkedinUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="channel-url"
-					>
-						{PROFILE.linkedinUrl}
-					</a>
+			<div class="meta-table">
+				<div class="meta-row">
+					<span class="meta-key">linkedin</span>
+					<span class="meta-val">
+						<a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">
+							{PROFILE.linkedinUrl}
+						</a>
+					</span>
 				</div>
-				<div class="channel-row">
-					<span class="channel-label">GITHUB</span>
-					<a
-						href={PROFILE.githubUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="channel-url"
-					>
-						{PROFILE.githubUrl}
-					</a>
+				<div class="meta-row">
+					<span class="meta-key">github</span>
+					<span class="meta-val">
+						<a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
+							{PROFILE.githubUrl}
+						</a>
+					</span>
 				</div>
 			</div>
 		</div>
 
 		<form id="visual-contact-form" class="visual-contact-form">
 			<div class="field">
-				<label for="visual-name">&gt; nombre</label>
+				<label for="visual-name">Nombre</label>
 				<input id="visual-name" type="text" name="name" required placeholder="Tu nombre" />
 			</div>
 			<div class="field">
-				<label for="visual-email">&gt; email</label>
+				<label for="visual-email">Email</label>
 				<input
 					id="visual-email"
 					type="email"
@@ -56,17 +50,17 @@ import { PROFILE } from '../data/profile';
 				/>
 			</div>
 			<div class="field">
-				<label for="visual-message">&gt; mensaje</label>
+				<label for="visual-message">Mensaje</label>
 				<textarea
 					id="visual-message"
 					name="message"
 					rows={3}
 					required
-					placeholder="Contame sobre tu proyecto, propuesta o consulta..."
+					placeholder="Contame sobre tu proyecto, propuesta o consulta"
 				></textarea>
 			</div>
 			<div class="form-actions">
-				<button type="submit" id="visual-submit" class="submit-btn">[ enviar ]</button>
+				<button type="submit" id="visual-submit" class="submit-btn">Enviar mensaje</button>
 				<span id="visual-feedback" class="muted"></span>
 			</div>
 		</form>
