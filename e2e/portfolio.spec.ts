@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/francisco-valentin-recalde-9622133a5/';
 
 test.describe('Portfolio Terminal E2E', () => {
-  test('loads TUI cleanly with terminal hidden by default, opens optional shell, queries projects, and submits contact form', async ({
+  test('loads curated projects, opens dedicated project page, toggles optional shell, and submits contact form', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -27,9 +27,6 @@ test.describe('Portfolio Terminal E2E', () => {
     const healthResponsePromise = page.waitForResponse(
       (res) => res.url().includes('/api/health') && res.request().method() === 'GET'
     );
-    const initialGithubPromise = page.waitForResponse(
-      (res) => res.url().includes('/api/github') && res.request().method() === 'GET'
-    );
 
     await page.goto('/');
 
@@ -52,31 +49,23 @@ test.describe('Portfolio Terminal E2E', () => {
     await expect(page.locator('#health-dot')).toHaveClass(/is-online/);
     await expect(page.locator('#health-text')).toContainText('OK · portfolio-backend');
 
-    // Showcase auto-loaded GitHub projects
-    const initialGithubResponse = await initialGithubPromise;
-    let githubRateLimited = false;
-    if (initialGithubResponse.status() === 200) {
-      const repos = (await initialGithubResponse.json()) as Array<{ name: string }>;
-      expect(Array.isArray(repos)).toBe(true);
-      if (repos.length > 0) {
-        await expect(page.locator('#projects-showcase .project-card')).toHaveCount(repos.length);
-      } else {
-        await expect(page.locator('#projects-showcase')).toContainText(
-          'No se encontraron repositorios públicos.'
-        );
-      }
-    } else {
-      githubRateLimited = true;
-      await expect(page.locator('#projects-showcase')).toContainText(
-        'No se pudieron cargar los proyectos:'
-      );
-    }
+    // Curated projects showcase renders selected projects
+    await expect(page.locator('#projects-showcase .project-card')).toHaveCount(5);
+    await expect(page.locator('#projects-showcase')).toContainText('MarioBros-UNS');
+    await expect(page.locator('#projects-showcase')).toContainText('Proyecto de Arquitectura');
+
+    // Open and close optional terminal drawer via center hero button
+    await page.locator('#open-terminal-hero-btn').click();
+    await expect(page.locator('#terminal-panel')).toBeVisible();
+    await page.locator('#open-terminal-hero-btn').click();
+    await expect(page.locator('#terminal-panel')).toBeHidden();
 
     // Open optional terminal drawer via topbar toggle button
     await page.locator('#toggle-terminal-btn').click();
     await expect(page.locator('#terminal-panel')).toBeVisible();
 
-    // Trigger "projects" via command button in terminal drawer
+    // Trigger "projects" via command button in terminal drawer (/api/github live)
+    let githubRateLimited = false;
     const terminalGithubPromise = page.waitForResponse(
       (res) => res.url().includes('/api/github') && res.request().method() === 'GET'
     );
@@ -129,6 +118,14 @@ test.describe('Portfolio Terminal E2E', () => {
     // Close terminal drawer
     await page.locator('#close-terminal-btn').click();
     await expect(page.locator('#terminal-panel')).toBeHidden();
+
+    // Navigate to dedicated project detail page and return
+    await page.locator('#projects-showcase a[href="/proyectos/portafolio"]').first().click();
+    await expect(page).toHaveURL(/\/proyectos\/portafolio\/?$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'portafolio' })).toBeVisible();
+    await expect(page.locator('#health-text')).toContainText('OK · portfolio-backend');
+    await page.getByRole('link', { name: '← Volver a proyectos' }).click();
+    await expect(page).toHaveURL(/\/#proyectos$/);
 
     const unexpectedConsoleErrors = githubRateLimited
       ? consoleErrors.filter((msg) => !msg.includes('status of 502'))

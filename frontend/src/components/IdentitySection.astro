@@ -2,26 +2,34 @@
 import { PROFILE } from '../data/profile';
 ---
 
-<section id="sobre-mi" class="term-section">
-	<div class="hero-prompt">
-		<span class="hero-prompt-user">{PROFILE.shortHandle}@portafolio:~$</span>
+<section id="sobre-mi" class="flex w-full flex-col gap-3">
+	<div class="flex items-center gap-2 text-[13px] text-dracula-dim">
+		<span class="font-semibold text-dracula-purple">{PROFILE.shortHandle}@portafolio:~$</span>
 		<span>whoami</span>
 		<span class="cursor-block" aria-hidden="true"></span>
 	</div>
 
-	<div class="identity-layout">
-		<div class="identity-copy">
-			<h1 class="hero-name">{PROFILE.name}</h1>
-			<p class="hero-role">{PROFILE.role}</p>
-			<div class="hero-bio">
-				{PROFILE.bio.map((paragraph) => <p>{paragraph}</p>)}
+	<div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.8fr)]">
+		<div class="flex flex-col gap-2.5">
+			<h1 class="m-0 text-[clamp(24px,2.8vw,34px)] leading-tight font-bold tracking-tight text-dracula-ink">
+				{PROFILE.name}
+			</h1>
+			<p class="m-0 text-[15px] font-medium text-dracula-pink">{PROFILE.role}</p>
+			<div class="flex max-w-[66ch] flex-col gap-1.5 text-[13px] text-dracula-soft">
+				{PROFILE.bio.map((paragraph) => <p class="m-0">{paragraph}</p>)}
 			</div>
-			<div class="hero-actions">
+			<div class="mt-1 flex flex-wrap gap-2">
+				<a
+					href="#proyectos"
+					class="inline-flex items-center gap-1.5 border border-dracula-purple bg-transparent px-2.5 py-1 text-[13px] font-medium text-dracula-purple hover:bg-dracula-purple hover:text-dracula-bar hover:no-underline"
+				>
+					Ver proyectos
+				</a>
 				<a
 					href={PROFILE.linkedinUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="term-action term-action-accent"
+					class="inline-flex items-center gap-1.5 border border-dracula-comment bg-transparent px-2.5 py-1 text-[13px] font-medium text-dracula-ink hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple hover:no-underline"
 				>
 					LinkedIn
 				</a>
@@ -29,45 +37,49 @@ import { PROFILE } from '../data/profile';
 					href={PROFILE.githubUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="term-action"
+					class="inline-flex items-center gap-1.5 border border-dracula-comment bg-transparent px-2.5 py-1 text-[13px] font-medium text-dracula-ink hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple hover:no-underline"
 				>
 					GitHub ({PROFILE.githubUser})
 				</a>
-				<a href="#contacto" class="term-action">Contacto</a>
-				<button type="button" id="open-terminal-hero-btn" class="term-action">
+				<button
+					type="button"
+					id="open-terminal-hero-btn"
+					class="inline-flex cursor-pointer items-center gap-1.5 border border-dracula-comment bg-transparent px-2.5 py-1 font-mono text-[13px] font-medium text-dracula-ink hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple"
+					aria-expanded="false"
+					aria-controls="terminal-panel"
+				>
 					Abrir consola
 				</button>
 			</div>
 		</div>
 
-		<div class="meta-table" aria-label="Datos principales">
-			<div class="meta-row">
-				<span class="meta-key">usuario</span>
-				<span class="meta-val">{PROFILE.name}</span>
+		<div
+			class="flex flex-col border border-dracula-rule bg-dracula-surface px-3.5 py-0.5 text-[13px]"
+			aria-label="Datos principales"
+		>
+			<div class="grid grid-cols-1 gap-0.5 border-b border-dracula-rule py-1.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
+				<span class="text-dracula-yellow">carrera</span>
+				<span class="break-words text-dracula-soft">{PROFILE.role}</span>
 			</div>
-			<div class="meta-row">
-				<span class="meta-key">carrera</span>
-				<span class="meta-val">{PROFILE.role}</span>
-			</div>
-			<div class="meta-row">
-				<span class="meta-key">linkedin</span>
-				<span class="meta-val">
+			<div class="grid grid-cols-1 gap-0.5 border-b border-dracula-rule py-1.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
+				<span class="text-dracula-yellow">linkedin</span>
+				<span class="break-words text-dracula-soft">
 					<a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">
-						linkedin.com/in/francisco-valentin-recalde-9622133a5
+						in/francisco-valentin-recalde
 					</a>
 				</span>
 			</div>
-			<div class="meta-row">
-				<span class="meta-key">github</span>
-				<span class="meta-val">
+			<div class="grid grid-cols-1 gap-0.5 border-b border-dracula-rule py-1.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
+				<span class="text-dracula-yellow">github</span>
+				<span class="break-words text-dracula-soft">
 					<a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
 						github.com/{PROFILE.githubUser}
 					</a>
 				</span>
 			</div>
-			<div class="meta-row">
-				<span class="meta-key">entorno</span>
-				<span class="meta-val">Rust / Axum + Astro estático</span>
+			<div class="grid grid-cols-1 gap-0.5 py-1.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
+				<span class="text-dracula-yellow">entorno</span>
+				<span class="break-words text-dracula-soft">Rust / Axum + Astro</span>
 			</div>
 		</div>
 	</div>

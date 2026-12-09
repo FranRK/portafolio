@@ -1,5 +1,5 @@
 import { attachContactHandler } from './contactForm';
-import { loadShowcaseProjects, refreshHealth } from './showcase';
+import { refreshHealth } from './showcase';
 import { initTerminal } from './terminal';
 
 function initWipModal(): { isOpen: () => boolean; close: () => void } {
@@ -56,16 +56,7 @@ export function initPortfolio(): void {
 		);
 	}
 
-	const refreshProjectsBtn = document.getElementById(
-		'refresh-projects-btn'
-	) as HTMLButtonElement | null;
-
-	refreshProjectsBtn?.addEventListener('click', () => {
-		void loadShowcaseProjects(refreshProjectsBtn);
-	});
-
 	void refreshHealth();
-	void loadShowcaseProjects(refreshProjectsBtn);
 	window.setInterval(() => {
 		void refreshHealth();
 	}, 30000);

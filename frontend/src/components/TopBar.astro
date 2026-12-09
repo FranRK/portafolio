@@ -2,40 +2,63 @@
 import { PROFILE } from '../data/profile';
 ---
 
-<header class="topbar">
-	<div class="topbar-left">
-		<a href="#sobre-mi" class="brand-handle">
-			<span>{PROFILE.shortHandle}@portafolio:</span><span class="brand-path">~</span>
+<header
+	class="sticky top-0 z-25 flex w-full flex-wrap items-center justify-between gap-4 border-b border-dracula-rule bg-dracula-bar px-4 py-2.5 text-[13px] sm:px-8 md:px-11"
+>
+	<div class="flex flex-wrap items-center gap-3.5">
+		<a
+			href="/#sobre-mi"
+			class="font-semibold text-dracula-ink hover:text-dracula-purple hover:no-underline"
+		>
+			<span>{PROFILE.shortHandle}@portafolio:</span><span class="text-dracula-purple">~</span>
 		</a>
-		<span class="topbar-sep" aria-hidden="true">|</span>
-		<nav class="topbar-nav" aria-label="Secciones">
-			<a href="#sobre-mi" class="nav-link">sobre-mi</a>
-			<a href="#proyectos" class="nav-link">proyectos</a>
-			<a href="#stack" class="nav-link">stack</a>
-			<a href="#contacto" class="nav-link">contacto</a>
+		<span class="hidden text-dracula-comment select-none sm:inline" aria-hidden="true">|</span>
+		<nav class="hidden flex-wrap items-center gap-3.5 sm:flex" aria-label="Secciones">
+			<a href="/#sobre-mi" class="text-[13px] text-dracula-dim hover:text-dracula-ink hover:no-underline">
+				sobre-mi
+			</a>
+			<a href="/#proyectos" class="text-[13px] text-dracula-dim hover:text-dracula-ink hover:no-underline">
+				proyectos
+			</a>
+			<a href="/#stack" class="text-[13px] text-dracula-dim hover:text-dracula-ink hover:no-underline">
+				stack
+			</a>
+			<a href="/#contacto" class="text-[13px] text-dracula-dim hover:text-dracula-ink hover:no-underline">
+				contacto
+			</a>
 		</nav>
 	</div>
 
-	<div class="topbar-right">
-		<a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" class="nav-link">
+	<div class="flex flex-wrap items-center gap-3.5">
+		<a
+			href={PROFILE.linkedinUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="text-[13px] text-dracula-dim hover:text-dracula-ink hover:no-underline"
+		>
 			LinkedIn
 		</a>
-		<a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" class="nav-link">
+		<a
+			href={PROFILE.githubUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="text-[13px] text-dracula-dim hover:text-dracula-ink hover:no-underline"
+		>
 			GitHub
 		</a>
 		<button
 			type="button"
 			id="toggle-terminal-btn"
-			class="term-action term-action-accent shell-toggle-btn"
+			class="shell-toggle-btn inline-flex cursor-pointer items-center gap-1.5 border border-dracula-purple bg-transparent px-2.5 py-0.5 font-mono text-[13px] font-medium text-dracula-purple hover:bg-dracula-purple hover:text-dracula-bar"
 			aria-expanded="false"
 			aria-controls="terminal-panel"
 			title="Abrir o cerrar la consola interactiva (tecla `)"
 		>
 			Consola
 		</button>
-		<div class="health-readout" title="Estado del backend en vivo">
-			<span id="health-dot" class="health-dot is-checking" aria-hidden="true"></span>
-			<span id="health-text" class="health-text">comprobando /api/health</span>
+		<div class="inline-flex items-center gap-1.5 text-xs text-dracula-dim" title="Estado del backend en vivo">
+			<span id="health-dot" class="health-dot size-[7px] shrink-0 bg-dracula-purple" aria-hidden="true"></span>
+			<span id="health-text" class="health-text text-dracula-dim">comprobando /api/health</span>
 		</div>
 	</div>
 </header>
