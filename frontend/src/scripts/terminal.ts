@@ -3,6 +3,7 @@ import { PROJECTS, type Project } from '../data/projects';
 import { type GithubRepo, fetchGithubRepos } from './api';
 import { attachContactHandler } from './contactForm';
 import { appendLine, createSafeLink } from './dom';
+import { createTypewriter, type TypeSegment } from './typewriter';
 
 const AVAILABLE_COMMANDS = [
 	'whoami',
@@ -14,6 +15,32 @@ const AVAILABLE_COMMANDS = [
 	'clear',
 	'help'
 ] as const;
+
+const VALID_COMMANDS = new Set<string>([...AVAILABLE_COMMANDS, 'about']);
+
+interface HelpCommandSpec {
+	keywords: readonly string[];
+	args?: string;
+	description: string;
+}
+
+const HELP_SPECS: readonly HelpCommandSpec[] = [
+	{ keywords: ['whoami', 'quiensoy'], description: 'breve descripción' },
+	{ keywords: ['projects'], args: '[usuario]', description: 'lista repositorios (/api/github)' },
+	{
+		keywords: ['open'],
+		args: 'github | linkedin',
+		description: 'abre red social en nueva pestaña'
+	},
+	{
+		keywords: ['open'],
+		args: 'projects <nombre> [--web]',
+		description: 'abre repo de GitHub o página del proyecto'
+	},
+	{ keywords: ['stack'], description: 'muestra stack técnico' },
+	{ keywords: ['contact'], description: 'despliega formulario de contacto' },
+	{ keywords: ['clear'], description: 'limpia la consola' }
+];
 
 export interface TerminalController {
 	isOpen: () => boolean;
@@ -37,15 +64,25 @@ export function initTerminal(): TerminalController {
 	const terminalOutput = document.getElementById('terminal-output');
 	const promptForm = document.getElementById('prompt-form');
 	const commandInput = document.getElementById('command-input') as HTMLInputElement | null;
+	const commandHighlight = document.getElementById('command-highlight');
 
 	const commandHistory: string[] = [];
 	let historyCursor = 0;
 	let cachedGithubRepos: GithubRepo[] | null = null;
+	let clearGeneration = 0;
 
 	function scrollToBottom(): void {
 		if (terminalOutput) {
 			terminalOutput.scrollTop = terminalOutput.scrollHeight;
 		}
+	}
+
+	const typewriter = createTypewriter(scrollToBottom);
+
+	function clearOutput(): void {
+		clearGeneration += 1;
+		typewriter.cancel();
+		terminalOutput?.replaceChildren();
 	}
 
 	function isOpen(): boolean {
@@ -80,6 +117,52 @@ export function initTerminal(): TerminalController {
 		}
 	}
 
+	function renderHighlightedCommand(
+		target: HTMLElement,
+		rawText: string,
+		boldKeyword: boolean
+	): void {
+		target.replaceChildren();
+		const match = /^(\s*)(\S*)(.*)$/.exec(rawText);
+		if (!match) return;
+
+		const [, leading, token, rest] = match;
+		if (leading) {
+			target.appendChild(document.createTextNode(leading));
+		}
+
+		if (token) {
+			const tokenSpan = document.createElement('span');
+			const isKeyword = VALID_COMMANDS.has(token.toLowerCase());
+			tokenSpan.className = isKeyword
+				? boldKeyword
+					? 'font-semibold text-dracula-green'
+					: 'text-dracula-green'
+				: 'text-dracula-ink';
+			tokenSpan.textContent = token;
+			target.appendChild(tokenSpan);
+		}
+
+		if (rest) {
+			const restSpan = document.createElement('span');
+			restSpan.className = 'text-dracula-ink';
+			restSpan.textContent = rest;
+			target.appendChild(restSpan);
+		}
+	}
+
+	function syncCommandHighlight(): void {
+		if (!commandHighlight || !commandInput) return;
+		renderHighlightedCommand(commandHighlight, commandInput.value, false);
+		commandHighlight.scrollLeft = commandInput.scrollLeft;
+	}
+
+	if (commandHighlight && commandInput) {
+		commandInput.classList.remove('text-dracula-ink');
+		commandInput.classList.add('text-transparent', 'caret-dracula-purple');
+		syncCommandHighlight();
+	}
+
 	function createEntry(commandText: string): HTMLDivElement {
 		const entry = document.createElement('div');
 		entry.className = 'flex flex-col gap-1';
@@ -92,7 +175,7 @@ export function initTerminal(): TerminalController {
 		promptSpan.textContent = `${PROFILE.shortHandle}@portafolio:~$`;
 
 		const textSpan = document.createElement('span');
-		textSpan.textContent = commandText;
+		renderHighlightedCommand(textSpan, commandText, true);
 
 		cmdLine.append(promptSpan, textSpan);
 
@@ -106,9 +189,9 @@ export function initTerminal(): TerminalController {
 		return body;
 	}
 
-	function openExternalUrl(url: string, container: HTMLElement): void {
-		appendLine(container, `abriendo ${url}`, 'text-dracula-dim');
+	async function openExternalUrl(url: string, container: HTMLElement): Promise<void> {
 		window.open(url, '_blank', 'noopener,noreferrer');
+		await typewriter.typeLine(container, `abriendo ${url}`, 'text-dracula-dim');
 	}
 
 	function findCuratedProject(query: string): Project | undefined {
@@ -119,63 +202,127 @@ export function initTerminal(): TerminalController {
 		);
 	}
 
-	function renderWhoami(container: HTMLElement): void {
-		appendLine(container, `${PROFILE.name} — ${PROFILE.role}`, 'text-dracula-purple');
-		for (const paragraph of PROFILE.bio) {
-			appendLine(container, paragraph, 'text-dracula-soft');
+	async function renderWhoami(container: HTMLElement): Promise<void> {
+		await typewriter.typeLines(container, [
+			{ text: `${PROFILE.name} — ${PROFILE.role}`, className: 'text-dracula-purple' },
+			...PROFILE.bio.map((paragraph) => ({ text: paragraph, className: 'text-dracula-soft' })),
+			{
+				text: `github: ${PROFILE.githubUrl} | linkedin: ${PROFILE.linkedinUrl}`,
+				className: 'text-dracula-dim'
+			}
+		]);
+	}
+
+	async function renderHelp(container: HTMLElement): Promise<void> {
+		const segments: TypeSegment[] = [];
+
+		for (const spec of HELP_SPECS) {
+			const row = document.createElement('div');
+			row.className = 'flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-0.5';
+
+			const cmdCol = document.createElement('span');
+			cmdCol.className = 'sm:min-w-[32ch]';
+
+			const keywordSpans = spec.keywords.map((keyword) => {
+				const span = document.createElement('span');
+				span.className = 'font-semibold text-dracula-green';
+				return { span, keyword };
+			});
+
+			const argsSpan = document.createElement('span');
+			argsSpan.className = 'text-dracula-cyan';
+
+			const sepSpan = document.createElement('span');
+			sepSpan.className = 'text-dracula-dim select-none';
+			sepSpan.setAttribute('aria-hidden', 'true');
+			sepSpan.textContent = '·';
+
+			const descSpan = document.createElement('span');
+			descSpan.className = 'text-dracula-dim';
+
+			let mounted = false;
+			const ensureRowMounted = () => {
+				if (mounted) return;
+				mounted = true;
+				keywordSpans.forEach(({ span }, index) => {
+					if (index > 0) {
+						const slash = document.createElement('span');
+						slash.className = 'text-dracula-dim';
+						slash.textContent = ' / ';
+						cmdCol.appendChild(slash);
+					}
+					cmdCol.appendChild(span);
+				});
+				if (spec.args) {
+					cmdCol.appendChild(document.createTextNode(' '));
+					cmdCol.appendChild(argsSpan);
+				}
+				row.append(cmdCol, sepSpan, descSpan);
+				container.appendChild(row);
+			};
+
+			for (const { span, keyword } of keywordSpans) {
+				segments.push({
+					element: span,
+					text: keyword,
+					beforeType: ensureRowMounted
+				});
+			}
+
+			if (spec.args) {
+				segments.push({
+					element: argsSpan,
+					text: spec.args,
+					beforeType: ensureRowMounted
+				});
+			}
+
+			segments.push({
+				element: descSpan,
+				text: spec.description,
+				beforeType: ensureRowMounted
+			});
 		}
-		appendLine(
+
+		await typewriter.typeSegments(segments);
+	}
+
+	async function renderStack(container: HTMLElement): Promise<void> {
+		await typewriter.typeLines(
 			container,
-			`github: ${PROFILE.githubUrl} | linkedin: ${PROFILE.linkedinUrl}`,
-			'text-dracula-dim'
+			PROFILE.stackGroups.map((group) => ({
+				text: `${group.title}: ${group.items.join(', ')}`,
+				className: 'text-dracula-soft'
+			}))
 		);
 	}
 
-	function renderHelp(container: HTMLElement): void {
-		const lines: string[] = [
-			'whoami / quiensoy               breve descripción',
-			'projects [usuario]              lista repositorios (/api/github)',
-			'open github | linkedin          abre red social en nueva pestaña',
-			'open projects <nombre> [--web]  abre repo de GitHub o página del proyecto',
-			'stack                           muestra stack técnico',
-			'contact                         despliega formulario de contacto',
-			'clear                           limpia la consola'
-		];
-		for (const line of lines) {
-			appendLine(container, line, 'text-dracula-dim');
-		}
-	}
-
-	function renderStack(container: HTMLElement): void {
-		for (const group of PROFILE.stackGroups) {
-			appendLine(container, `${group.title}: ${group.items.join(', ')}`, 'text-dracula-soft');
-		}
-	}
-
 	async function renderProjects(container: HTMLElement, userArg?: string): Promise<void> {
+		const myGeneration = clearGeneration;
 		const statusLine = appendLine(container, 'consultando /api/github...', 'text-dracula-dim');
 
 		try {
 			const repos = await fetchGithubRepos(userArg);
+			if (myGeneration !== clearGeneration) {
+				return;
+			}
 			if (!userArg) {
 				cachedGithubRepos = repos;
 			}
 			statusLine.remove();
 
 			if (repos.length === 0) {
-				appendLine(container, 'sin repositorios públicos.', 'text-dracula-dim');
+				await typewriter.typeLine(container, 'sin repositorios públicos.', 'text-dracula-dim');
 				return;
 			}
+
+			const segments: TypeSegment[] = [];
 
 			for (const repo of repos) {
 				const row = document.createElement('div');
 				row.className = 'repo-card flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-0.5';
 
-				const link = createSafeLink(
-					repo.html_url,
-					repo.name,
-					'repo-name font-semibold text-dracula-cyan'
-				);
+				const link = createSafeLink(repo.html_url, '', 'repo-name font-semibold text-dracula-cyan');
 
 				const lang = document.createElement('span');
 				lang.className = 'text-xs text-dracula-pink';
@@ -187,17 +334,51 @@ export function initTerminal(): TerminalController {
 
 				const desc = document.createElement('span');
 				desc.className = 'text-xs text-dracula-soft';
-				desc.textContent = repo.description ?? 'sin descripción';
 
-				row.append(link, lang, stars, desc);
-				container.appendChild(row);
+				let mounted = false;
+				const ensureRowMounted = () => {
+					if (mounted) return;
+					mounted = true;
+					row.append(link, lang, stars, desc);
+					container.appendChild(row);
+				};
+
+				segments.push(
+					{
+						element: link,
+						text: repo.name,
+						beforeType: ensureRowMounted
+					},
+					{
+						element: desc,
+						text: repo.description ?? 'sin descripción',
+						beforeType: ensureRowMounted
+					}
+				);
 			}
 
-			appendLine(container, 'uso: open projects <nombre>', 'text-dracula-dim');
+			const hintTextEl = document.createElement('span');
+			let hintMounted = false;
+			segments.push({
+				element: hintTextEl,
+				text: 'uso: open projects <nombre>',
+				beforeType: () => {
+					if (hintMounted) return;
+					hintMounted = true;
+					const line = appendLine(container, '', 'text-dracula-dim');
+					line.appendChild(hintTextEl);
+				}
+			});
+
+			await typewriter.typeSegments(segments);
 		} catch (error) {
+			if (myGeneration !== clearGeneration) {
+				return;
+			}
 			const message = error instanceof Error ? error.message : 'Error desconocido';
 			statusLine.className = 'text-dracula-red';
-			statusLine.textContent = `error: ${message}`;
+			statusLine.textContent = '';
+			await typewriter.typeSegments([{ element: statusLine, text: `error: ${message}` }]);
 		} finally {
 			scrollToBottom();
 		}
@@ -207,12 +388,12 @@ export function initTerminal(): TerminalController {
 		const sub = args[0]?.toLowerCase() ?? '';
 
 		if (sub === 'github') {
-			openExternalUrl(PROFILE.githubUrl, container);
+			await openExternalUrl(PROFILE.githubUrl, container);
 			return;
 		}
 
 		if (sub === 'linkedin') {
-			openExternalUrl(PROFILE.linkedinUrl, container);
+			await openExternalUrl(PROFILE.linkedinUrl, container);
 			return;
 		}
 
@@ -223,7 +404,7 @@ export function initTerminal(): TerminalController {
 			const targetQuery = nameTokens.join(' ').trim();
 
 			if (!targetQuery) {
-				appendLine(container, 'uso: open projects <nombre> [--web]', 'text-dracula-dim');
+				await typewriter.typeLine(container, 'uso: open projects <nombre> [--web]', 'text-dracula-dim');
 				return;
 			}
 
@@ -237,13 +418,13 @@ export function initTerminal(): TerminalController {
 						return;
 					}
 					if (curated.liveUrl) {
-						openExternalUrl(curated.liveUrl, container);
+						await openExternalUrl(curated.liveUrl, container);
 						return;
 					}
 				}
 
 				if (curated.repoUrl) {
-					openExternalUrl(curated.repoUrl, container);
+					await openExternalUrl(curated.repoUrl, container);
 					return;
 				}
 				if (curated.hasDetailPage) {
@@ -253,29 +434,36 @@ export function initTerminal(): TerminalController {
 					return;
 				}
 				if (curated.liveUrl) {
-					openExternalUrl(curated.liveUrl, container);
+					await openExternalUrl(curated.liveUrl, container);
 					return;
 				}
 			}
 
+			const myGeneration = clearGeneration;
 			try {
 				const repos = cachedGithubRepos ?? (await fetchGithubRepos());
+				if (myGeneration !== clearGeneration) {
+					return;
+				}
 				cachedGithubRepos = repos;
 				const needle = targetQuery.toLowerCase();
 				const ghRepo = repos.find((repo) => repo.name.toLowerCase() === needle);
 				if (ghRepo) {
-					openExternalUrl(ghRepo.html_url, container);
+					await openExternalUrl(ghRepo.html_url, container);
 					return;
 				}
 			} catch {
 				// Fall through to not found message
 			}
 
-			appendLine(container, `proyecto no encontrado: "${targetQuery}"`, 'text-dracula-red');
+			if (myGeneration !== clearGeneration) {
+				return;
+			}
+			await typewriter.typeLine(container, `proyecto no encontrado: "${targetQuery}"`, 'text-dracula-red');
 			return;
 		}
 
-		appendLine(
+		await typewriter.typeLine(
 			container,
 			'uso: open <github|linkedin> | open projects <nombre> [--web]',
 			'text-dracula-dim'
@@ -365,17 +553,18 @@ export function initTerminal(): TerminalController {
 		const args = parts.slice(1);
 
 		if (cmd === 'clear') {
-			terminalOutput?.replaceChildren();
+			clearOutput();
 			return;
 		}
 
+		typewriter.flush();
 		const body = createEntry(trimmed);
 
 		switch (cmd) {
 			case 'whoami':
 			case 'quiensoy':
 			case 'about':
-				renderWhoami(body);
+				await renderWhoami(body);
 				break;
 			case 'projects':
 				await renderProjects(body, args[0]);
@@ -384,16 +573,16 @@ export function initTerminal(): TerminalController {
 				await handleOpen(body, args);
 				break;
 			case 'stack':
-				renderStack(body);
+				await renderStack(body);
 				break;
 			case 'contact':
 				renderContact(body);
 				break;
 			case 'help':
-				renderHelp(body);
+				await renderHelp(body);
 				break;
 			default:
-				appendLine(body, `sh: ${cmd}: comando no encontrado`, 'text-dracula-red');
+				await typewriter.typeLine(body, `sh: ${cmd}: comando no encontrado`, 'text-dracula-red');
 		}
 
 		scrollToBottom();
@@ -408,8 +597,12 @@ export function initTerminal(): TerminalController {
 		if (!commandInput) return;
 		const value = commandInput.value;
 		commandInput.value = '';
+		syncCommandHighlight();
 		void runCommand(value);
 	});
+
+	commandInput?.addEventListener('input', syncCommandHighlight);
+	commandInput?.addEventListener('scroll', syncCommandHighlight);
 
 	commandInput?.addEventListener('keydown', (event: KeyboardEvent) => {
 		if (event.key === 'ArrowUp') {
@@ -417,6 +610,7 @@ export function initTerminal(): TerminalController {
 			if (historyCursor > 0) {
 				historyCursor -= 1;
 				commandInput.value = commandHistory[historyCursor] ?? '';
+				syncCommandHighlight();
 			}
 		} else if (event.key === 'ArrowDown') {
 			event.preventDefault();
@@ -427,6 +621,7 @@ export function initTerminal(): TerminalController {
 				historyCursor = commandHistory.length;
 				commandInput.value = '';
 			}
+			syncCommandHighlight();
 		} else if (event.key === 'Tab') {
 			event.preventDefault();
 			const current = commandInput.value.trim().toLowerCase();
@@ -434,10 +629,11 @@ export function initTerminal(): TerminalController {
 			const match = AVAILABLE_COMMANDS.find((cmd) => cmd.startsWith(current));
 			if (match) {
 				commandInput.value = match;
+				syncCommandHighlight();
 			}
 		} else if (event.ctrlKey && event.key.toLowerCase() === 'l') {
 			event.preventDefault();
-			terminalOutput?.replaceChildren();
+			clearOutput();
 		}
 	});
 

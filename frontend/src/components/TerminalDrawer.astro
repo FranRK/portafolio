@@ -29,14 +29,21 @@ import { PROFILE } from '../data/profile';
 		<label for="command-input" class="whitespace-nowrap select-none">
 			<span class="font-semibold text-dracula-purple">{PROFILE.shortHandle}@portafolio</span><span class="text-dracula-dim">:</span><span class="text-dracula-cyan">~</span><span class="text-dracula-dim">$</span>
 		</label>
-		<input
-			id="command-input"
-			class="min-w-0 flex-1 border-none bg-transparent font-mono text-[13px] text-dracula-ink outline-none placeholder:text-dracula-dim"
-			type="text"
-			name="command"
-			spellcheck="false"
-			autocapitalize="off"
-			autocomplete="off"
-		/>
+		<div class="relative min-w-0 flex-1">
+			<div
+				id="command-highlight"
+				aria-hidden="true"
+				class="pointer-events-none absolute inset-0 overflow-hidden whitespace-pre py-0.5 font-mono text-[13px] leading-5"
+			></div>
+			<input
+				id="command-input"
+				class="relative w-full border-none bg-transparent p-0 py-0.5 font-mono text-[13px] leading-5 text-dracula-ink outline-none placeholder:text-dracula-dim selection:bg-dracula-purple/30"
+				type="text"
+				name="command"
+				spellcheck="false"
+				autocapitalize="off"
+				autocomplete="off"
+			/>
+		</div>
 	</form>
 </aside>

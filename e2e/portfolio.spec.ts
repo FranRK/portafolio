@@ -72,10 +72,19 @@ test.describe('Portfolio Terminal E2E', () => {
 
     const commandInput = page.locator('#command-input');
 
-    // Run whoami and quiensoy commands
+    // Live command keyword highlight while typing & help command output
+    await commandInput.fill('help');
+    await expect(page.locator('#command-highlight .text-dracula-green')).toHaveText('help');
+    await commandInput.press('Enter');
+    await expect(page.locator('#terminal-output .text-dracula-green').first()).toHaveText('help');
+    await expect(page.locator('#terminal-output')).toContainText('breve descripción');
+
+    // Run whoami and quiensoy commands (with typed animation)
     await commandInput.fill('whoami');
+    await expect(page.locator('#command-highlight .text-dracula-green')).toHaveText('whoami');
     await commandInput.press('Enter');
     await expect(page.locator('#terminal-output')).toContainText('Francisco Valentin Recalde');
+    await expect(page.locator('#terminal-output')).toContainText('github.com/FranRK');
 
     await commandInput.fill('quiensoy');
     await commandInput.press('Enter');
