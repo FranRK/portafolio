@@ -19,7 +19,7 @@ use tower_http::{
 };
 
 const GITHUB_CACHE_TTL: Duration = Duration::from_secs(600);
-const DEFAULT_GITHUB_USER: &str = "octocat";
+const DEFAULT_GITHUB_USER: &str = "FranRK";
 
 #[derive(Clone)]
 struct AppState {
@@ -321,7 +321,7 @@ mod tests {
     use tower::ServiceExt;
 
     fn test_state() -> AppState {
-        AppState::new("octocat".to_string(), None)
+        AppState::new("FranRK".to_string(), None)
     }
 
     #[tokio::test]
@@ -415,7 +415,7 @@ mod tests {
         let cached_repo = GithubRepo {
             name: "portfolio".to_string(),
             description: Some("My portfolio".to_string()),
-            html_url: "https://github.com/octocat/portfolio".to_string(),
+            html_url: "https://github.com/FranRK/portfolio".to_string(),
             language: Some("Rust".to_string()),
             stargazers_count: 42,
             forks_count: 7,
@@ -425,7 +425,7 @@ mod tests {
         {
             let mut cache = state.github_cache.write().await;
             cache.insert(
-                "octocat".to_string(),
+                "franrk".to_string(),
                 CachedGithubRepos {
                     fetched_at: Instant::now(),
                     repos: vec![cached_repo.clone()],
