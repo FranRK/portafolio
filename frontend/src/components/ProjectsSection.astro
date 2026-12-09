@@ -3,11 +3,8 @@ import { PROJECTS } from '../data/projects';
 ---
 
 <section id="proyectos" class="flex w-full flex-col gap-5">
-	<div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-dracula-comment pb-2.5">
-		<div class="flex flex-wrap items-baseline gap-3">
-			<h2 class="m-0 text-base font-bold text-dracula-purple">~/proyectos</h2>
-			<span class="text-xs text-dracula-dim">selección destacada</span>
-		</div>
+	<div class="flex flex-wrap items-baseline justify-between gap-3">
+		<h2 class="m-0 text-base font-bold text-dracula-purple">Proyectos</h2>
 		<span class="text-xs text-dracula-dim">
 			repositorios recientes de GitHub disponibles con el comando <code class="text-dracula-cyan">projects</code> en consola
 		</span>
@@ -15,19 +12,20 @@ import { PROJECTS } from '../data/projects';
 
 	<div id="projects-showcase" class="grid grid-cols-1 gap-4 md:grid-cols-2">
 		{
-			PROJECTS.map((project) => {
+			PROJECTS.map((project, index) => {
 				const primaryHref = project.hasDetailPage
 					? `/proyectos/${project.slug}`
 					: project.repoUrl;
 				const isExternalPrimary = !project.hasDetailPage && Boolean(project.repoUrl);
+				const hasFooterActions = project.hasDetailPage || Boolean(project.repoUrl) || Boolean(project.liveUrl);
 
 				return (
 					<article
-						class={`project-card flex flex-col justify-between gap-4 border border-dracula-rule bg-dracula-surface p-5 transition-colors hover:border-dracula-purple hover:bg-dracula-hover ${
+						class={`project-card flex h-full flex-col justify-between gap-4 border border-dracula-rule bg-dracula-surface p-5 transition-colors hover:border-dracula-purple hover:bg-dracula-hover ${
 							project.hasDetailPage
 								? 'border-l-2 border-l-dracula-purple'
 								: 'border-l-2 border-l-dracula-comment'
-						}`}
+						} ${index === 0 ? 'md:col-span-2' : ''}`}
 					>
 						<div class="flex flex-col gap-2.5">
 							<div class="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -55,45 +53,44 @@ import { PROJECTS } from '../data/projects';
 							<p class="m-0 text-[13px] leading-relaxed text-dracula-soft">{project.summary}</p>
 						</div>
 
-						<div class="flex flex-col gap-3 border-t border-dracula-rule pt-3">
-							<div class="flex flex-wrap gap-1.5">
+						<div class="mt-auto flex flex-col gap-3">
+							<div class="flex flex-wrap gap-2">
 								{project.stack.map((tech) => (
-									<span class="border border-dracula-rule bg-dracula-bg px-2 py-0.5 text-[11px] text-dracula-yellow">
+									<span class="bg-dracula-bg/70 px-2 py-0.5 text-xs text-dracula-yellow">
 										{tech}
 									</span>
 								))}
 							</div>
 
-							<div class="flex flex-wrap items-center gap-3 text-xs">
-								{project.hasDetailPage && (
-									<a
-										href={`/proyectos/${project.slug}`}
-										class="border border-dracula-purple px-2.5 py-1 font-semibold text-dracula-purple hover:bg-dracula-purple hover:text-dracula-bar hover:no-underline"
-									>
-										Ver detalle
-									</a>
-								)}
-								{project.repoUrl && (
-									<a
-										href={project.repoUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="text-dracula-cyan"
-									>
-										GitHub
-									</a>
-								)}
-								{project.liveUrl && (
-									<a
-										href={project.liveUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="text-dracula-green"
-									>
-										Demo en vivo
-									</a>
-								)}
-							</div>
+							{hasFooterActions && (
+								<div class="flex flex-wrap items-center gap-3 text-xs">
+									{project.hasDetailPage && (
+										<a href={`/proyectos/${project.slug}`} class="btn-primary text-xs">
+											Ver detalle
+										</a>
+									)}
+									{project.repoUrl && (
+										<a
+											href={project.repoUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="btn-secondary text-xs"
+										>
+											GitHub
+										</a>
+									)}
+									{project.liveUrl && (
+										<a
+											href={project.liveUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="btn-secondary text-xs text-dracula-green"
+										>
+											Demo en vivo
+										</a>
+									)}
+								</div>
+							)}
 						</div>
 					</article>
 				);

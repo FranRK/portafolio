@@ -9,7 +9,7 @@ import { PROFILE } from '../data/profile';
 		<span class="cursor-block" aria-hidden="true"></span>
 	</div>
 
-	<div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.8fr)]">
+	<div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.8fr)]">
 		<div class="flex flex-col gap-2.5">
 			<h1 class="m-0 text-[clamp(24px,2.8vw,34px)] leading-tight font-bold tracking-tight text-dracula-ink">
 				{PROFILE.name}
@@ -18,18 +18,13 @@ import { PROFILE } from '../data/profile';
 			<div class="flex max-w-[66ch] flex-col gap-1.5 text-[13px] text-dracula-soft">
 				{PROFILE.bio.map((paragraph) => <p class="m-0">{paragraph}</p>)}
 			</div>
-			<div class="mt-1 flex flex-wrap gap-2">
-				<a
-					href="#proyectos"
-					class="inline-flex items-center gap-1.5 border border-dracula-purple bg-transparent px-2.5 py-1 text-[13px] font-medium text-dracula-purple hover:bg-dracula-purple hover:text-dracula-bar hover:no-underline"
-				>
-					Ver proyectos
-				</a>
+			<div class="mt-2 flex flex-wrap gap-2">
+				<a href="#proyectos" class="btn-primary">Ver proyectos</a>
 				<a
 					href={PROFILE.linkedinUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex items-center gap-1.5 border border-dracula-comment bg-transparent px-2.5 py-1 text-[13px] font-medium text-dracula-ink hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple hover:no-underline"
+					class="btn-secondary"
 				>
 					LinkedIn
 				</a>
@@ -37,14 +32,14 @@ import { PROFILE } from '../data/profile';
 					href={PROFILE.githubUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex items-center gap-1.5 border border-dracula-comment bg-transparent px-2.5 py-1 text-[13px] font-medium text-dracula-ink hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple hover:no-underline"
+					class="btn-secondary"
 				>
 					GitHub ({PROFILE.githubUser})
 				</a>
 				<button
 					type="button"
 					id="open-terminal-hero-btn"
-					class="inline-flex cursor-pointer items-center gap-1.5 border border-dracula-comment bg-transparent px-2.5 py-1 font-mono text-[13px] font-medium text-dracula-ink hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple"
+					class="btn-secondary"
 					aria-expanded="false"
 					aria-controls="terminal-panel"
 				>
@@ -53,34 +48,34 @@ import { PROFILE } from '../data/profile';
 			</div>
 		</div>
 
-		<div
-			class="flex flex-col border border-dracula-rule bg-dracula-surface px-3.5 py-0.5 text-[13px]"
+		<dl
+			class="m-0 flex flex-col gap-2 border border-dracula-rule bg-dracula-surface p-4 text-[13px]"
 			aria-label="Datos principales"
 		>
-			<div class="grid grid-cols-1 gap-0.5 border-b border-dracula-rule py-1.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
-				<span class="text-dracula-yellow">carrera</span>
-				<span class="break-words text-dracula-soft">{PROFILE.role}</span>
+			<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
+				<dt class="text-dracula-yellow">carrera</dt>
+				<dd class="m-0 break-words text-dracula-soft">{PROFILE.role}</dd>
 			</div>
-			<div class="grid grid-cols-1 gap-0.5 border-b border-dracula-rule py-1.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
-				<span class="text-dracula-yellow">linkedin</span>
-				<span class="break-words text-dracula-soft">
+			<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
+				<dt class="text-dracula-yellow">linkedin</dt>
+				<dd class="m-0 break-words text-dracula-soft">
 					<a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">
 						in/francisco-valentin-recalde
 					</a>
-				</span>
+				</dd>
 			</div>
-			<div class="grid grid-cols-1 gap-0.5 border-b border-dracula-rule py-1.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
-				<span class="text-dracula-yellow">github</span>
-				<span class="break-words text-dracula-soft">
+			<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
+				<dt class="text-dracula-yellow">github</dt>
+				<dd class="m-0 break-words text-dracula-soft">
 					<a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
 						github.com/{PROFILE.githubUser}
 					</a>
-				</span>
+				</dd>
 			</div>
-			<div class="grid grid-cols-1 gap-0.5 py-1.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
-				<span class="text-dracula-yellow">entorno</span>
-				<span class="break-words text-dracula-soft">Rust / Axum + Astro</span>
+			<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
+				<dt class="text-dracula-yellow">entorno</dt>
+				<dd class="m-0 break-words text-dracula-soft">Rust / Axum + Astro</dd>
 			</div>
-		</div>
+		</dl>
 	</div>
 </section>

@@ -3,14 +3,14 @@ import { PROFILE } from '../data/profile';
 ---
 
 <section id="stack" class="flex w-full flex-col gap-4">
-	<div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-dracula-comment pb-2">
-		<h2 class="m-0 text-[15px] font-semibold text-dracula-purple">~/stack</h2>
+	<div class="flex flex-wrap items-baseline justify-between gap-3">
+		<h2 class="m-0 text-base font-bold text-dracula-purple">Stack</h2>
 		<span class="text-xs text-dracula-dim">herramientas y entorno</span>
 	</div>
-	<div class="flex flex-col">
+	<div class="border border-dracula-rule bg-dracula-surface px-4 py-1">
 		{
 			PROFILE.stackGroups.map((group) => (
-				<div class="grid grid-cols-1 gap-1 border-b border-dracula-rule border-l-2 border-l-transparent px-3 py-2.5 hover:border-l-dracula-purple hover:bg-dracula-hover md:grid-cols-[180px_minmax(0,1fr)] md:gap-4">
+				<div class="grid grid-cols-1 gap-1 py-2.5 md:grid-cols-[180px_minmax(0,1fr)] md:gap-4">
 					<span class="font-semibold text-dracula-pink">{group.title}</span>
 					<span class="text-dracula-soft">{group.items.join(', ')}</span>
 				</div>

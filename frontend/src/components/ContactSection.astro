@@ -3,8 +3,8 @@ import { PROFILE } from '../data/profile';
 ---
 
 <section id="contacto" class="flex w-full flex-col gap-4">
-	<div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-dracula-comment pb-2">
-		<h2 class="m-0 text-[15px] font-semibold text-dracula-purple">~/contacto</h2>
+	<div class="flex flex-wrap items-baseline justify-between gap-3">
+		<h2 class="m-0 text-base font-bold text-dracula-purple">Contacto</h2>
 		<span class="text-xs text-dracula-dim">POST /api/contact</span>
 	</div>
 
@@ -14,24 +14,24 @@ import { PROFILE } from '../data/profile';
 				Podés escribirme por LinkedIn, revisar mis repositorios en GitHub o mandar un mensaje
 				directo desde el formulario.
 			</p>
-			<div class="flex flex-col border border-dracula-rule bg-dracula-surface px-3.5 py-0.5 text-[13px]">
-				<div class="grid grid-cols-1 gap-0.5 border-b border-dracula-rule py-2 sm:grid-cols-[104px_minmax(0,1fr)] sm:gap-3">
-					<span class="text-dracula-yellow">linkedin</span>
-					<span class="break-all text-dracula-soft">
+			<dl class="m-0 flex flex-col gap-2 border border-dracula-rule bg-dracula-surface p-4 text-[13px]">
+				<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
+					<dt class="text-dracula-yellow">linkedin</dt>
+					<dd class="m-0 break-all text-dracula-soft">
 						<a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">
 							{PROFILE.linkedinUrl}
 						</a>
-					</span>
+					</dd>
 				</div>
-				<div class="grid grid-cols-1 gap-0.5 py-2 sm:grid-cols-[104px_minmax(0,1fr)] sm:gap-3">
-					<span class="text-dracula-yellow">github</span>
-					<span class="break-all text-dracula-soft">
+				<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
+					<dt class="text-dracula-yellow">github</dt>
+					<dd class="m-0 break-all text-dracula-soft">
 						<a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
 							{PROFILE.githubUrl}
 						</a>
-					</span>
+					</dd>
 				</div>
-			</div>
+			</dl>
 		</div>
 
 		<form id="visual-contact-form" class="flex max-w-[620px] flex-col gap-3.5">
@@ -69,13 +69,7 @@ import { PROFILE } from '../data/profile';
 				></textarea>
 			</div>
 			<div class="flex flex-wrap items-center gap-3.5">
-				<button
-					type="submit"
-					id="visual-submit"
-					class="cursor-pointer border border-dracula-purple bg-transparent px-4 py-1.5 font-mono text-[13px] font-semibold text-dracula-purple hover:bg-dracula-purple hover:text-dracula-bar disabled:cursor-not-allowed disabled:opacity-55"
-				>
-					Enviar mensaje
-				</button>
+				<button type="submit" id="visual-submit" class="btn-primary">Enviar mensaje</button>
 				<span id="visual-feedback" class="text-dracula-dim"></span>
 			</div>
 		</form>

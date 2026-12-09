@@ -41,7 +41,7 @@ const { project } = Astro.props;
 			<TopBar />
 
 			<main class="flex w-full flex-1 flex-col gap-8 px-4 py-6 sm:px-8 md:px-11 md:py-10">
-				<div class="flex flex-wrap items-center justify-between gap-3 border-b border-dracula-rule pb-3">
+				<div class="flex flex-wrap items-center justify-between gap-3">
 					<a href="/#proyectos" class="text-[13px] font-medium text-dracula-cyan">
 						← Volver a proyectos
 					</a>
@@ -52,11 +52,11 @@ const { project } = Astro.props;
 				</div>
 
 				<header class="flex flex-col gap-3 border border-dracula-rule border-l-2 border-l-dracula-purple bg-dracula-surface p-6">
-					<div class="flex flex-wrap items-center gap-3 text-xs">
+					<div class="flex flex-wrap items-center gap-3 text-xs text-dracula-dim">
 						<span class="font-semibold text-dracula-pink">{project.category}</span>
-						<span class="text-dracula-comment">·</span>
-						<span class="text-dracula-dim">{project.year}</span>
-						<span class="text-dracula-comment">·</span>
+						<span>·</span>
+						<span>{project.year}</span>
+						<span>·</span>
 						<span class="text-dracula-yellow">{project.role}</span>
 					</div>
 
@@ -68,32 +68,30 @@ const { project } = Astro.props;
 						{project.summary}
 					</p>
 
-					<div class="mt-2 flex flex-wrap gap-2.5">
-						{
-							project.repoUrl && (
+					{(project.repoUrl || project.liveUrl) && (
+						<div class="mt-2 flex flex-wrap gap-2.5">
+							{project.repoUrl && (
 								<a
 									href={project.repoUrl}
 									target="_blank"
 									rel="noopener noreferrer"
-									class="inline-flex items-center border border-dracula-purple px-3 py-1 text-[13px] font-semibold text-dracula-purple hover:bg-dracula-purple hover:text-dracula-bar hover:no-underline"
+									class="btn-primary"
 								>
 									Ver código en GitHub
 								</a>
-							)
-						}
-						{
-							project.liveUrl && (
+							)}
+							{project.liveUrl && (
 								<a
 									href={project.liveUrl}
 									target="_blank"
 									rel="noopener noreferrer"
-									class="inline-flex items-center border border-dracula-green px-3 py-1 text-[13px] font-semibold text-dracula-green hover:bg-dracula-green hover:text-dracula-bar hover:no-underline"
+									class="btn-secondary"
 								>
 									Abrir demo en vivo
 								</a>
-							)
-						}
-					</div>
+							)}
+						</div>
+					)}
 				</header>
 
 				{
@@ -101,8 +99,8 @@ const { project } = Astro.props;
 						<div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(260px,0.8fr)]">
 							<div class="flex flex-col gap-6">
 								<section class="flex flex-col gap-3">
-									<h2 class="m-0 border-b border-dracula-comment pb-2 text-[15px] font-semibold text-dracula-purple">
-										## Descripción técnica
+									<h2 class="m-0 text-[15px] font-semibold text-dracula-purple">
+										Descripción técnica
 									</h2>
 									<div class="flex flex-col gap-2.5 text-dracula-soft">
 										{project.detail.overview.map((paragraph) => <p class="m-0">{paragraph}</p>)}
@@ -110,8 +108,8 @@ const { project } = Astro.props;
 								</section>
 
 								<section class="flex flex-col gap-3">
-									<h2 class="m-0 border-b border-dracula-comment pb-2 text-[15px] font-semibold text-dracula-purple">
-										## Puntos clave
+									<h2 class="m-0 text-[15px] font-semibold text-dracula-purple">
+										Puntos clave
 									</h2>
 									<ul class="m-0 flex flex-col gap-2 pl-5 text-dracula-soft">
 										{project.detail.highlights.map((item) => <li>{item}</li>)}
@@ -120,8 +118,8 @@ const { project } = Astro.props;
 
 								{project.detail.architecture && (
 									<section class="flex flex-col gap-3">
-										<h2 class="m-0 border-b border-dracula-comment pb-2 text-[15px] font-semibold text-dracula-purple">
-											## Arquitectura
+										<h2 class="m-0 text-[15px] font-semibold text-dracula-purple">
+											Arquitectura
 										</h2>
 										<p class="m-0 border border-dracula-rule bg-dracula-surface p-4 text-[13px] text-dracula-soft">
 											{project.detail.architecture}
@@ -132,12 +130,12 @@ const { project } = Astro.props;
 
 							<aside class="flex flex-col gap-4">
 								<div class="border border-dracula-rule bg-dracula-surface p-4">
-									<h2 class="m-0 mb-3 border-b border-dracula-rule pb-2 text-xs font-semibold text-dracula-yellow">
+									<h2 class="m-0 mb-3 text-xs font-semibold text-dracula-dim">
 										stack utilizado
 									</h2>
 									<div class="flex flex-wrap gap-2">
 										{project.stack.map((tech) => (
-											<span class="border border-dracula-rule bg-dracula-bg px-2.5 py-1 text-xs text-dracula-cyan">
+											<span class="bg-dracula-bg/70 px-2.5 py-1 text-xs text-dracula-cyan">
 												{tech}
 											</span>
 										))}

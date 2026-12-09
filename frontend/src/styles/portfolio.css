@@ -40,6 +40,16 @@
 	}
 }
 
+@layer components {
+	.btn-primary {
+		@apply inline-flex cursor-pointer items-center justify-center gap-1.5 border border-dracula-purple bg-transparent px-3 py-1 font-mono text-[13px] font-semibold text-dracula-purple no-underline transition-colors hover:bg-dracula-purple hover:text-dracula-bar hover:no-underline focus-visible:text-dracula-bar disabled:cursor-not-allowed disabled:opacity-55;
+	}
+
+	.btn-secondary {
+		@apply inline-flex cursor-pointer items-center justify-center gap-1.5 border border-dracula-comment bg-transparent px-3 py-1 font-mono text-[13px] font-medium text-dracula-ink no-underline transition-colors hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple hover:no-underline disabled:cursor-not-allowed disabled:opacity-55;
+	}
+}
+
 [hidden] {
 	display: none !important;
 }
@@ -90,4 +100,26 @@
 	background-color: var(--color-dracula-purple);
 	border-color: var(--color-dracula-purple);
 	color: var(--color-dracula-bar);
+}
+
+.ticker-viewport {
+	overflow: hidden;
+}
+
+.ticker-text {
+	display: inline-block;
+	transition:
+		opacity 0.25s ease,
+		transform 0.25s ease;
+}
+
+.ticker-text.is-swapping {
+	opacity: 0;
+	transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ticker-text {
+		transition: none;
+	}
 }
