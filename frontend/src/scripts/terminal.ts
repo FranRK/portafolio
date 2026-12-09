@@ -55,8 +55,10 @@ export function initTerminal(): TerminalController {
 		terminalPanel.hidden = false;
 		toggleTerminalBtn?.setAttribute('aria-expanded', 'true');
 		toggleTerminalBtn?.classList.add('is-active');
+		openTerminalHeroBtn?.setAttribute('aria-expanded', 'true');
+		if (openTerminalHeroBtn) openTerminalHeroBtn.textContent = 'Cerrar consola';
 		scrollToBottom();
-		commandInput?.focus();
+		commandInput?.focus({ preventScroll: true });
 	}
 
 	function close(): void {
@@ -64,6 +66,8 @@ export function initTerminal(): TerminalController {
 		terminalPanel.hidden = true;
 		toggleTerminalBtn?.setAttribute('aria-expanded', 'false');
 		toggleTerminalBtn?.classList.remove('is-active');
+		openTerminalHeroBtn?.setAttribute('aria-expanded', 'false');
+		if (openTerminalHeroBtn) openTerminalHeroBtn.textContent = 'Abrir consola';
 	}
 
 	function toggle(): void {
@@ -76,14 +80,14 @@ export function initTerminal(): TerminalController {
 
 	function createEntry(commandText?: string): { entry: HTMLDivElement; body: HTMLDivElement } {
 		const entry = document.createElement('div');
-		entry.className = 'entry';
+		entry.className = 'flex flex-col gap-1.5';
 
 		if (commandText !== undefined) {
 			const cmdLine = document.createElement('div');
-			cmdLine.className = 'entry-cmd';
+			cmdLine.className = 'flex items-center gap-2 text-dracula-ink';
 
 			const promptSpan = document.createElement('span');
-			promptSpan.className = 'entry-prompt';
+			promptSpan.className = 'font-bold text-dracula-purple';
 			promptSpan.textContent = '$';
 
 			const textSpan = document.createElement('span');
@@ -94,7 +98,7 @@ export function initTerminal(): TerminalController {
 		}
 
 		const body = document.createElement('div');
-		body.className = 'entry-body';
+		body.className = 'border-l border-dracula-comment pl-3 text-dracula-ink';
 		entry.appendChild(body);
 
 		terminalOutput?.appendChild(entry);
@@ -104,10 +108,10 @@ export function initTerminal(): TerminalController {
 	}
 
 	function renderHelp(container: HTMLElement): void {
-		appendLine(container, 'Comandos disponibles:', 'accent');
+		appendLine(container, 'Comandos disponibles:', 'text-dracula-purple');
 
 		const grid = document.createElement('div');
-		grid.className = 'help-grid';
+		grid.className = 'my-1 grid grid-cols-1 gap-x-3 gap-y-1 sm:grid-cols-[95px_1fr]';
 
 		const entries: Array<[string, string]> = [
 			['help', 'Lista todos los comandos disponibles'],
@@ -121,11 +125,11 @@ export function initTerminal(): TerminalController {
 
 		for (const [cmd, desc] of entries) {
 			const cmdEl = document.createElement('span');
-			cmdEl.className = 'ok';
+			cmdEl.className = 'text-dracula-green';
 			cmdEl.textContent = cmd;
 
 			const descEl = document.createElement('span');
-			descEl.className = 'muted';
+			descEl.className = 'text-dracula-dim';
 			descEl.textContent = desc;
 
 			grid.append(cmdEl, descEl);
@@ -135,32 +139,29 @@ export function initTerminal(): TerminalController {
 		appendLine(
 			container,
 			'Atajos: ↑/↓ historial · Tab autocompletar · Ctrl+L limpiar · Esc cerrar',
-			'muted'
+			'text-dracula-dim'
 		);
 	}
 
 	function renderAbout(container: HTMLElement): void {
 		const box = document.createElement('div');
-		box.className = 'tui-box';
+		box.className = 'border-y border-dracula-rule py-2.5';
 
 		const title = document.createElement('h2');
-		title.className = 'tui-box-title';
+		title.className = 'm-0 mb-1.5 text-[13px] font-semibold text-dracula-purple';
 		title.textContent = `${PROFILE.name} — ${PROFILE.role}`;
 
 		box.appendChild(title);
 
 		for (const paragraph of PROFILE.bio) {
 			const p = document.createElement('p');
-			p.style.margin = '0 0 6px';
+			p.className = 'm-0 mb-1.5 text-dracula-soft';
 			p.textContent = paragraph;
 			box.appendChild(p);
 		}
 
 		const linksLine = document.createElement('div');
-		linksLine.style.display = 'flex';
-		linksLine.style.gap = '12px';
-		linksLine.style.flexWrap = 'wrap';
-		linksLine.style.marginTop = '8px';
+		linksLine.className = 'mt-2 flex flex-wrap gap-3';
 
 		linksLine.append(
 			createSafeLink(PROFILE.linkedinUrl, 'LinkedIn'),
@@ -173,15 +174,14 @@ export function initTerminal(): TerminalController {
 
 	function renderLinkedin(container: HTMLElement): void {
 		const box = document.createElement('div');
-		box.className = 'tui-box';
+		box.className = 'border-y border-dracula-rule py-2.5';
 
 		const title = document.createElement('div');
-		title.className = 'tui-box-title';
+		title.className = 'mb-1.5 text-[13px] font-semibold text-dracula-purple';
 		title.textContent = 'LinkedIn — Perfil profesional';
 
 		const desc = document.createElement('div');
-		desc.className = 'muted';
-		desc.style.marginBottom = '6px';
+		desc.className = 'mb-1.5 text-dracula-dim';
 		desc.textContent = `${PROFILE.name} (${PROFILE.role})`;
 
 		const link = createSafeLink(PROFILE.linkedinUrl, PROFILE.linkedinUrl);
@@ -191,21 +191,21 @@ export function initTerminal(): TerminalController {
 	}
 
 	function renderStack(container: HTMLElement): void {
-		appendLine(container, 'Stack técnico:', 'accent');
+		appendLine(container, 'Stack técnico:', 'text-dracula-purple');
 
 		const grid = document.createElement('div');
-		grid.className = 'stack-grid';
+		grid.className = 'mt-1.5 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3';
 
 		for (const group of PROFILE.stackGroups) {
 			const box = document.createElement('div');
-			box.className = 'tui-box';
+			box.className = 'border-y border-dracula-rule py-2.5';
 
 			const title = document.createElement('h3');
-			title.className = 'tui-box-title';
+			title.className = 'm-0 mb-1.5 text-[13px] font-semibold text-dracula-pink';
 			title.textContent = group.title;
 
 			const list = document.createElement('ul');
-			list.className = 'tui-list';
+			list.className = 'm-0 pl-4 text-dracula-soft';
 
 			for (const item of group.items) {
 				const li = document.createElement('li');
@@ -221,47 +221,53 @@ export function initTerminal(): TerminalController {
 	}
 
 	async function renderProjects(container: HTMLElement, userArg?: string): Promise<void> {
-		const statusLine = appendLine(container, 'Consultando /api/github...', 'warn');
+		const statusLine = appendLine(container, 'Consultando /api/github...', 'text-dracula-purple');
 
 		try {
 			const repos = await fetchGithubRepos(userArg);
 			statusLine.remove();
 
 			if (repos.length === 0) {
-				appendLine(container, 'No se encontraron repositorios públicos.', 'muted');
+				appendLine(container, 'No se encontraron repositorios públicos.', 'text-dracula-dim');
 				return;
 			}
 
 			appendLine(
 				container,
 				`Mostrando ${repos.length} repositorios actualizados recientemente:`,
-				'ok'
+				'text-dracula-green'
 			);
 
 			const grid = document.createElement('div');
-			grid.className = 'repos-grid';
+			grid.className = 'mt-1.5 flex flex-col';
 
 			for (const repo of repos) {
 				const card = document.createElement('article');
-				card.className = 'repo-card';
+				card.className =
+					'repo-card flex flex-col gap-1 border-b border-dracula-rule border-l-2 border-l-transparent px-2.5 py-2 hover:border-l-dracula-purple hover:bg-dracula-hover';
 
-				const link = createSafeLink(repo.html_url, repo.name, 'repo-name');
+				const link = createSafeLink(
+					repo.html_url,
+					repo.name,
+					'repo-name break-words font-semibold text-dracula-cyan'
+				);
 
 				const desc = document.createElement('p');
-				desc.className = 'repo-desc';
+				desc.className = 'm-0 text-xs text-dracula-soft';
 				desc.textContent = repo.description ?? 'Sin descripción';
 
 				const meta = document.createElement('div');
-				meta.className = 'repo-meta';
+				meta.className = 'flex flex-wrap gap-3 text-[11px] text-dracula-dim';
 
 				if (repo.language) {
 					const lang = document.createElement('span');
-					lang.className = 'repo-lang';
+					lang.className = 'text-dracula-pink';
 					lang.textContent = repo.language;
 					meta.appendChild(lang);
 				}
 
 				const stars = document.createElement('span');
+				stars.className = 'text-dracula-yellow';
 				stars.textContent = `★ ${repo.stargazers_count}`;
 
 				const forks = document.createElement('span');
@@ -278,7 +284,7 @@ export function initTerminal(): TerminalController {
 			container.appendChild(grid);
 		} catch (error) {
 			const message = error instanceof Error ? error.message : 'Error desconocido';
-			statusLine.className = 'err';
+			statusLine.className = 'text-dracula-red';
 			statusLine.textContent = `Error al consultar GitHub: ${message}`;
 		} finally {
 			scrollToBottom();
@@ -286,59 +292,74 @@ export function initTerminal(): TerminalController {
 	}
 
 	function renderContact(container: HTMLElement): void {
-		appendLine(container, 'Completá el formulario para enviar un mensaje al backend:', 'accent');
+		appendLine(
+			container,
+			'Completá el formulario para enviar un mensaje al backend:',
+			'text-dracula-purple'
+		);
 
 		const form = document.createElement('form');
-		form.className = 'contact-form';
+		form.className =
+			'contact-form mt-2 flex max-w-[540px] flex-col gap-2.5 border-t border-dracula-rule py-3';
 
 		const uid = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
+		const inputClasses =
+			'w-full border border-dracula-comment bg-dracula-surface px-2.5 py-2 font-mono text-[13px] text-dracula-ink placeholder:text-dracula-dim focus:border-dracula-purple focus:bg-dracula-bar';
+
 		const nameField = document.createElement('div');
-		nameField.className = 'field';
+		nameField.className = 'flex flex-col gap-1';
 		const nameLabel = document.createElement('label');
+		nameLabel.className = 'text-xs text-dracula-dim';
 		nameLabel.htmlFor = `contact-name-${uid}`;
 		nameLabel.textContent = 'Nombre';
 		const nameInput = document.createElement('input');
 		nameInput.id = `contact-name-${uid}`;
+		nameInput.className = inputClasses;
 		nameInput.type = 'text';
 		nameInput.required = true;
 		nameInput.placeholder = 'Tu nombre';
 		nameField.append(nameLabel, nameInput);
 
 		const emailField = document.createElement('div');
-		emailField.className = 'field';
+		emailField.className = 'flex flex-col gap-1';
 		const emailLabel = document.createElement('label');
+		emailLabel.className = 'text-xs text-dracula-dim';
 		emailLabel.htmlFor = `contact-email-${uid}`;
 		emailLabel.textContent = 'Email';
 		const emailInput = document.createElement('input');
 		emailInput.id = `contact-email-${uid}`;
+		emailInput.className = inputClasses;
 		emailInput.type = 'email';
 		emailInput.required = true;
 		emailInput.placeholder = 'tu@email.com';
 		emailField.append(emailLabel, emailInput);
 
 		const msgField = document.createElement('div');
-		msgField.className = 'field';
+		msgField.className = 'flex flex-col gap-1';
 		const msgLabel = document.createElement('label');
+		msgLabel.className = 'text-xs text-dracula-dim';
 		msgLabel.htmlFor = `contact-msg-${uid}`;
 		msgLabel.textContent = 'Mensaje';
 		const msgInput = document.createElement('textarea');
 		msgInput.id = `contact-msg-${uid}`;
+		msgInput.className = inputClasses;
 		msgInput.rows = 3;
 		msgInput.required = true;
 		msgInput.placeholder = 'Contame sobre tu proyecto o consulta...';
 		msgField.append(msgLabel, msgInput);
 
 		const actions = document.createElement('div');
-		actions.className = 'form-actions';
+		actions.className = 'flex flex-wrap items-center gap-3.5';
 
 		const submitBtn = document.createElement('button');
 		submitBtn.type = 'submit';
-		submitBtn.className = 'submit-btn';
+		submitBtn.className =
+			'cursor-pointer border border-dracula-purple bg-transparent px-4 py-1.5 font-mono text-[13px] font-semibold text-dracula-purple hover:bg-dracula-purple hover:text-dracula-bar disabled:cursor-not-allowed disabled:opacity-55';
 		submitBtn.textContent = 'Enviar mensaje';
 
 		const feedback = document.createElement('span');
-		feedback.className = 'muted';
+		feedback.className = 'text-dracula-dim';
 
 		actions.append(submitBtn, feedback);
 		form.append(nameField, emailField, msgField, actions);
@@ -391,7 +412,7 @@ export function initTerminal(): TerminalController {
 				appendLine(
 					body,
 					`Comando no encontrado: "${cmd}". Escribí "help" para ver los comandos disponibles.`,
-					'err'
+					'text-dracula-red'
 				);
 		}
 
@@ -399,7 +420,7 @@ export function initTerminal(): TerminalController {
 	}
 
 	toggleTerminalBtn?.addEventListener('click', toggle);
-	openTerminalHeroBtn?.addEventListener('click', open);
+	openTerminalHeroBtn?.addEventListener('click', toggle);
 	closeTerminalBtn?.addEventListener('click', close);
 
 	for (const button of commandButtons) {
@@ -465,7 +486,7 @@ export function initTerminal(): TerminalController {
 	});
 
 	const { body } = createEntry();
-	appendLine(body, `Consola interactiva de ${PROFILE.name}`, 'ok');
+	appendLine(body, `Consola interactiva de ${PROFILE.name}`, 'text-dracula-green');
 	renderHelp(body);
 
 	return { isOpen, open, close, toggle };
