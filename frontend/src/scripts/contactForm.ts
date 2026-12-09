@@ -19,23 +19,23 @@ export function attachContactHandler(
 		};
 
 		if (!payload.name || !payload.email || !payload.message) {
-			feedback.className = 'err';
+			feedback.className = 'text-dracula-red';
 			feedback.textContent = 'Completá nombre, email y mensaje.';
 			return;
 		}
 
 		submitBtn.disabled = true;
-		feedback.className = 'warn';
+		feedback.className = 'text-dracula-purple';
 		feedback.textContent = 'Enviando...';
 
 		try {
 			await postContactMessage(payload);
-			feedback.className = 'ok';
+			feedback.className = 'text-dracula-green';
 			feedback.textContent = 'Mensaje enviado correctamente.';
 			form.reset();
 		} catch (error) {
 			const message = error instanceof Error ? error.message : 'Error al enviar';
-			feedback.className = 'err';
+			feedback.className = 'text-dracula-red';
 			feedback.textContent = `Error: ${message}`;
 		} finally {
 			submitBtn.disabled = false;

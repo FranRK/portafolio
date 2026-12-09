@@ -32,7 +32,7 @@ export const PROFILE: ProfileData = {
 		},
 		{
 			title: 'frontend',
-			items: ['Astro (static)', 'TypeScript estricto', 'CSS nativo', 'Consola interactiva']
+			items: ['Astro (static)', 'TypeScript estricto', 'Tailwind CSS v4', 'Consola interactiva']
 		},
 		{
 			title: 'infraestructura',

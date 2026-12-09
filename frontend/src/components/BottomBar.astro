@@ -2,7 +2,9 @@
 import { PROFILE } from '../data/profile';
 ---
 
-<footer class="bottom-bar">
-	<span><span class="bottom-tag">:{PROFILE.shortHandle}</span> utf-8 unix</span>
+<footer
+	class="flex w-full flex-wrap items-center justify-between gap-3 border-t border-dracula-rule bg-dracula-bar px-4 py-2 text-xs text-dracula-dim sm:px-8 md:px-11"
+>
+	<span><span class="font-semibold text-dracula-purple">:{PROFILE.shortHandle}</span> utf-8 unix</span>
 	<span>Tecla ` o botón Consola para abrir la terminal interactiva</span>
 </footer>

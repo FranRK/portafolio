@@ -2,30 +2,30 @@
 import { PROFILE } from '../data/profile';
 ---
 
-<section id="contacto" class="term-section">
-	<div class="section-bar">
-		<h2 class="section-path">~/contacto</h2>
-		<span class="section-hint">POST /api/contact</span>
+<section id="contacto" class="flex w-full flex-col gap-4">
+	<div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-dracula-comment pb-2">
+		<h2 class="m-0 text-[15px] font-semibold text-dracula-purple">~/contacto</h2>
+		<span class="text-xs text-dracula-dim">POST /api/contact</span>
 	</div>
 
-	<div class="contact-layout">
-		<div class="contact-channels">
-			<p class="contact-copy">
+	<div class="grid grid-cols-1 items-start gap-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+		<div class="flex flex-col gap-3.5">
+			<p class="m-0 max-w-[56ch] text-dracula-soft">
 				Podés escribirme por LinkedIn, revisar mis repositorios en GitHub o mandar un mensaje
 				directo desde el formulario.
 			</p>
-			<div class="meta-table">
-				<div class="meta-row">
-					<span class="meta-key">linkedin</span>
-					<span class="meta-val">
+			<div class="flex flex-col border border-dracula-rule bg-dracula-surface px-3.5 py-0.5 text-[13px]">
+				<div class="grid grid-cols-1 gap-0.5 border-b border-dracula-rule py-2 sm:grid-cols-[104px_minmax(0,1fr)] sm:gap-3">
+					<span class="text-dracula-yellow">linkedin</span>
+					<span class="break-all text-dracula-soft">
 						<a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">
 							{PROFILE.linkedinUrl}
 						</a>
 					</span>
 				</div>
-				<div class="meta-row">
-					<span class="meta-key">github</span>
-					<span class="meta-val">
+				<div class="grid grid-cols-1 gap-0.5 py-2 sm:grid-cols-[104px_minmax(0,1fr)] sm:gap-3">
+					<span class="text-dracula-yellow">github</span>
+					<span class="break-all text-dracula-soft">
 						<a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
 							{PROFILE.githubUrl}
 						</a>
@@ -34,34 +34,49 @@ import { PROFILE } from '../data/profile';
 			</div>
 		</div>
 
-		<form id="visual-contact-form" class="visual-contact-form">
-			<div class="field">
-				<label for="visual-name">Nombre</label>
-				<input id="visual-name" type="text" name="name" required placeholder="Tu nombre" />
+		<form id="visual-contact-form" class="flex max-w-[620px] flex-col gap-3.5">
+			<div class="flex flex-col gap-1">
+				<label for="visual-name" class="text-xs text-dracula-dim">Nombre</label>
+				<input
+					id="visual-name"
+					type="text"
+					name="name"
+					required
+					placeholder="Tu nombre"
+					class="w-full border border-dracula-comment bg-dracula-surface px-2.5 py-2 font-mono text-[13px] text-dracula-ink placeholder:text-dracula-dim focus:border-dracula-purple focus:bg-dracula-bar"
+				/>
 			</div>
-			<div class="field">
-				<label for="visual-email">Email</label>
+			<div class="flex flex-col gap-1">
+				<label for="visual-email" class="text-xs text-dracula-dim">Email</label>
 				<input
 					id="visual-email"
 					type="email"
 					name="email"
 					required
 					placeholder="tu@email.com"
+					class="w-full border border-dracula-comment bg-dracula-surface px-2.5 py-2 font-mono text-[13px] text-dracula-ink placeholder:text-dracula-dim focus:border-dracula-purple focus:bg-dracula-bar"
 				/>
 			</div>
-			<div class="field">
-				<label for="visual-message">Mensaje</label>
+			<div class="flex flex-col gap-1">
+				<label for="visual-message" class="text-xs text-dracula-dim">Mensaje</label>
 				<textarea
 					id="visual-message"
 					name="message"
 					rows={3}
 					required
 					placeholder="Contame sobre tu proyecto, propuesta o consulta"
+					class="w-full border border-dracula-comment bg-dracula-surface px-2.5 py-2 font-mono text-[13px] text-dracula-ink placeholder:text-dracula-dim focus:border-dracula-purple focus:bg-dracula-bar"
 				></textarea>
 			</div>
-			<div class="form-actions">
-				<button type="submit" id="visual-submit" class="submit-btn">Enviar mensaje</button>
-				<span id="visual-feedback" class="muted"></span>
+			<div class="flex flex-wrap items-center gap-3.5">
+				<button
+					type="submit"
+					id="visual-submit"
+					class="cursor-pointer border border-dracula-purple bg-transparent px-4 py-1.5 font-mono text-[13px] font-semibold text-dracula-purple hover:bg-dracula-purple hover:text-dracula-bar disabled:cursor-not-allowed disabled:opacity-55"
+				>
+					Enviar mensaje
+				</button>
+				<span id="visual-feedback" class="text-dracula-dim"></span>
 			</div>
 		</form>
 	</div>
