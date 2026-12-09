@@ -299,8 +299,9 @@ async fn main() {
     tracing_subscriber::fmt::init();
 
     let state = AppState::from_env();
-    let addr = "0.0.0.0:3000";
-    let listener = tokio::net::TcpListener::bind(addr)
+    let port = env::var("PORT").unwrap_or_else(|_| "3000".to_string());
+    let addr = format!("0.0.0.0:{port}");
+    let listener = tokio::net::TcpListener::bind(&addr)
         .await
         .expect("failed to bind TCP listener");
 
