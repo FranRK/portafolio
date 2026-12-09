@@ -1,6 +1,7 @@
 import { attachContactHandler } from './contactForm';
 import { refreshHealth } from './showcase';
 import { initTerminal } from './terminal';
+import { initCommandTicker } from './ticker';
 
 function initWipModal(): { isOpen: () => boolean; close: () => void } {
 	const wipModal = document.getElementById('wip-modal');
@@ -28,6 +29,7 @@ function initWipModal(): { isOpen: () => boolean; close: () => void } {
 export function initPortfolio(): void {
 	const wip = initWipModal();
 	const terminal = initTerminal();
+	initCommandTicker();
 
 	document.addEventListener('keydown', (event: KeyboardEvent) => {
 		if (event.key !== 'Escape') return;

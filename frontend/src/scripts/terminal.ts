@@ -1,16 +1,18 @@
 import { PROFILE } from '../data/profile';
-import { fetchGithubRepos } from './api';
+import { PROJECTS, type Project } from '../data/projects';
+import { type GithubRepo, fetchGithubRepos } from './api';
 import { attachContactHandler } from './contactForm';
-import { appendLine, createSafeLink, isEditableTarget } from './dom';
+import { appendLine, createSafeLink } from './dom';
 
 const AVAILABLE_COMMANDS = [
-	'help',
-	'about',
+	'whoami',
+	'quiensoy',
 	'projects',
+	'open',
 	'stack',
-	'linkedin',
 	'contact',
-	'clear'
+	'clear',
+	'help'
 ] as const;
 
 export interface TerminalController {
@@ -35,10 +37,10 @@ export function initTerminal(): TerminalController {
 	const terminalOutput = document.getElementById('terminal-output');
 	const promptForm = document.getElementById('prompt-form');
 	const commandInput = document.getElementById('command-input') as HTMLInputElement | null;
-	const commandButtons = document.querySelectorAll<HTMLButtonElement>('[data-cmd]');
 
 	const commandHistory: string[] = [];
 	let historyCursor = 0;
+	let cachedGithubRepos: GithubRepo[] | null = null;
 
 	function scrollToBottom(): void {
 		if (terminalOutput) {
@@ -78,234 +80,215 @@ export function initTerminal(): TerminalController {
 		}
 	}
 
-	function createEntry(commandText?: string): { entry: HTMLDivElement; body: HTMLDivElement } {
+	function createEntry(commandText: string): HTMLDivElement {
 		const entry = document.createElement('div');
-		entry.className = 'flex flex-col gap-1.5';
+		entry.className = 'flex flex-col gap-1';
 
-		if (commandText !== undefined) {
-			const cmdLine = document.createElement('div');
-			cmdLine.className = 'flex items-center gap-2 text-dracula-ink';
+		const cmdLine = document.createElement('div');
+		cmdLine.className = 'flex items-center gap-2 text-dracula-ink';
 
-			const promptSpan = document.createElement('span');
-			promptSpan.className = 'font-bold text-dracula-purple';
-			promptSpan.textContent = '$';
+		const promptSpan = document.createElement('span');
+		promptSpan.className = 'font-semibold text-dracula-purple';
+		promptSpan.textContent = `${PROFILE.shortHandle}@portafolio:~$`;
 
-			const textSpan = document.createElement('span');
-			textSpan.textContent = commandText;
+		const textSpan = document.createElement('span');
+		textSpan.textContent = commandText;
 
-			cmdLine.append(promptSpan, textSpan);
-			entry.appendChild(cmdLine);
-		}
+		cmdLine.append(promptSpan, textSpan);
 
 		const body = document.createElement('div');
-		body.className = 'border-l border-dracula-comment pl-3 text-dracula-ink';
-		entry.appendChild(body);
+		body.className = 'flex flex-col gap-1 pl-2 text-dracula-soft';
 
+		entry.append(cmdLine, body);
 		terminalOutput?.appendChild(entry);
 		scrollToBottom();
 
-		return { entry, body };
+		return body;
 	}
 
-	function renderHelp(container: HTMLElement): void {
-		appendLine(container, 'Comandos disponibles:', 'text-dracula-purple');
+	function openExternalUrl(url: string, container: HTMLElement): void {
+		appendLine(container, `abriendo ${url}`, 'text-dracula-dim');
+		window.open(url, '_blank', 'noopener,noreferrer');
+	}
 
-		const grid = document.createElement('div');
-		grid.className = 'my-1 grid grid-cols-1 gap-x-3 gap-y-1 sm:grid-cols-[95px_1fr]';
+	function findCuratedProject(query: string): Project | undefined {
+		const needle = query.trim().toLowerCase();
+		return PROJECTS.find(
+			(project) =>
+				project.slug.toLowerCase() === needle || project.title.toLowerCase() === needle
+		);
+	}
 
-		const entries: Array<[string, string]> = [
-			['help', 'Lista todos los comandos disponibles'],
-			['about', 'Perfil, carrera y enlaces principales'],
-			['projects', 'Consulta /api/github (opcional: projects <usuario>)'],
-			['stack', 'Tecnologías y arquitectura del proyecto'],
-			['linkedin', 'Enlace directo a mi perfil de LinkedIn'],
-			['contact', 'Despliega formulario conectado a POST /api/contact'],
-			['clear', 'Limpia el historial de la consola']
-		];
-
-		for (const [cmd, desc] of entries) {
-			const cmdEl = document.createElement('span');
-			cmdEl.className = 'text-dracula-green';
-			cmdEl.textContent = cmd;
-
-			const descEl = document.createElement('span');
-			descEl.className = 'text-dracula-dim';
-			descEl.textContent = desc;
-
-			grid.append(cmdEl, descEl);
+	function renderWhoami(container: HTMLElement): void {
+		appendLine(container, `${PROFILE.name} — ${PROFILE.role}`, 'text-dracula-purple');
+		for (const paragraph of PROFILE.bio) {
+			appendLine(container, paragraph, 'text-dracula-soft');
 		}
-
-		container.appendChild(grid);
 		appendLine(
 			container,
-			'Atajos: ↑/↓ historial · Tab autocompletar · Ctrl+L limpiar · Esc cerrar',
+			`github: ${PROFILE.githubUrl} | linkedin: ${PROFILE.linkedinUrl}`,
 			'text-dracula-dim'
 		);
 	}
 
-	function renderAbout(container: HTMLElement): void {
-		const box = document.createElement('div');
-		box.className = 'border-y border-dracula-rule py-2.5';
-
-		const title = document.createElement('h2');
-		title.className = 'm-0 mb-1.5 text-[13px] font-semibold text-dracula-purple';
-		title.textContent = `${PROFILE.name} — ${PROFILE.role}`;
-
-		box.appendChild(title);
-
-		for (const paragraph of PROFILE.bio) {
-			const p = document.createElement('p');
-			p.className = 'm-0 mb-1.5 text-dracula-soft';
-			p.textContent = paragraph;
-			box.appendChild(p);
+	function renderHelp(container: HTMLElement): void {
+		const lines: string[] = [
+			'whoami / quiensoy               breve descripción',
+			'projects [usuario]              lista repositorios (/api/github)',
+			'open github | linkedin          abre red social en nueva pestaña',
+			'open projects <nombre> [--web]  abre repo de GitHub o página del proyecto',
+			'stack                           muestra stack técnico',
+			'contact                         despliega formulario de contacto',
+			'clear                           limpia la consola'
+		];
+		for (const line of lines) {
+			appendLine(container, line, 'text-dracula-dim');
 		}
-
-		const linksLine = document.createElement('div');
-		linksLine.className = 'mt-2 flex flex-wrap gap-3';
-
-		linksLine.append(
-			createSafeLink(PROFILE.linkedinUrl, 'LinkedIn'),
-			createSafeLink(PROFILE.githubUrl, `GitHub (${PROFILE.githubUser})`)
-		);
-
-		box.appendChild(linksLine);
-		container.appendChild(box);
-	}
-
-	function renderLinkedin(container: HTMLElement): void {
-		const box = document.createElement('div');
-		box.className = 'border-y border-dracula-rule py-2.5';
-
-		const title = document.createElement('div');
-		title.className = 'mb-1.5 text-[13px] font-semibold text-dracula-purple';
-		title.textContent = 'LinkedIn — Perfil profesional';
-
-		const desc = document.createElement('div');
-		desc.className = 'mb-1.5 text-dracula-dim';
-		desc.textContent = `${PROFILE.name} (${PROFILE.role})`;
-
-		const link = createSafeLink(PROFILE.linkedinUrl, PROFILE.linkedinUrl);
-
-		box.append(title, desc, link);
-		container.appendChild(box);
 	}
 
 	function renderStack(container: HTMLElement): void {
-		appendLine(container, 'Stack técnico:', 'text-dracula-purple');
-
-		const grid = document.createElement('div');
-		grid.className = 'mt-1.5 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3';
-
 		for (const group of PROFILE.stackGroups) {
-			const box = document.createElement('div');
-			box.className = 'border-y border-dracula-rule py-2.5';
-
-			const title = document.createElement('h3');
-			title.className = 'm-0 mb-1.5 text-[13px] font-semibold text-dracula-pink';
-			title.textContent = group.title;
-
-			const list = document.createElement('ul');
-			list.className = 'm-0 pl-4 text-dracula-soft';
-
-			for (const item of group.items) {
-				const li = document.createElement('li');
-				li.textContent = item;
-				list.appendChild(li);
-			}
-
-			box.append(title, list);
-			grid.appendChild(box);
+			appendLine(container, `${group.title}: ${group.items.join(', ')}`, 'text-dracula-soft');
 		}
-
-		container.appendChild(grid);
 	}
 
 	async function renderProjects(container: HTMLElement, userArg?: string): Promise<void> {
-		const statusLine = appendLine(container, 'Consultando /api/github...', 'text-dracula-purple');
+		const statusLine = appendLine(container, 'consultando /api/github...', 'text-dracula-dim');
 
 		try {
 			const repos = await fetchGithubRepos(userArg);
+			if (!userArg) {
+				cachedGithubRepos = repos;
+			}
 			statusLine.remove();
 
 			if (repos.length === 0) {
-				appendLine(container, 'No se encontraron repositorios públicos.', 'text-dracula-dim');
+				appendLine(container, 'sin repositorios públicos.', 'text-dracula-dim');
 				return;
 			}
 
-			appendLine(
-				container,
-				`Mostrando ${repos.length} repositorios actualizados recientemente:`,
-				'text-dracula-green'
-			);
-
-			const grid = document.createElement('div');
-			grid.className = 'mt-1.5 flex flex-col';
-
 			for (const repo of repos) {
-				const card = document.createElement('article');
-				card.className =
-					'repo-card flex flex-col gap-1 border-b border-dracula-rule border-l-2 border-l-transparent px-2.5 py-2 hover:border-l-dracula-purple hover:bg-dracula-hover';
+				const row = document.createElement('div');
+				row.className = 'repo-card flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-0.5';
 
 				const link = createSafeLink(
 					repo.html_url,
 					repo.name,
-					'repo-name break-words font-semibold text-dracula-cyan'
+					'repo-name font-semibold text-dracula-cyan'
 				);
 
-				const desc = document.createElement('p');
-				desc.className = 'm-0 text-xs text-dracula-soft';
-				desc.textContent = repo.description ?? 'Sin descripción';
-
-				const meta = document.createElement('div');
-				meta.className = 'flex flex-wrap gap-3 text-[11px] text-dracula-dim';
-
-				if (repo.language) {
-					const lang = document.createElement('span');
-					lang.className = 'text-dracula-pink';
-					lang.textContent = repo.language;
-					meta.appendChild(lang);
-				}
+				const lang = document.createElement('span');
+				lang.className = 'text-xs text-dracula-pink';
+				lang.textContent = repo.language ?? '-';
 
 				const stars = document.createElement('span');
-				stars.className = 'text-dracula-yellow';
-				stars.textContent = `★ ${repo.stargazers_count}`;
+				stars.className = 'text-xs text-dracula-yellow';
+				stars.textContent = `★${repo.stargazers_count}`;
 
-				const forks = document.createElement('span');
-				forks.textContent = `⑂ ${repo.forks_count}`;
+				const desc = document.createElement('span');
+				desc.className = 'text-xs text-dracula-soft';
+				desc.textContent = repo.description ?? 'sin descripción';
 
-				const updated = document.createElement('span');
-				updated.textContent = `upd ${repo.updated_at.slice(0, 10)}`;
-
-				meta.append(stars, forks, updated);
-				card.append(link, desc, meta);
-				grid.appendChild(card);
+				row.append(link, lang, stars, desc);
+				container.appendChild(row);
 			}
 
-			container.appendChild(grid);
+			appendLine(container, 'uso: open projects <nombre>', 'text-dracula-dim');
 		} catch (error) {
 			const message = error instanceof Error ? error.message : 'Error desconocido';
 			statusLine.className = 'text-dracula-red';
-			statusLine.textContent = `Error al consultar GitHub: ${message}`;
+			statusLine.textContent = `error: ${message}`;
 		} finally {
 			scrollToBottom();
 		}
 	}
 
-	function renderContact(container: HTMLElement): void {
+	async function handleOpen(container: HTMLElement, args: string[]): Promise<void> {
+		const sub = args[0]?.toLowerCase() ?? '';
+
+		if (sub === 'github') {
+			openExternalUrl(PROFILE.githubUrl, container);
+			return;
+		}
+
+		if (sub === 'linkedin') {
+			openExternalUrl(PROFILE.linkedinUrl, container);
+			return;
+		}
+
+		if (sub === 'projects' || sub === 'project') {
+			const rest = args.slice(1);
+			const preferWeb = rest.includes('--web');
+			const nameTokens = rest.filter((token) => token !== '--web');
+			const targetQuery = nameTokens.join(' ').trim();
+
+			if (!targetQuery) {
+				appendLine(container, 'uso: open projects <nombre> [--web]', 'text-dracula-dim');
+				return;
+			}
+
+			const curated = findCuratedProject(targetQuery);
+			if (curated) {
+				if (preferWeb) {
+					if (curated.hasDetailPage) {
+						const path = `/proyectos/${curated.slug}`;
+						appendLine(container, `abriendo ${path}`, 'text-dracula-dim');
+						window.location.assign(path);
+						return;
+					}
+					if (curated.liveUrl) {
+						openExternalUrl(curated.liveUrl, container);
+						return;
+					}
+				}
+
+				if (curated.repoUrl) {
+					openExternalUrl(curated.repoUrl, container);
+					return;
+				}
+				if (curated.hasDetailPage) {
+					const path = `/proyectos/${curated.slug}`;
+					appendLine(container, `abriendo ${path}`, 'text-dracula-dim');
+					window.location.assign(path);
+					return;
+				}
+				if (curated.liveUrl) {
+					openExternalUrl(curated.liveUrl, container);
+					return;
+				}
+			}
+
+			try {
+				const repos = cachedGithubRepos ?? (await fetchGithubRepos());
+				cachedGithubRepos = repos;
+				const needle = targetQuery.toLowerCase();
+				const ghRepo = repos.find((repo) => repo.name.toLowerCase() === needle);
+				if (ghRepo) {
+					openExternalUrl(ghRepo.html_url, container);
+					return;
+				}
+			} catch {
+				// Fall through to not found message
+			}
+
+			appendLine(container, `proyecto no encontrado: "${targetQuery}"`, 'text-dracula-red');
+			return;
+		}
+
 		appendLine(
 			container,
-			'Completá el formulario para enviar un mensaje al backend:',
-			'text-dracula-purple'
+			'uso: open <github|linkedin> | open projects <nombre> [--web]',
+			'text-dracula-dim'
 		);
+	}
 
+	function renderContact(container: HTMLElement): void {
 		const form = document.createElement('form');
-		form.className =
-			'contact-form mt-2 flex max-w-[540px] flex-col gap-2.5 border-t border-dracula-rule py-3';
+		form.className = 'contact-form mt-1 flex max-w-[540px] flex-col gap-2.5 py-2';
 
 		const uid = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-
 		const inputClasses =
-			'w-full border border-dracula-comment bg-dracula-surface px-2.5 py-2 font-mono text-[13px] text-dracula-ink placeholder:text-dracula-dim focus:border-dracula-purple focus:bg-dracula-bar';
+			'w-full border border-dracula-comment bg-dracula-surface px-2.5 py-1.5 font-mono text-[13px] text-dracula-ink placeholder:text-dracula-dim focus:border-dracula-purple focus:bg-dracula-bar';
 
 		const nameField = document.createElement('div');
 		nameField.className = 'flex flex-col gap-1';
@@ -354,8 +337,7 @@ export function initTerminal(): TerminalController {
 
 		const submitBtn = document.createElement('button');
 		submitBtn.type = 'submit';
-		submitBtn.className =
-			'cursor-pointer border border-dracula-purple bg-transparent px-4 py-1.5 font-mono text-[13px] font-semibold text-dracula-purple hover:bg-dracula-purple hover:text-dracula-bar disabled:cursor-not-allowed disabled:opacity-55';
+		submitBtn.className = 'btn-primary';
 		submitBtn.textContent = 'Enviar mensaje';
 
 		const feedback = document.createElement('span');
@@ -380,40 +362,38 @@ export function initTerminal(): TerminalController {
 
 		const parts = trimmed.split(/\s+/);
 		const cmd = parts[0]?.toLowerCase() ?? '';
-		const arg = parts[1];
+		const args = parts.slice(1);
 
 		if (cmd === 'clear') {
 			terminalOutput?.replaceChildren();
 			return;
 		}
 
-		const { body } = createEntry(trimmed);
+		const body = createEntry(trimmed);
 
 		switch (cmd) {
-			case 'help':
-				renderHelp(body);
-				break;
+			case 'whoami':
+			case 'quiensoy':
 			case 'about':
-				renderAbout(body);
+				renderWhoami(body);
 				break;
 			case 'projects':
-				await renderProjects(body, arg);
+				await renderProjects(body, args[0]);
+				break;
+			case 'open':
+				await handleOpen(body, args);
 				break;
 			case 'stack':
 				renderStack(body);
 				break;
-			case 'linkedin':
-				renderLinkedin(body);
-				break;
 			case 'contact':
 				renderContact(body);
 				break;
+			case 'help':
+				renderHelp(body);
+				break;
 			default:
-				appendLine(
-					body,
-					`Comando no encontrado: "${cmd}". Escribí "help" para ver los comandos disponibles.`,
-					'text-dracula-red'
-				);
+				appendLine(body, `sh: ${cmd}: comando no encontrado`, 'text-dracula-red');
 		}
 
 		scrollToBottom();
@@ -422,15 +402,6 @@ export function initTerminal(): TerminalController {
 	toggleTerminalBtn?.addEventListener('click', toggle);
 	openTerminalHeroBtn?.addEventListener('click', toggle);
 	closeTerminalBtn?.addEventListener('click', close);
-
-	for (const button of commandButtons) {
-		button.addEventListener('click', () => {
-			const cmd = button.dataset.cmd;
-			if (cmd) {
-				void runCommand(cmd);
-			}
-		});
-	}
 
 	promptForm?.addEventListener('submit', (event: SubmitEvent) => {
 		event.preventDefault();
@@ -471,23 +442,11 @@ export function initTerminal(): TerminalController {
 	});
 
 	document.addEventListener('keydown', (event: KeyboardEvent) => {
-		if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+		if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key === '.') {
 			event.preventDefault();
 			toggle();
-			return;
-		}
-
-		if (event.key === '`' && !event.ctrlKey && !event.metaKey && !event.altKey) {
-			if (!isEditableTarget(event.target)) {
-				event.preventDefault();
-				toggle();
-			}
 		}
 	});
-
-	const { body } = createEntry();
-	appendLine(body, `Consola interactiva de ${PROFILE.name}`, 'text-dracula-green');
-	renderHelp(body);
 
 	return { isOpen, open, close, toggle };
 }

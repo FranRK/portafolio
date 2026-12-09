@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/francisco-valentin-recalde-9622133a5/';
 
 test.describe('Portfolio Terminal E2E', () => {
-  test('loads curated projects, opens dedicated project page, toggles optional shell, and submits contact form', async ({
+  test('loads curated projects, toggles rudimentary console with Ctrl+., runs CLI commands, and submits contact form', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -35,10 +35,12 @@ test.describe('Portfolio Terminal E2E', () => {
     await page.locator('#close-wip-btn').click();
     await expect(page.locator('#wip-modal')).toBeHidden();
 
-    // Profile, LinkedIn, and terminal hidden by default
+    // Profile, LinkedIn, ticker, and terminal hidden by default
     await expect(page.getByRole('heading', { name: 'Francisco Valentin Recalde' })).toBeVisible();
     await expect(page.locator(`a[href="${LINKEDIN_URL}"]`).first()).toBeVisible();
+    await expect(page.locator('[data-command-ticker]').first()).toBeVisible();
     await expect(page.locator('#terminal-panel')).toBeHidden();
+    await expect(page.locator('button[data-cmd]')).toHaveCount(0);
 
     // Live /api/health status check
     const healthResponse = await healthResponsePromise;
@@ -51,8 +53,12 @@ test.describe('Portfolio Terminal E2E', () => {
 
     // Curated projects showcase renders selected projects
     await expect(page.locator('#projects-showcase .project-card')).toHaveCount(5);
-    await expect(page.locator('#projects-showcase')).toContainText('MarioBros-UNS');
-    await expect(page.locator('#projects-showcase')).toContainText('Proyecto de Arquitectura');
+
+    // Toggle terminal drawer via Ctrl + . keyboard shortcut
+    await page.keyboard.press('Control+.');
+    await expect(page.locator('#terminal-panel')).toBeVisible();
+    await page.keyboard.press('Control+.');
+    await expect(page.locator('#terminal-panel')).toBeHidden();
 
     // Open and close optional terminal drawer via center hero button
     await page.locator('#open-terminal-hero-btn').click();
@@ -64,12 +70,24 @@ test.describe('Portfolio Terminal E2E', () => {
     await page.locator('#toggle-terminal-btn').click();
     await expect(page.locator('#terminal-panel')).toBeVisible();
 
-    // Trigger "projects" via command button in terminal drawer (/api/github live)
+    const commandInput = page.locator('#command-input');
+
+    // Run whoami and quiensoy commands
+    await commandInput.fill('whoami');
+    await commandInput.press('Enter');
+    await expect(page.locator('#terminal-output')).toContainText('Francisco Valentin Recalde');
+
+    await commandInput.fill('quiensoy');
+    await commandInput.press('Enter');
+    await expect(page.locator('#terminal-output')).toContainText('Ingeniería en Sistemas');
+
+    // Run projects command (/api/github live)
     let githubRateLimited = false;
     const terminalGithubPromise = page.waitForResponse(
       (res) => res.url().includes('/api/github') && res.request().method() === 'GET'
     );
-    await page.locator('button[data-cmd="projects"]').click();
+    await commandInput.fill('projects');
+    await commandInput.press('Enter');
     const terminalGithubResponse = await terminalGithubPromise;
 
     if (terminalGithubResponse.status() === 200) {
@@ -81,43 +99,56 @@ test.describe('Portfolio Terminal E2E', () => {
           repos[0].name
         );
       } else {
-        await expect(page.locator('#terminal-output')).toContainText(
-          'No se encontraron repositorios públicos.'
-        );
+        await expect(page.locator('#terminal-output')).toContainText('sin repositorios públicos.');
       }
     } else {
       githubRateLimited = true;
       const errJson = (await terminalGithubResponse.json()) as { error?: string };
       expect(errJson.error).toBeTruthy();
-      await expect(page.locator('#terminal-output')).toContainText('Error al consultar GitHub:');
+      await expect(page.locator('#terminal-output')).toContainText('error:');
     }
 
-    // Trigger "contact" by typing in the terminal input and submit POST /api/contact
-    const commandInput = page.locator('#command-input');
-    await commandInput.fill('contact');
+    // Run open github & open projects portafolio commands
+    const githubPopupPromise = page.waitForEvent('popup');
+    await commandInput.fill('open github');
     await commandInput.press('Enter');
+    const githubPopup = await githubPopupPromise;
+    await expect(page.locator('#terminal-output')).toContainText('abriendo https://github.com/FranRK');
+    await githubPopup.close();
 
-    const contactForm = page.locator('#terminal-output .contact-form').last();
-    await expect(contactForm).toBeVisible();
+    const projectPopupPromise = page.waitForEvent('popup');
+    await commandInput.fill('open projects portafolio');
+    await commandInput.press('Enter');
+    const projectPopup = await projectPopupPromise;
+    await expect(page.locator('#terminal-output')).toContainText(
+      'abriendo https://github.com/FranRK/portafolio'
+    );
+    await projectPopup.close();
 
-    await contactForm.locator('input[type="text"]').fill('Fran Test');
-    await contactForm.locator('input[type="email"]').fill('fran@example.com');
-    await contactForm.locator('textarea').fill('Mensaje E2E desde Playwright');
+    // Run clear command
+    await commandInput.fill('clear');
+    await commandInput.press('Enter');
+    await expect(page.locator('#terminal-output')).toBeEmpty();
+
+    // Close terminal drawer
+    await page.locator('#close-terminal-btn').click();
+    await expect(page.locator('#terminal-panel')).toBeHidden();
+
+    // Submit visual contact form (POST /api/contact)
+    await page.locator('#visual-name').fill('Fran Test');
+    await page.locator('#visual-email').fill('fran@example.com');
+    await page.locator('#visual-message').fill('Mensaje E2E desde Playwright');
 
     const contactResponsePromise = page.waitForResponse(
       (res) => res.url().includes('/api/contact') && res.request().method() === 'POST'
     );
-    await contactForm.locator('button[type="submit"]').click();
+    await page.locator('#visual-submit').click();
     const contactResponse = await contactResponsePromise;
 
     expect(contactResponse.status()).toBe(200);
     const contactJson = (await contactResponse.json()) as { ok: boolean };
     expect(contactJson).toEqual({ ok: true });
-    await expect(contactForm).toContainText('Mensaje enviado correctamente.');
-
-    // Close terminal drawer
-    await page.locator('#close-terminal-btn').click();
-    await expect(page.locator('#terminal-panel')).toBeHidden();
+    await expect(page.locator('#visual-feedback')).toContainText('Mensaje enviado correctamente.');
 
     // Navigate to dedicated project detail page and return
     await page.locator('#projects-showcase a[href="/proyectos/portafolio"]').first().click();

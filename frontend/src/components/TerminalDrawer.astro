@@ -8,80 +8,24 @@ import { PROFILE } from '../data/profile';
 	aria-label="Consola interactiva"
 	hidden
 >
-	<div class="flex items-center justify-between gap-2.5 border-b border-dracula-rule bg-dracula-surface px-4 py-2">
-		<div class="inline-flex items-center gap-2 text-xs text-dracula-soft">
+	<div class="flex items-center justify-between gap-2.5 border-b border-dracula-rule bg-dracula-bar px-4 py-1.5">
+		<div class="inline-flex items-center gap-2 text-xs text-dracula-dim">
 			<span class="font-bold text-dracula-purple">tty01</span>
-			<span>{PROFILE.shortHandle}@portafolio:~$</span>
+			<span>{PROFILE.shortHandle}@portafolio:~</span>
 		</div>
-		<div class="flex items-center gap-3">
-			<span class="hidden text-[11px] text-dracula-dim sm:inline">
-				↑/↓ historial · Tab completar · Ctrl+L limpiar · Esc cerrar
+		<span class="ticker-viewport hidden sm:inline-block">
+			<span data-command-ticker class="ticker-text text-xs text-dracula-dim">
+				Ctrl + . para abrir o cerrar la consola
 			</span>
-			<button
-				type="button"
-				id="close-terminal-btn"
-				class="inline-flex cursor-pointer items-center border border-dracula-comment bg-transparent px-2.5 py-0.5 font-mono text-[13px] font-medium text-dracula-ink hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple"
-			>
-				Cerrar
-			</button>
-		</div>
+		</span>
+		<button type="button" id="close-terminal-btn" class="btn-secondary py-0.5 text-xs">
+			Cerrar
+		</button>
 	</div>
 
-	<nav class="flex flex-wrap gap-1.5 border-b border-dracula-rule bg-dracula-bar px-4 py-2" aria-label="Comandos rápidos">
-		<button
-			type="button"
-			class="cmd-btn cursor-pointer border border-dracula-rule bg-transparent px-2.5 py-0.5 font-mono text-xs text-dracula-cyan hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple"
-			data-cmd="help"
-		>
-			help
-		</button>
-		<button
-			type="button"
-			class="cmd-btn cursor-pointer border border-dracula-rule bg-transparent px-2.5 py-0.5 font-mono text-xs text-dracula-cyan hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple"
-			data-cmd="about"
-		>
-			about
-		</button>
-		<button
-			type="button"
-			class="cmd-btn cursor-pointer border border-dracula-rule bg-transparent px-2.5 py-0.5 font-mono text-xs text-dracula-cyan hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple"
-			data-cmd="projects"
-		>
-			projects
-		</button>
-		<button
-			type="button"
-			class="cmd-btn cursor-pointer border border-dracula-rule bg-transparent px-2.5 py-0.5 font-mono text-xs text-dracula-cyan hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple"
-			data-cmd="stack"
-		>
-			stack
-		</button>
-		<button
-			type="button"
-			class="cmd-btn cursor-pointer border border-dracula-rule bg-transparent px-2.5 py-0.5 font-mono text-xs text-dracula-cyan hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple"
-			data-cmd="linkedin"
-		>
-			linkedin
-		</button>
-		<button
-			type="button"
-			class="cmd-btn cursor-pointer border border-dracula-rule bg-transparent px-2.5 py-0.5 font-mono text-xs text-dracula-cyan hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple"
-			data-cmd="contact"
-		>
-			contact
-		</button>
-		<button
-			type="button"
-			class="cmd-btn cursor-pointer border border-dracula-rule bg-transparent px-2.5 py-0.5 font-mono text-xs text-dracula-dim hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple sm:ml-auto"
-			data-cmd="clear"
-		>
-			clear
-		</button>
-	</nav>
+	<div id="terminal-output" class="flex flex-1 flex-col gap-2.5 overflow-y-auto px-4 py-3" aria-live="polite"></div>
 
-	<div id="terminal-output" class="flex flex-1 flex-col gap-3.5 overflow-y-auto p-4" aria-live="polite"></div>
-
-	<form id="prompt-form" class="flex items-center gap-2 border-t border-dracula-rule bg-dracula-surface px-4 py-2.5" autocomplete="off">
+	<form id="prompt-form" class="flex items-center gap-2 border-t border-dracula-rule bg-dracula-bar px-4 py-2" autocomplete="off">
 		<label for="command-input" class="whitespace-nowrap select-none">
 			<span class="font-semibold text-dracula-purple">{PROFILE.shortHandle}@portafolio</span><span class="text-dracula-dim">:</span><span class="text-dracula-cyan">~</span><span class="text-dracula-dim">$</span>
 		</label>
@@ -90,7 +34,6 @@ import { PROFILE } from '../data/profile';
 			class="min-w-0 flex-1 border-none bg-transparent font-mono text-[13px] text-dracula-ink outline-none placeholder:text-dracula-dim"
 			type="text"
 			name="command"
-			placeholder="Escribí un comando (help, projects, linkedin, contact)..."
 			spellcheck="false"
 			autocapitalize="off"
 			autocomplete="off"
