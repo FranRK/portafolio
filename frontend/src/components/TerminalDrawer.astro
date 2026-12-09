@@ -1,0 +1,44 @@
+---
+import { PROFILE } from '../data/profile';
+---
+
+<aside id="terminal-panel" class="terminal-drawer" aria-label="Consola interactiva" hidden>
+	<div class="terminal-header">
+		<div class="terminal-title">
+			<span class="tty-badge">tty01</span>
+			<span>{PROFILE.shortHandle}@portfolio:~$</span>
+		</div>
+		<div class="terminal-controls">
+			<span class="terminal-hint">↑/↓ · Tab · Ctrl+L · Esc cerrar</span>
+			<button type="button" id="close-terminal-btn" class="tui-btn">[ × cerrar ]</button>
+		</div>
+	</div>
+
+	<nav class="command-bar" aria-label="Comandos rápidos">
+		<button type="button" class="cmd-btn" data-cmd="help">help</button>
+		<button type="button" class="cmd-btn" data-cmd="about">about</button>
+		<button type="button" class="cmd-btn" data-cmd="projects">projects</button>
+		<button type="button" class="cmd-btn" data-cmd="stack">stack</button>
+		<button type="button" class="cmd-btn" data-cmd="linkedin">linkedin</button>
+		<button type="button" class="cmd-btn" data-cmd="contact">contact</button>
+		<button type="button" class="cmd-btn cmd-btn-muted" data-cmd="clear">clear</button>
+	</nav>
+
+	<div id="terminal-output" class="terminal-output" aria-live="polite"></div>
+
+	<form id="prompt-form" class="prompt-bar" autocomplete="off">
+		<label for="command-input" class="prompt-label">
+			<span class="prompt-user">{PROFILE.shortHandle}@portfolio</span><span class="prompt-sep">:</span><span class="prompt-path">~</span><span class="prompt-sign">$</span>
+		</label>
+		<input
+			id="command-input"
+			class="command-input"
+			type="text"
+			name="command"
+			placeholder="Escribí un comando (help, projects, linkedin, contact)..."
+			spellcheck="false"
+			autocapitalize="off"
+			autocomplete="off"
+		/>
+	</form>
+</aside>

@@ -1,0 +1,74 @@
+---
+import { PROFILE } from '../data/profile';
+---
+
+<section id="contacto" class="tui-frame">
+	<div class="tui-frame-bar">
+		<span class="tui-frame-title">┌─ 04 / CONTACT</span>
+		<span class="tui-frame-meta">POST /api/contact</span>
+	</div>
+	<div class="tui-frame-body contact-layout">
+		<div class="contact-links-card">
+			<h2 class="contact-links-title">Canales directos</h2>
+			<p class="contact-links-copy">
+				Podés contactarme por LinkedIn, ver mi actividad en GitHub o enviar un mensaje directo
+				desde el formulario.
+			</p>
+			<div class="channel-list">
+				<div class="channel-row">
+					<span class="channel-label">LINKEDIN</span>
+					<a
+						href={PROFILE.linkedinUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="channel-url"
+					>
+						{PROFILE.linkedinUrl}
+					</a>
+				</div>
+				<div class="channel-row">
+					<span class="channel-label">GITHUB</span>
+					<a
+						href={PROFILE.githubUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="channel-url"
+					>
+						{PROFILE.githubUrl}
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<form id="visual-contact-form" class="visual-contact-form">
+			<div class="field">
+				<label for="visual-name">&gt; nombre</label>
+				<input id="visual-name" type="text" name="name" required placeholder="Tu nombre" />
+			</div>
+			<div class="field">
+				<label for="visual-email">&gt; email</label>
+				<input
+					id="visual-email"
+					type="email"
+					name="email"
+					required
+					placeholder="tu@email.com"
+				/>
+			</div>
+			<div class="field">
+				<label for="visual-message">&gt; mensaje</label>
+				<textarea
+					id="visual-message"
+					name="message"
+					rows={3}
+					required
+					placeholder="Contame sobre tu proyecto, propuesta o consulta..."
+				></textarea>
+			</div>
+			<div class="form-actions">
+				<button type="submit" id="visual-submit" class="submit-btn">[ enviar ]</button>
+				<span id="visual-feedback" class="muted"></span>
+			</div>
+		</form>
+	</div>
+</section>

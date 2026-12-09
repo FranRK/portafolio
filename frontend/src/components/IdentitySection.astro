@@ -1,0 +1,72 @@
+---
+import { PROFILE } from '../data/profile';
+---
+
+<section id="sobre-mi" class="tui-frame">
+	<div class="tui-frame-bar">
+		<span class="tui-frame-title">┌─ 01 / IDENTITY</span>
+		<span class="tui-frame-meta">whoami · perfil</span>
+	</div>
+	<div class="tui-frame-body identity-grid">
+		<div class="identity-intro">
+			<h1 class="hero-name">{PROFILE.name}</h1>
+			<p class="hero-role">{PROFILE.role}</p>
+			<div class="hero-bio">
+				{PROFILE.bio.map((paragraph) => <p>{paragraph}</p>)}
+			</div>
+			<div class="hero-actions">
+				<a
+					href={PROFILE.linkedinUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="tui-btn tui-btn-cyan"
+				>
+					[ ↗ LinkedIn ]
+				</a>
+				<a
+					href={PROFILE.githubUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="tui-btn"
+				>
+					[ ↗ GitHub ({PROFILE.githubUser}) ]
+				</a>
+				<a href="#contacto" class="tui-btn">[ contacto ]</a>
+				<button type="button" id="open-terminal-hero-btn" class="tui-btn tui-btn-primary">
+					[ &gt;_ consola ]
+				</button>
+			</div>
+		</div>
+
+		<div class="specs-table" aria-label="Resumen técnico">
+			<div class="spec-row">
+				<span class="spec-key">USER</span>
+				<span class="spec-val">{PROFILE.name}</span>
+			</div>
+			<div class="spec-row">
+				<span class="spec-key">CARRERA</span>
+				<span class="spec-val">{PROFILE.role}</span>
+			</div>
+			<div class="spec-row">
+				<span class="spec-key">GITHUB</span>
+				<span class="spec-val">
+					<a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
+						github.com/{PROFILE.githubUser} ↗
+					</a>
+				</span>
+			</div>
+			<div class="spec-row">
+				<span class="spec-key">LINKEDIN</span>
+				<span class="spec-val">
+					<a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">
+						in/francisco-valentin-recalde ↗
+					</a>
+				</span>
+			</div>
+			<div class="spec-row">
+				<span class="spec-key">RUNTIME</span>
+				<span class="spec-val">Rust / Axum + Astro static</span>
+			</div>
+		</div>
+	</div>
+</section>
