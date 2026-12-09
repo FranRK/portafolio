@@ -1,4 +1,6 @@
 ---
+import { PROFILE } from '../data/profile';
+import '../styles/portfolio.css';
 ---
 
 <!doctype html>
@@ -9,965 +11,239 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		<title>portfolio@tty01 — Terminal</title>
+		<meta
+			name="description"
+			content={`${PROFILE.name} — ${PROFILE.role}. Portafolio web con proyectos reales en GitHub, contacto y consola interactiva.`}
+		/>
+		<meta property="og:title" content={`${PROFILE.name} — Portafolio`} />
+		<meta
+			property="og:description"
+			content={`${PROFILE.role}. Proyectos en GitHub, stack técnico y terminal interactiva.`}
+		/>
+		<title>{PROFILE.name} — Portafolio</title>
 	</head>
 	<body>
-		<div class="tui-shell">
-			<header class="status-bar">
-				<div class="status-left">
-					<span class="tty-badge">tty01</span>
-					<span class="session-title">visitor@portfolio:~/</span>
+		<div class="app-shell">
+			<header class="topbar">
+				<div class="topbar-left">
+					<a href="#sobre-mi" class="brand-handle">
+						<span class="brand-prompt">$</span>
+						<span>{PROFILE.shortHandle}@portfolio</span>
+					</a>
+					<nav class="topbar-nav" aria-label="Navegación principal">
+						<a href="#sobre-mi" class="nav-link">Sobre mí</a>
+						<a href="#proyectos" class="nav-link">Proyectos</a>
+						<a href="#stack" class="nav-link">Stack</a>
+						<a href="#contacto" class="nav-link">Contacto</a>
+						<a href="#terminal-panel" class="nav-link nav-link-terminal">&gt;_ Terminal</a>
+					</nav>
 				</div>
-				<div class="status-right">
-					<span id="health-dot" class="health-dot is-checking" aria-hidden="true"></span>
-					<span id="health-text" class="health-text">checking /api/health...</span>
+
+				<div class="topbar-right">
+					<a
+						href={PROFILE.linkedinUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="btn btn-sm btn-linkedin"
+					>
+						LinkedIn ↗
+					</a>
+					<a
+						href={PROFILE.githubUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="btn btn-sm btn-secondary"
+					>
+						GitHub ↗
+					</a>
+					<div class="health-pill" title="Estado del backend en vivo">
+						<span id="health-dot" class="health-dot is-checking" aria-hidden="true"></span>
+						<span id="health-text" class="health-text">checking /api/health...</span>
+					</div>
 				</div>
 			</header>
 
-			<nav class="command-bar" aria-label="Comandos rápidos">
-				<button type="button" class="cmd-btn" data-cmd="help">help</button>
-				<button type="button" class="cmd-btn" data-cmd="about">about</button>
-				<button type="button" class="cmd-btn" data-cmd="projects">projects</button>
-				<button type="button" class="cmd-btn" data-cmd="stack">stack</button>
-				<button type="button" class="cmd-btn" data-cmd="contact">contact</button>
-				<button type="button" class="cmd-btn cmd-btn-muted" data-cmd="clear">clear</button>
-			</nav>
+			<div class="workspace">
+				<main class="portfolio-pane">
+					<section id="sobre-mi" class="hero-card">
+						<div class="hero-kicker">$ whoami --profile</div>
+						<h1 class="hero-name">{PROFILE.name}</h1>
+						<p class="hero-role">{PROFILE.role}</p>
+						<div class="hero-bio">
+							{PROFILE.bio.map((paragraph) => <p>{paragraph}</p>)}
+						</div>
+						<div class="hero-actions">
+							<a
+								href={PROFILE.linkedinUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="btn btn-linkedin"
+							>
+								Ver LinkedIn ↗
+							</a>
+							<a
+								href={PROFILE.githubUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="btn btn-secondary"
+							>
+								GitHub ({PROFILE.githubUser}) ↗
+							</a>
+							<a href="#contacto" class="btn btn-ghost">Enviar mensaje</a>
+						</div>
+					</section>
 
-			<main id="terminal-output" class="terminal-output" aria-live="polite"></main>
+					<section id="proyectos" class="section">
+						<div class="section-header">
+							<div>
+								<div class="section-kicker">$ ls -la ~/proyectos</div>
+								<h2 class="section-title">Proyectos en GitHub</h2>
+							</div>
+							<button type="button" id="refresh-projects-btn" class="btn btn-sm btn-ghost">
+								Actualizar
+							</button>
+						</div>
+						<div id="projects-showcase" aria-live="polite">
+							<div class="status-note">Cargando proyectos...</div>
+						</div>
+					</section>
 
-			<form id="prompt-form" class="prompt-bar" autocomplete="off">
-				<label for="command-input" class="prompt-label">
-					<span class="prompt-user">visitor@portfolio</span><span class="prompt-sep">:</span><span class="prompt-path">~</span><span class="prompt-sign">$</span>
-				</label>
-				<input
-					id="command-input"
-					class="command-input"
-					type="text"
-					name="command"
-					placeholder="Escribí un comando (help, about, projects, stack, contact, clear)..."
-					spellcheck="false"
-					autocapitalize="off"
-					autocomplete="off"
-				/>
-			</form>
+					<section id="stack" class="section">
+						<div>
+							<div class="section-kicker">$ cat stack.toml</div>
+							<h2 class="section-title">Stack técnico</h2>
+						</div>
+						<div class="stack-cards">
+							{
+								PROFILE.stackGroups.map((group) => (
+									<article class="stack-card">
+										<h3 class="stack-card-title">{group.title}</h3>
+										<ul class="stack-card-list">
+											{group.items.map((item) => <li>{item}</li>)}
+										</ul>
+									</article>
+								))
+							}
+						</div>
+					</section>
+
+					<section id="contacto" class="section">
+						<div>
+							<div class="section-kicker">$ ./contact --interactive</div>
+							<h2 class="section-title">Contacto y redes</h2>
+						</div>
+						<div class="contact-layout">
+							<div class="contact-links-card">
+								<h3>Conectemos</h3>
+								<p>
+									Podés escribirme directamente por LinkedIn, revisar mi código en GitHub o
+									dejarme un mensaje en este formulario.
+								</p>
+								<div class="social-stack">
+									<a
+										href={PROFILE.linkedinUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="btn btn-linkedin"
+									>
+										LinkedIn — {PROFILE.name} ↗
+									</a>
+									<a
+										href={PROFILE.githubUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="btn btn-secondary"
+									>
+										GitHub — @{PROFILE.githubUser} ↗
+									</a>
+								</div>
+							</div>
+
+							<form id="visual-contact-form" class="visual-contact-form">
+								<div class="field">
+									<label for="visual-name">Nombre</label>
+									<input
+										id="visual-name"
+										type="text"
+										name="name"
+										required
+										placeholder="Tu nombre"
+									/>
+								</div>
+								<div class="field">
+									<label for="visual-email">Email</label>
+									<input
+										id="visual-email"
+										type="email"
+										name="email"
+										required
+										placeholder="tu@email.com"
+									/>
+								</div>
+								<div class="field">
+									<label for="visual-message">Mensaje</label>
+									<textarea
+										id="visual-message"
+										name="message"
+										rows={3}
+										required
+										placeholder="Contame sobre tu proyecto, propuesta o consulta..."
+									></textarea>
+								</div>
+								<div class="form-actions">
+									<button type="submit" id="visual-submit" class="submit-btn">
+										Enviar mensaje
+									</button>
+									<span id="visual-feedback" class="muted"></span>
+								</div>
+							</form>
+						</div>
+					</section>
+				</main>
+
+				<aside id="terminal-panel" class="terminal-pane" aria-label="Consola interactiva">
+					<div class="terminal-header">
+						<div class="terminal-title">
+							<span class="tty-badge">tty01</span>
+							<span>consola interactiva</span>
+						</div>
+						<span class="terminal-hint">↑/↓ · Tab · Ctrl+L</span>
+					</div>
+
+					<nav class="command-bar" aria-label="Comandos rápidos">
+						<button type="button" class="cmd-btn" data-cmd="help">help</button>
+						<button type="button" class="cmd-btn" data-cmd="about">about</button>
+						<button type="button" class="cmd-btn" data-cmd="projects">projects</button>
+						<button type="button" class="cmd-btn" data-cmd="stack">stack</button>
+						<button type="button" class="cmd-btn" data-cmd="linkedin">linkedin</button>
+						<button type="button" class="cmd-btn" data-cmd="contact">contact</button>
+						<button type="button" class="cmd-btn cmd-btn-muted" data-cmd="clear">clear</button>
+					</nav>
+
+					<div id="terminal-output" class="terminal-output" aria-live="polite"></div>
+
+					<form id="prompt-form" class="prompt-bar" autocomplete="off">
+						<label for="command-input" class="prompt-label">
+							<span class="prompt-user">fran@portfolio</span><span class="prompt-sep">:</span><span class="prompt-path">~</span><span class="prompt-sign">$</span>
+						</label>
+						<input
+							id="command-input"
+							class="command-input"
+							type="text"
+							name="command"
+							placeholder="Escribí un comando (help, projects, linkedin, contact)..."
+							spellcheck="false"
+							autocapitalize="off"
+							autocomplete="off"
+						/>
+					</form>
+				</aside>
+			</div>
 		</div>
 
-		<style is:global>
-			:root {
-				--bg: #0a0e14;
-				--surface: #0f151e;
-				--surface-elevated: #141c27;
-				--border: #1e2a38;
-				--border-strong: #2d3d50;
-				--text: #e6edf3;
-				--muted: #8b949e;
-				--green: #3fb950;
-				--cyan: #58a6ff;
-				--amber: #d29922;
-				--red: #f85149;
-				--mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular,
-					Menlo, Monaco, Consolas, monospace;
-			}
-
-			* {
-				box-sizing: border-box;
-			}
-
-			html,
-			body {
-				margin: 0;
-				padding: 0;
-				height: 100%;
-				background: var(--bg);
-				color: var(--text);
-				font-family: var(--mono);
-				font-size: 14px;
-				line-height: 1.55;
-			}
-
-			.tui-shell {
-				display: flex;
-				flex-direction: column;
-				height: 100dvh;
-				max-width: 980px;
-				margin: 0 auto;
-				border-left: 1px solid var(--border);
-				border-right: 1px solid var(--border);
-				background: var(--surface);
-			}
-
-			.status-bar {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				gap: 12px;
-				padding: 10px 16px;
-				background: #0c1118;
-				border-bottom: 1px solid var(--border);
-				font-size: 12px;
-			}
-
-			.status-left,
-			.status-right {
-				display: flex;
-				align-items: center;
-				gap: 8px;
-			}
-
-			.tty-badge {
-				padding: 1px 6px;
-				border: 1px solid var(--border-strong);
-				border-radius: 4px;
-				color: var(--cyan);
-				font-size: 11px;
-			}
-
-			.session-title {
-				color: var(--muted);
-			}
-
-			.health-dot {
-				width: 8px;
-				height: 8px;
-				border-radius: 50%;
-				background: var(--amber);
-				flex-shrink: 0;
-			}
-
-			.health-dot.is-online {
-				background: var(--green);
-				box-shadow: 0 0 8px rgba(63, 185, 80, 0.65);
-			}
-
-			.health-dot.is-offline {
-				background: var(--red);
-				box-shadow: 0 0 8px rgba(248, 81, 73, 0.55);
-			}
-
-			.health-text {
-				color: var(--muted);
-			}
-
-			.health-text.is-online {
-				color: var(--green);
-			}
-
-			.health-text.is-offline {
-				color: var(--red);
-			}
-
-			.command-bar {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 8px;
-				padding: 10px 16px;
-				border-bottom: 1px solid var(--border);
-				background: var(--surface);
-			}
-
-			.cmd-btn {
-				appearance: none;
-				background: var(--surface-elevated);
-				color: var(--cyan);
-				border: 1px solid var(--border);
-				border-radius: 4px;
-				padding: 4px 10px;
-				font-family: var(--mono);
-				font-size: 12px;
-				cursor: pointer;
-				transition:
-					border-color 0.15s ease,
-					background-color 0.15s ease,
-					color 0.15s ease;
-			}
-
-			.cmd-btn:hover,
-			.cmd-btn:focus-visible {
-				border-color: var(--cyan);
-				background: #182332;
-				outline: none;
-			}
-
-			.cmd-btn-muted {
-				color: var(--muted);
-				margin-left: auto;
-			}
-
-			.terminal-output {
-				flex: 1;
-				overflow-y: auto;
-				padding: 18px 16px;
-				display: flex;
-				flex-direction: column;
-				gap: 16px;
-			}
-
-			.entry {
-				display: flex;
-				flex-direction: column;
-				gap: 8px;
-			}
-
-			.entry-cmd {
-				display: flex;
-				align-items: center;
-				gap: 8px;
-				color: var(--text);
-			}
-
-			.entry-prompt {
-				color: var(--green);
-				font-weight: 600;
-			}
-
-			.entry-body {
-				padding-left: 14px;
-				border-left: 2px solid var(--border);
-				color: var(--text);
-			}
-
-			.muted {
-				color: var(--muted);
-			}
-
-			.accent {
-				color: var(--cyan);
-			}
-
-			.ok {
-				color: var(--green);
-			}
-
-			.err {
-				color: var(--red);
-			}
-
-			.warn {
-				color: var(--amber);
-			}
-
-			.help-grid {
-				display: grid;
-				grid-template-columns: 110px 1fr;
-				gap: 6px 14px;
-				margin: 4px 0;
-			}
-
-			.stack-grid {
-				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-				gap: 10px;
-				margin-top: 6px;
-			}
-
-			.tui-box {
-				border: 1px solid var(--border);
-				border-radius: 6px;
-				padding: 12px;
-				background: var(--surface-elevated);
-			}
-
-			.tui-box-title {
-				color: var(--cyan);
-				font-weight: 600;
-				margin: 0 0 6px;
-				font-size: 13px;
-			}
-
-			.tui-list {
-				margin: 0;
-				padding-left: 16px;
-				color: var(--muted);
-			}
-
-			.repos-grid {
-				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-				gap: 12px;
-				margin-top: 8px;
-			}
-
-			.repo-card {
-				display: flex;
-				flex-direction: column;
-				gap: 8px;
-				border: 1px solid var(--border);
-				border-radius: 6px;
-				padding: 12px;
-				background: var(--surface-elevated);
-				transition: border-color 0.15s ease;
-			}
-
-			.repo-card:hover {
-				border-color: var(--cyan);
-			}
-
-			.repo-name {
-				color: var(--cyan);
-				text-decoration: none;
-				font-weight: 600;
-				word-break: break-word;
-			}
-
-			.repo-name:hover {
-				text-decoration: underline;
-			}
-
-			.repo-desc {
-				margin: 0;
-				color: var(--muted);
-				font-size: 13px;
-				flex: 1;
-			}
-
-			.repo-meta {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 10px;
-				font-size: 12px;
-				color: var(--muted);
-			}
-
-			.repo-lang {
-				color: var(--amber);
-			}
-
-			.contact-form {
-				display: flex;
-				flex-direction: column;
-				gap: 10px;
-				max-width: 520px;
-				margin-top: 6px;
-				padding: 14px;
-				border: 1px solid var(--border);
-				border-radius: 6px;
-				background: var(--surface-elevated);
-			}
-
-			.field {
-				display: flex;
-				flex-direction: column;
-				gap: 4px;
-			}
-
-			.field label {
-				font-size: 12px;
-				color: var(--muted);
-			}
-
-			.field input,
-			.field textarea {
-				width: 100%;
-				padding: 8px 10px;
-				border: 1px solid var(--border-strong);
-				border-radius: 4px;
-				background: var(--bg);
-				color: var(--text);
-				font-family: var(--mono);
-				font-size: 13px;
-			}
-
-			.field input:focus,
-			.field textarea:focus {
-				outline: none;
-				border-color: var(--cyan);
-			}
-
-			.form-actions {
-				display: flex;
-				align-items: center;
-				gap: 12px;
-				flex-wrap: wrap;
-			}
-
-			.submit-btn {
-				appearance: none;
-				padding: 7px 14px;
-				border: 1px solid var(--green);
-				border-radius: 4px;
-				background: rgba(63, 185, 80, 0.14);
-				color: var(--green);
-				font-family: var(--mono);
-				font-size: 13px;
-				cursor: pointer;
-			}
-
-			.submit-btn:hover:not(:disabled) {
-				background: rgba(63, 185, 80, 0.24);
-			}
-
-			.submit-btn:disabled {
-				opacity: 0.6;
-				cursor: not-allowed;
-			}
-
-			.prompt-bar {
-				display: flex;
-				align-items: center;
-				gap: 8px;
-				padding: 12px 16px;
-				border-top: 1px solid var(--border);
-				background: #0c1118;
-			}
-
-			.prompt-label {
-				white-space: nowrap;
-				user-select: none;
-			}
-
-			.prompt-user {
-				color: var(--green);
-			}
-
-			.prompt-sep,
-			.prompt-sign {
-				color: var(--muted);
-			}
-
-			.prompt-path {
-				color: var(--cyan);
-			}
-
-			.command-input {
-				flex: 1;
-				min-width: 0;
-				background: transparent;
-				border: none;
-				color: var(--text);
-				font-family: var(--mono);
-				font-size: 14px;
-				outline: none;
-			}
-
-			.command-input::placeholder {
-				color: #4f5b69;
-			}
-
-			@media (max-width: 640px) {
-				.tui-shell {
-					border-left: none;
-					border-right: none;
-				}
-
-				.status-bar {
-					flex-direction: column;
-					align-items: flex-start;
-				}
-
-				.cmd-btn-muted {
-					margin-left: 0;
-				}
-
-				.help-grid {
-					grid-template-columns: 1fr;
-					gap: 2px;
-				}
-			}
-		</style>
-
 		<script>
-			interface HealthResponse {
-				status: string;
-				service: string;
-			}
-
-			interface GithubRepo {
-				name: string;
-				description: string | null;
-				html_url: string;
-				language: string | null;
-				stargazers_count: number;
-				forks_count: number;
-				updated_at: string;
-			}
-
-			interface ContactPayload {
-				name: string;
-				email: string;
-				message: string;
-			}
-
-			interface ContactResponse {
-				ok: boolean;
-			}
-
-			interface ApiErrorResponse {
-				error?: string;
-			}
-
-			const AVAILABLE_COMMANDS = ['help', 'about', 'projects', 'stack', 'contact', 'clear'] as const;
-
-			const healthDot = document.getElementById('health-dot');
-			const healthText = document.getElementById('health-text');
-			const terminalOutput = document.getElementById('terminal-output');
-			const promptForm = document.getElementById('prompt-form');
-			const commandInput = document.getElementById('command-input') as HTMLInputElement | null;
-			const commandButtons = document.querySelectorAll<HTMLButtonElement>('[data-cmd]');
-
-			const commandHistory: string[] = [];
-			let historyCursor = 0;
-
-			function scrollToBottom(): void {
-				if (terminalOutput) {
-					terminalOutput.scrollTop = terminalOutput.scrollHeight;
-				}
-			}
-
-			function createEntry(commandText?: string): { entry: HTMLDivElement; body: HTMLDivElement } {
-				const entry = document.createElement('div');
-				entry.className = 'entry';
-
-				if (commandText !== undefined) {
-					const cmdLine = document.createElement('div');
-					cmdLine.className = 'entry-cmd';
-
-					const promptSpan = document.createElement('span');
-					promptSpan.className = 'entry-prompt';
-					promptSpan.textContent = '$';
-
-					const textSpan = document.createElement('span');
-					textSpan.textContent = commandText;
-
-					cmdLine.append(promptSpan, textSpan);
-					entry.appendChild(cmdLine);
-				}
-
-				const body = document.createElement('div');
-				body.className = 'entry-body';
-				entry.appendChild(body);
-
-				terminalOutput?.appendChild(entry);
-				scrollToBottom();
-
-				return { entry, body };
-			}
-
-			function appendLine(parent: HTMLElement, text: string, className = ''): HTMLDivElement {
-				const line = document.createElement('div');
-				if (className) line.className = className;
-				line.textContent = text;
-				parent.appendChild(line);
-				return line;
-			}
-
-			async function refreshHealth(): Promise<void> {
-				if (!healthDot || !healthText) return;
-
-				try {
-					const response = await fetch('/api/health');
-					if (!response.ok) {
-						throw new Error(`HTTP ${response.status}`);
-					}
-					const data = (await response.json()) as HealthResponse;
-					healthDot.className = 'health-dot is-online';
-					healthText.className = 'health-text is-online';
-					healthText.textContent = `${data.status.toUpperCase()} · ${data.service}`;
-				} catch (error) {
-					const message = error instanceof Error ? error.message : 'unreachable';
-					healthDot.className = 'health-dot is-offline';
-					healthText.className = 'health-text is-offline';
-					healthText.textContent = `OFFLINE · ${message}`;
-				}
-			}
-
-			function renderHelp(container: HTMLElement): void {
-				appendLine(container, 'Comandos disponibles:', 'accent');
-
-				const grid = document.createElement('div');
-				grid.className = 'help-grid';
-
-				const entries: Array<[string, string]> = [
-					['help', 'Muestra esta lista de comandos'],
-					['about', 'Información sobre mi perfil y enfoque'],
-					['projects', 'Lista repositorios reales desde /api/github (opcional: projects <usuario>)'],
-					['stack', 'Tecnologías principales de este portafolio'],
-					['contact', 'Despliega el formulario conectado a POST /api/contact'],
-					['clear', 'Limpia el historial de la consola']
-				];
-
-				for (const [cmd, desc] of entries) {
-					const cmdEl = document.createElement('span');
-					cmdEl.className = 'ok';
-					cmdEl.textContent = cmd;
-
-					const descEl = document.createElement('span');
-					descEl.className = 'muted';
-					descEl.textContent = desc;
-
-					grid.append(cmdEl, descEl);
-				}
-
-				container.appendChild(grid);
-				appendLine(container, 'Atajos: ↑/↓ historial · Tab autocompletar · Ctrl+L limpiar', 'muted');
-			}
-
-			function renderAbout(container: HTMLElement): void {
-				const box = document.createElement('div');
-				box.className = 'tui-box';
-
-				const title = document.createElement('h2');
-				title.className = 'tui-box-title';
-				title.textContent = 'whoami — Desarrollador Full-Stack & Sistemas';
-
-				const p1 = document.createElement('p');
-				p1.style.margin = '0 0 6px';
-				p1.textContent =
-					'Construyo aplicaciones web rápidas, APIs confiables en Rust y experiencias minimalistas centradas en claridad y rendimiento.';
-
-				const p2 = document.createElement('p');
-				p2.className = 'muted';
-				p2.style.margin = '0';
-				p2.textContent =
-					'Usá "projects" para ver repositorios recientes de GitHub o "contact" para enviarme un mensaje directo.';
-
-				box.append(title, p1, p2);
-				container.appendChild(box);
-			}
-
-			function renderStack(container: HTMLElement): void {
-				appendLine(container, 'Stack técnico:', 'accent');
-
-				const grid = document.createElement('div');
-				grid.className = 'stack-grid';
-
-				const groups: Array<{ title: string; items: string[] }> = [
-					{
-						title: 'Backend',
-						items: ['Rust (Edition 2024)', 'Axum 0.8 + Tokio', 'Tower-HTTP + Reqwest']
-					},
-					{
-						title: 'Frontend',
-						items: ['Astro (Static Build)', 'TypeScript estricto', 'TUI CSS sin dependencias']
-					},
-					{
-						title: 'Infraestructura',
-						items: ['Dockerfile multi-stage', 'Debian Bookworm Slim', 'Cache en memoria (RwLock)']
-					}
-				];
-
-				for (const group of groups) {
-					const box = document.createElement('div');
-					box.className = 'tui-box';
-
-					const title = document.createElement('h3');
-					title.className = 'tui-box-title';
-					title.textContent = group.title;
-
-					const list = document.createElement('ul');
-					list.className = 'tui-list';
-
-					for (const item of group.items) {
-						const li = document.createElement('li');
-						li.textContent = item;
-						list.appendChild(li);
-					}
-
-					box.append(title, list);
-					grid.appendChild(box);
-				}
-
-				container.appendChild(grid);
-			}
-
-			async function renderProjects(container: HTMLElement, userArg?: string): Promise<void> {
-				const statusLine = appendLine(container, 'Consultando /api/github...', 'warn');
-				const query = userArg ? `?user=${encodeURIComponent(userArg)}` : '';
-
-				try {
-					const response = await fetch(`/api/github${query}`);
-					if (!response.ok) {
-						const errBody = (await response.json().catch(() => ({}))) as ApiErrorResponse;
-						throw new Error(errBody.error ?? `HTTP ${response.status}`);
-					}
-
-					const repos = (await response.json()) as GithubRepo[];
-					statusLine.remove();
-
-					if (repos.length === 0) {
-						appendLine(container, 'No se encontraron repositorios públicos.', 'muted');
-						return;
-					}
-
-					appendLine(
-						container,
-						`Mostrando ${repos.length} repositorios actualizados recientemente:`,
-						'ok'
-					);
-
-					const grid = document.createElement('div');
-					grid.className = 'repos-grid';
-
-					for (const repo of repos) {
-						const card = document.createElement('article');
-						card.className = 'repo-card';
-
-						const link = document.createElement('a');
-						link.className = 'repo-name';
-						link.href = repo.html_url;
-						link.target = '_blank';
-						link.rel = 'noopener noreferrer';
-						link.textContent = repo.name;
-
-						const desc = document.createElement('p');
-						desc.className = 'repo-desc';
-						desc.textContent = repo.description ?? 'Sin descripción';
-
-						const meta = document.createElement('div');
-						meta.className = 'repo-meta';
-
-						if (repo.language) {
-							const lang = document.createElement('span');
-							lang.className = 'repo-lang';
-							lang.textContent = repo.language;
-							meta.appendChild(lang);
-						}
-
-						const stars = document.createElement('span');
-						stars.textContent = `★ ${repo.stargazers_count}`;
-
-						const forks = document.createElement('span');
-						forks.textContent = `⑂ ${repo.forks_count}`;
-
-						const updated = document.createElement('span');
-						const dateText = repo.updated_at.slice(0, 10);
-						updated.textContent = `upd ${dateText}`;
-
-						meta.append(stars, forks, updated);
-						card.append(link, desc, meta);
-						grid.appendChild(card);
-					}
-
-					container.appendChild(grid);
-				} catch (error) {
-					const message = error instanceof Error ? error.message : 'Error desconocido';
-					statusLine.className = 'err';
-					statusLine.textContent = `Error al consultar GitHub: ${message}`;
-				} finally {
-					scrollToBottom();
-				}
-			}
-
-			function renderContact(container: HTMLElement): void {
-				appendLine(container, 'Completá el formulario para enviar un mensaje al backend:', 'accent');
-
-				const form = document.createElement('form');
-				form.className = 'contact-form';
-
-				const uid = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-
-				const nameField = document.createElement('div');
-				nameField.className = 'field';
-				const nameLabel = document.createElement('label');
-				nameLabel.htmlFor = `contact-name-${uid}`;
-				nameLabel.textContent = 'Nombre';
-				const nameInput = document.createElement('input');
-				nameInput.id = `contact-name-${uid}`;
-				nameInput.type = 'text';
-				nameInput.required = true;
-				nameInput.placeholder = 'Tu nombre';
-				nameField.append(nameLabel, nameInput);
-
-				const emailField = document.createElement('div');
-				emailField.className = 'field';
-				const emailLabel = document.createElement('label');
-				emailLabel.htmlFor = `contact-email-${uid}`;
-				emailLabel.textContent = 'Email';
-				const emailInput = document.createElement('input');
-				emailInput.id = `contact-email-${uid}`;
-				emailInput.type = 'email';
-				emailInput.required = true;
-				emailInput.placeholder = 'tu@email.com';
-				emailField.append(emailLabel, emailInput);
-
-				const msgField = document.createElement('div');
-				msgField.className = 'field';
-				const msgLabel = document.createElement('label');
-				msgLabel.htmlFor = `contact-msg-${uid}`;
-				msgLabel.textContent = 'Mensaje';
-				const msgInput = document.createElement('textarea');
-				msgInput.id = `contact-msg-${uid}`;
-				msgInput.rows = 3;
-				msgInput.required = true;
-				msgInput.placeholder = 'Contame sobre tu proyecto o consulta...';
-				msgField.append(msgLabel, msgInput);
-
-				const actions = document.createElement('div');
-				actions.className = 'form-actions';
-
-				const submitBtn = document.createElement('button');
-				submitBtn.type = 'submit';
-				submitBtn.className = 'submit-btn';
-				submitBtn.textContent = 'Enviar mensaje';
-
-				const feedback = document.createElement('span');
-				feedback.className = 'muted';
-
-				actions.append(submitBtn, feedback);
-				form.append(nameField, emailField, msgField, actions);
-
-				form.addEventListener('submit', async (event: SubmitEvent) => {
-					event.preventDefault();
-
-					const payload: ContactPayload = {
-						name: nameInput.value.trim(),
-						email: emailInput.value.trim(),
-						message: msgInput.value.trim()
-					};
-
-					if (!payload.name || !payload.email || !payload.message) {
-						feedback.className = 'err';
-						feedback.textContent = 'Completá nombre, email y mensaje.';
-						return;
-					}
-
-					submitBtn.disabled = true;
-					feedback.className = 'warn';
-					feedback.textContent = 'Enviando...';
-
-					try {
-						const response = await fetch('/api/contact', {
-							method: 'POST',
-							headers: { 'Content-Type': 'application/json' },
-							body: JSON.stringify(payload)
-						});
-
-						if (!response.ok) {
-							const errBody = (await response.json().catch(() => ({}))) as ApiErrorResponse;
-							throw new Error(errBody.error ?? `HTTP ${response.status}`);
-						}
-
-						const data = (await response.json()) as ContactResponse;
-						if (data.ok) {
-							feedback.className = 'ok';
-							feedback.textContent = 'Mensaje enviado correctamente.';
-							form.reset();
-						} else {
-							throw new Error('Respuesta inesperada del servidor');
-						}
-					} catch (error) {
-						const message = error instanceof Error ? error.message : 'Error al enviar';
-						feedback.className = 'err';
-						feedback.textContent = `Error: ${message}`;
-					} finally {
-						submitBtn.disabled = false;
-						scrollToBottom();
-					}
-				});
-
-				container.appendChild(form);
-				nameInput.focus();
-				scrollToBottom();
-			}
-
-			async function runCommand(rawInput: string): Promise<void> {
-				const trimmed = rawInput.trim();
-				if (!trimmed) return;
-
-				commandHistory.push(trimmed);
-				historyCursor = commandHistory.length;
-
-				const parts = trimmed.split(/\s+/);
-				const cmd = parts[0]?.toLowerCase() ?? '';
-				const arg = parts[1];
-
-				if (cmd === 'clear') {
-					if (terminalOutput) terminalOutput.innerHTML = '';
-					return;
-				}
-
-				const { body } = createEntry(trimmed);
-
-				switch (cmd) {
-					case 'help':
-						renderHelp(body);
-						break;
-					case 'about':
-						renderAbout(body);
-						break;
-					case 'projects':
-						await renderProjects(body, arg);
-						break;
-					case 'stack':
-						renderStack(body);
-						break;
-					case 'contact':
-						renderContact(body);
-						break;
-					default:
-						appendLine(
-							body,
-							`Comando no encontrado: "${cmd}". Escribí "help" para ver los comandos disponibles.`,
-							'err'
-						);
-				}
-
-				scrollToBottom();
-			}
-
-			for (const button of commandButtons) {
-				button.addEventListener('click', () => {
-					const cmd = button.dataset.cmd;
-					if (cmd) {
-						void runCommand(cmd);
-					}
-				});
-			}
-
-			promptForm?.addEventListener('submit', (event: SubmitEvent) => {
-				event.preventDefault();
-				if (!commandInput) return;
-				const value = commandInput.value;
-				commandInput.value = '';
-				void runCommand(value);
-			});
-
-			commandInput?.addEventListener('keydown', (event: KeyboardEvent) => {
-				if (event.key === 'ArrowUp') {
-					event.preventDefault();
-					if (historyCursor > 0) {
-						historyCursor -= 1;
-						commandInput.value = commandHistory[historyCursor] ?? '';
-					}
-				} else if (event.key === 'ArrowDown') {
-					event.preventDefault();
-					if (historyCursor < commandHistory.length - 1) {
-						historyCursor += 1;
-						commandInput.value = commandHistory[historyCursor] ?? '';
-					} else {
-						historyCursor = commandHistory.length;
-						commandInput.value = '';
-					}
-				} else if (event.key === 'Tab') {
-					event.preventDefault();
-					const current = commandInput.value.trim().toLowerCase();
-					if (!current) return;
-					const match = AVAILABLE_COMMANDS.find((cmd) => cmd.startsWith(current));
-					if (match) {
-						commandInput.value = match;
-					}
-				} else if (event.ctrlKey && event.key.toLowerCase() === 'l') {
-					event.preventDefault();
-					if (terminalOutput) terminalOutput.innerHTML = '';
-				}
-			});
-
-			function renderWelcome(): void {
-				const { body } = createEntry();
-				appendLine(body, 'Bienvenido a la consola interactiva del portafolio.', 'ok');
-				appendLine(
-					body,
-					'Hacé clic en los botones superiores o escribí un comando abajo para navegar.',
-					'muted'
-				);
-				renderHelp(body);
-			}
-
-			renderWelcome();
-			void refreshHealth();
-			window.setInterval(() => {
-				void refreshHealth();
-			}, 30000);
-			commandInput?.focus();
+			import { initPortfolio } from '../scripts/portfolio';
+			initPortfolio();
 		</script>
 	</body>
 </html>

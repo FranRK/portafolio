@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
 
+const LINKEDIN_URL = 'https://www.linkedin.com/in/francisco-valentin-recalde-9622133a5/';
+
 test.describe('Portfolio Terminal E2E', () => {
-  test('loads UI cleanly, checks health, queries GitHub projects, and submits contact form', async ({
+  test('loads hybrid UI cleanly, verifies LinkedIn & health, loads GitHub projects, and submits contact form', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -17,16 +19,25 @@ test.describe('Portfolio Terminal E2E', () => {
       pageErrors.push(error.message);
     });
     page.on('requestfailed', (request) => {
-      requestFailures.push(`${request.method()} ${request.url()} (${request.failure()?.errorText ?? 'failed'})`);
+      requestFailures.push(
+        `${request.method()} ${request.url()} (${request.failure()?.errorText ?? 'failed'})`
+      );
     });
 
     const healthResponsePromise = page.waitForResponse(
       (res) => res.url().includes('/api/health') && res.request().method() === 'GET'
     );
+    const initialGithubPromise = page.waitForResponse(
+      (res) => res.url().includes('/api/github') && res.request().method() === 'GET'
+    );
 
     await page.goto('/');
 
-    // b) Live /api/health status bar check
+    // Profile & LinkedIn visibility
+    await expect(page.getByRole('heading', { name: 'Francisco Valentin Recalde' })).toBeVisible();
+    await expect(page.locator(`a[href="${LINKEDIN_URL}"]`).first()).toBeVisible();
+
+    // Live /api/health status bar check
     const healthResponse = await healthResponsePromise;
     expect(healthResponse.status()).toBe(200);
     const healthJson = (await healthResponse.json()) as { status: string; service: string };
@@ -35,42 +46,59 @@ test.describe('Portfolio Terminal E2E', () => {
     await expect(page.locator('#health-dot')).toHaveClass(/is-online/);
     await expect(page.locator('#health-text')).toContainText('OK · portfolio-backend');
 
-    // a) Verify initial page load produced no console errors or network failures
-    expect(consoleErrors).toEqual([]);
-    expect(pageErrors).toEqual([]);
-    expect(requestFailures).toEqual([]);
+    // Showcase auto-loaded GitHub projects
+    const initialGithubResponse = await initialGithubPromise;
+    let githubRateLimited = false;
+    if (initialGithubResponse.status() === 200) {
+      const repos = (await initialGithubResponse.json()) as Array<{ name: string }>;
+      expect(Array.isArray(repos)).toBe(true);
+      if (repos.length > 0) {
+        await expect(page.locator('#projects-showcase .project-card')).toHaveCount(repos.length);
+      } else {
+        await expect(page.locator('#projects-showcase')).toContainText(
+          'No se encontraron repositorios públicos.'
+        );
+      }
+    } else {
+      githubRateLimited = true;
+      await expect(page.locator('#projects-showcase')).toContainText(
+        'No se pudieron cargar los proyectos:'
+      );
+    }
 
-    // c) Trigger "projects" via command button and verify /api/github output
-    const githubResponsePromise = page.waitForResponse(
+    // Trigger "projects" via command button in terminal panel and verify /api/github output
+    const terminalGithubPromise = page.waitForResponse(
       (res) => res.url().includes('/api/github') && res.request().method() === 'GET'
     );
     await page.locator('button[data-cmd="projects"]').click();
-    const githubResponse = await githubResponsePromise;
+    const terminalGithubResponse = await terminalGithubPromise;
 
-    if (githubResponse.status() === 200) {
-      const repos = (await githubResponse.json()) as Array<{ name: string; html_url: string }>;
+    if (terminalGithubResponse.status() === 200) {
+      const repos = (await terminalGithubResponse.json()) as Array<{ name: string; html_url: string }>;
       expect(Array.isArray(repos)).toBe(true);
       if (repos.length > 0) {
-        await expect(page.locator('.repo-card')).toHaveCount(repos.length);
-        await expect(page.locator('.repo-card .repo-name').first()).toHaveText(repos[0].name);
+        await expect(page.locator('#terminal-output .repo-card')).toHaveCount(repos.length);
+        await expect(page.locator('#terminal-output .repo-card .repo-name').first()).toHaveText(
+          repos[0].name
+        );
       } else {
         await expect(page.locator('#terminal-output')).toContainText(
           'No se encontraron repositorios públicos.'
         );
       }
     } else {
-      // Handle upstream GitHub API rate limiting gracefully if encountered in CI
-      const errJson = (await githubResponse.json()) as { error?: string };
+      githubRateLimited = true;
+      const errJson = (await terminalGithubResponse.json()) as { error?: string };
       expect(errJson.error).toBeTruthy();
       await expect(page.locator('#terminal-output')).toContainText('Error al consultar GitHub:');
     }
 
-    // d) Trigger "contact" by typing in the terminal input and submit a valid POST /api/contact
+    // Trigger "contact" by typing in the terminal input and submit a valid POST /api/contact
     const commandInput = page.locator('#command-input');
     await commandInput.fill('contact');
     await commandInput.press('Enter');
 
-    const contactForm = page.locator('.contact-form').last();
+    const contactForm = page.locator('#terminal-output .contact-form').last();
     await expect(contactForm).toBeVisible();
 
     await contactForm.locator('input[type="text"]').fill('Fran Test');
@@ -88,6 +116,11 @@ test.describe('Portfolio Terminal E2E', () => {
     expect(contactJson).toEqual({ ok: true });
     await expect(contactForm).toContainText('Mensaje enviado correctamente.');
 
+    const unexpectedConsoleErrors = githubRateLimited
+      ? consoleErrors.filter((msg) => !msg.includes('status of 502'))
+      : consoleErrors;
+
+    expect(unexpectedConsoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);
     expect(requestFailures).toEqual([]);
   });
