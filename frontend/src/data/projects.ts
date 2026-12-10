@@ -1,7 +1,20 @@
+export interface ProjectAuthor {
+	name: string;
+	role?: string;
+}
+
+export interface ProjectScreenshot {
+	src: string;
+	alt: string;
+	caption: string;
+}
+
 export interface ProjectDetail {
 	overview: string[];
 	highlights: string[];
 	architecture?: string;
+	authors?: ProjectAuthor[];
+	screenshots?: ProjectScreenshot[];
 }
 
 export interface Project {
@@ -74,25 +87,54 @@ export const PROJECTS: Project[] = [
 		}
 	},
 	{
-		slug: 'arquitectura-uns',
-		title: 'Proyecto de Arquitectura',
+		slug: 'ecoahorro',
+		title: 'EcoAhorro Bahía',
 		summary:
-			'Proyecto colaborativo junto a Tomás Hermida para Ingeniería en Sistemas (UNS), centrado en el análisis, diseño y documentación de arquitectura de software.',
+			'Plataforma web desarrollada junto al equipo de EcoAhorro para comparar precios de supermercados en Bahía Blanca, analizar historiales frente a la inflación y optimizar carritos de compra.',
 		category: 'Arquitectura · UNS',
-		year: '2025',
-		role: 'Trabajo en equipo con Tomás Hermida',
-		stack: ['Arquitectura de software', 'Diseño modular', 'Documentación técnica'],
+		year: '2026',
+		role: 'Equipo de EcoAhorro',
+		stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Python / Scrapy', 'Leaflet'],
 		featured: true,
 		hasDetailPage: true,
+		repoUrl: 'https://github.com/ignaciotomash/EcoAhorro-Bahia',
+		liveUrl: 'https://ecoahorro-bahia.vercel.app',
 		detail: {
 			overview: [
-				'Trabajo desarrollado en conjunto con Tomás Hermida enfocado en decisiones arquitectónicas, descomposición en módulos, atributos de calidad y comunicación entre componentes.',
-				'Esta ficha está preparada para ampliar con el repositorio oficial y diagramas específicos apenas se publiquen.'
+				'Proyecto de Arquitectura y Diseño de Sistemas (Grupo N°8, UNS) orientado a mitigar la dispersión de precios en supermercados de Bahía Blanca (Cooperativa Obrera, Vea, Chango Más y La Banderita), unificando productos entre cadenas mediante código de barras EAN.',
+				'Permite buscar y escanear productos, comparar su evolución histórica en ARS/USD con ajuste por inflación (ArgentinaDatos y DolarApi), ubicar 36 sucursales en un mapa interactivo con Leaflet y calcular la distribución óptima del carrito.'
 			],
 			highlights: [
-				'Definición de responsabilidades por módulo, contratos claros y separación de capas.',
-				'Evaluación de trade-offs entre mantenibilidad, rendimiento y escalabilidad.',
-				'Trabajo colaborativo con foco en trazabilidad entre requerimientos y diseño técnico.'
+				'Monolito modular en Next.js + Prisma sobre PostgreSQL con autenticación delegada en Clerk y API pública GET /api/productos/{ean}.',
+				'Pipeline ETL desacoplado en Python (Scrapy, BeautifulSoup y Playwright) con relevamientos batch y persistencia resiliente ante fallos de scraping.',
+				'Historial de precios en ARS y USD contrastado con inflación mensual y mapa geoespacial de sucursales en Bahía Blanca.'
+			],
+			architecture:
+				'Pipeline ETL batch en Python (Scrapy + Playwright) → PostgreSQL compartido (catálogo maestro por EAN e históricos) ← Monolito modular Next.js (APIs internas, /api/productos/{ean}, Clerk) → Web desplegada en Vercel.',
+			authors: [
+				{ name: 'Francisco Valentin Recalde', role: 'Frontend y analítica' },
+				{ name: 'Ignacio Tomás Hermida', role: 'Frontend y analítica' },
+				{ name: 'Emiliano Sensini Serier', role: 'Backend e integraciones' },
+				{ name: 'Abril Valeria Arrutti', role: 'Backend e integraciones' },
+				{ name: 'Valentina Payarola', role: 'Ingeniería de datos' },
+				{ name: 'Manuel Tejada Paronetto', role: 'QA y testing' }
+			],
+			screenshots: [
+				{
+					src: '/images/projects/ecoahorro/inicio.png',
+					alt: 'Pantalla principal de EcoAhorro Bahía con buscador y productos destacados',
+					caption: 'Inicio · Buscador de productos, escáner EAN y comparativa rápida'
+				},
+				{
+					src: '/images/projects/ecoahorro/comparativa-historial.png',
+					alt: 'Detalle de producto por EAN con precios por supermercado e historial en gráfico',
+					caption: 'Producto · Comparativa entre supermercados e historial de precios'
+				},
+				{
+					src: '/images/projects/ecoahorro/mapa-sucursales.png',
+					alt: 'Mapa interactivo de sucursales de Bahía Blanca con Leaflet',
+					caption: 'Sucursales · Mapa interactivo Leaflet de tiendas en Bahía Blanca'
+				}
 			]
 		}
 	},

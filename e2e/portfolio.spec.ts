@@ -53,6 +53,8 @@ test.describe('Portfolio Terminal E2E', () => {
 
     // Curated projects showcase renders selected projects
     await expect(page.locator('#projects-showcase .project-card')).toHaveCount(5);
+    await expect(page.locator('#projects-showcase')).toContainText('EcoAhorro Bahía');
+    await expect(page.locator('#projects-showcase')).toContainText('Equipo de EcoAhorro');
 
     // Toggle terminal drawer via Ctrl + . keyboard shortcut
     await page.keyboard.press('Control+.');
@@ -164,6 +166,22 @@ test.describe('Portfolio Terminal E2E', () => {
     await expect(page).toHaveURL(/\/proyectos\/portafolio\/?$/);
     await expect(page.getByRole('heading', { level: 1, name: 'portafolio' })).toBeVisible();
     await expect(page.locator('#health-text')).toContainText('OK · portfolio-backend');
+    await page.getByRole('link', { name: '← Volver a proyectos' }).click();
+    await expect(page).toHaveURL(/\/#proyectos$/);
+    await page.locator('#close-wip-btn').click();
+
+    // Navigate to EcoAhorro detail page and verify authors and screenshots
+    await page.locator('#projects-showcase a[href="/proyectos/ecoahorro"]').first().click();
+    await expect(page).toHaveURL(/\/proyectos\/ecoahorro\/?$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'EcoAhorro Bahía' })).toBeVisible();
+    await expect(page.locator('main')).toContainText('Ignacio Tomás Hermida');
+    await expect(page.locator('main')).toContainText('Emiliano Sensini Serier');
+    await expect(page.locator('main')).toContainText('Abril Valeria Arrutti');
+    await expect(page.locator('main')).toContainText('Valentina Payarola');
+    await expect(page.locator('main')).toContainText('Manuel Tejada Paronetto');
+    const ecoShots = page.locator('main img');
+    await expect(ecoShots).toHaveCount(3);
+    await expect(ecoShots.first()).toHaveJSProperty('complete', true);
     await page.getByRole('link', { name: '← Volver a proyectos' }).click();
     await expect(page).toHaveURL(/\/#proyectos$/);
 

@@ -96,7 +96,8 @@ const { project } = Astro.props;
 
 				{
 					project.detail && (
-						<div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(260px,0.8fr)]">
+						<>
+							<div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(260px,0.8fr)]">
 							<div class="flex flex-col gap-6">
 								<section class="flex flex-col gap-3">
 									<h2 class="m-0 text-[15px] font-semibold text-dracula-purple">
@@ -141,8 +142,56 @@ const { project } = Astro.props;
 										))}
 									</div>
 								</div>
+
+								{project.detail.authors && project.detail.authors.length > 0 && (
+									<div class="border border-dracula-rule bg-dracula-surface p-4">
+										<h2 class="m-0 mb-3 text-xs font-semibold text-dracula-dim">
+											autores
+										</h2>
+										<ul class="m-0 flex list-none flex-col gap-2 p-0 text-xs">
+											{project.detail.authors.map((author) => (
+												<li class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+													<span class="font-medium text-dracula-ink">{author.name}</span>
+													{author.role && (
+														<span class="text-dracula-dim">{author.role}</span>
+													)}
+												</li>
+											))}
+										</ul>
+									</div>
+								)}
 							</aside>
 						</div>
+
+						{project.detail.screenshots && project.detail.screenshots.length > 0 && (
+							<section class="flex flex-col gap-3">
+								<h2 class="m-0 text-[15px] font-semibold text-dracula-purple">
+									Capturas del proyecto
+								</h2>
+								<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+									{project.detail.screenshots.map((shot) => (
+										<figure class="m-0 flex flex-col overflow-hidden border border-dracula-rule bg-dracula-surface">
+											<a
+												href={shot.src}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="block aspect-video overflow-hidden bg-dracula-bar hover:no-underline"
+											>
+												<img
+													src={shot.src}
+													alt={shot.alt}
+													class="h-full w-full object-cover object-top transition-transform duration-200 hover:scale-[1.02]"
+												/>
+											</a>
+											<figcaption class="border-t border-dracula-rule px-3 py-2 text-xs text-dracula-soft">
+												{shot.caption}
+											</figcaption>
+										</figure>
+									))}
+								</div>
+							</section>
+						)}
+					</>
 					)
 				}
 			</main>
