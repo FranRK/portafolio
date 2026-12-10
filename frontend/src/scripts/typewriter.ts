@@ -38,7 +38,7 @@ function prefersReducedMotion(): boolean {
 function createCaret(): HTMLSpanElement {
 	const caret = document.createElement('span');
 	caret.setAttribute('aria-hidden', 'true');
-	caret.className = 'ml-0.5 inline-block h-[13px] w-[7px] align-middle bg-dracula-purple';
+	caret.className = 'ml-0.5 inline-block h-[15px] w-[6px] -rotate-6 align-middle bg-pop';
 	return caret;
 }
 

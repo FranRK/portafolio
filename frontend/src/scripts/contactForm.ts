@@ -18,10 +18,9 @@ export function attachContactHandler(
 			message: msgInput.value.trim()
 		};
 
-		const inDarkTerminal = Boolean(form.closest('#terminal-panel'));
-		const errClass = inDarkTerminal ? 'text-dracula-red' : 'font-semibold text-crimson';
-		const pendingClass = inDarkTerminal ? 'text-dracula-purple' : 'font-semibold text-cobalt';
-		const okClass = inDarkTerminal ? 'text-dracula-green' : 'font-semibold text-mint';
+		const errClass = 'font-semibold text-crimson';
+		const pendingClass = 'font-semibold text-cobalt';
+		const okClass = 'font-semibold text-mint';
 
 		if (!payload.name || !payload.email || !payload.message) {
 			feedback.className = errClass;

@@ -136,16 +136,16 @@ export function initTerminal(): TerminalController {
 			const isKeyword = VALID_COMMANDS.has(token.toLowerCase());
 			tokenSpan.className = isKeyword
 				? boldKeyword
-					? 'font-semibold text-dracula-green'
-					: 'text-dracula-green'
-				: 'text-dracula-ink';
+					? 'font-semibold text-mint underline decoration-mint/45 decoration-wavy underline-offset-2'
+					: 'text-mint'
+				: 'text-ink';
 			tokenSpan.textContent = token;
 			target.appendChild(tokenSpan);
 		}
 
 		if (rest) {
 			const restSpan = document.createElement('span');
-			restSpan.className = 'text-dracula-ink';
+			restSpan.className = 'text-ink';
 			restSpan.textContent = rest;
 			target.appendChild(restSpan);
 		}
@@ -158,8 +158,8 @@ export function initTerminal(): TerminalController {
 	}
 
 	if (commandHighlight && commandInput) {
-		commandInput.classList.remove('text-dracula-ink');
-		commandInput.classList.add('text-transparent', 'caret-dracula-purple');
+		commandInput.classList.remove('text-ink');
+		commandInput.classList.add('text-transparent', 'caret-pop');
 		syncCommandHighlight();
 	}
 
@@ -168,10 +168,10 @@ export function initTerminal(): TerminalController {
 		entry.className = 'flex flex-col gap-1';
 
 		const cmdLine = document.createElement('div');
-		cmdLine.className = 'flex items-center gap-2 text-dracula-ink';
+		cmdLine.className = 'flex items-center gap-2 text-ink';
 
 		const promptSpan = document.createElement('span');
-		promptSpan.className = 'font-semibold text-dracula-purple';
+		promptSpan.className = 'font-bold text-pop';
 		promptSpan.textContent = `${PROFILE.shortHandle}@portafolio:~$`;
 
 		const textSpan = document.createElement('span');
@@ -180,7 +180,7 @@ export function initTerminal(): TerminalController {
 		cmdLine.append(promptSpan, textSpan);
 
 		const body = document.createElement('div');
-		body.className = 'flex flex-col gap-1 pl-2 text-dracula-soft';
+		body.className = 'flex flex-col gap-1 pl-2 text-graphite';
 
 		entry.append(cmdLine, body);
 		terminalOutput?.appendChild(entry);
@@ -191,7 +191,7 @@ export function initTerminal(): TerminalController {
 
 	async function openExternalUrl(url: string, container: HTMLElement): Promise<void> {
 		window.open(url, '_blank', 'noopener,noreferrer');
-		await typewriter.typeLine(container, `abriendo ${url}`, 'text-dracula-dim');
+		await typewriter.typeLine(container, `abriendo ${url}`, 'text-muted');
 	}
 
 	function findCuratedProject(query: string): Project | undefined {
@@ -204,11 +204,11 @@ export function initTerminal(): TerminalController {
 
 	async function renderWhoami(container: HTMLElement): Promise<void> {
 		await typewriter.typeLines(container, [
-			{ text: `${PROFILE.name} — ${PROFILE.role}`, className: 'text-dracula-purple' },
-			...PROFILE.bio.map((paragraph) => ({ text: paragraph, className: 'text-dracula-soft' })),
+			{ text: `${PROFILE.name} — ${PROFILE.role}`, className: 'font-bold text-pop' },
+			...PROFILE.bio.map((paragraph) => ({ text: paragraph, className: 'text-graphite' })),
 			{
 				text: `github: ${PROFILE.githubUrl} | linkedin: ${PROFILE.linkedinUrl}`,
-				className: 'text-dracula-dim'
+				className: 'text-muted'
 			}
 		]);
 	}
@@ -221,24 +221,24 @@ export function initTerminal(): TerminalController {
 			row.className = 'flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-0.5';
 
 			const cmdCol = document.createElement('span');
-			cmdCol.className = 'sm:min-w-[32ch]';
+			cmdCol.className = 'sm:min-w-[26ch]';
 
 			const keywordSpans = spec.keywords.map((keyword) => {
 				const span = document.createElement('span');
-				span.className = 'font-semibold text-dracula-green';
+				span.className = 'font-semibold text-mint underline decoration-mint/45 decoration-wavy underline-offset-2';
 				return { span, keyword };
 			});
 
 			const argsSpan = document.createElement('span');
-			argsSpan.className = 'text-dracula-cyan';
+			argsSpan.className = 'text-cobalt';
 
 			const sepSpan = document.createElement('span');
-			sepSpan.className = 'text-dracula-dim select-none';
+			sepSpan.className = 'text-muted select-none';
 			sepSpan.setAttribute('aria-hidden', 'true');
 			sepSpan.textContent = '·';
 
 			const descSpan = document.createElement('span');
-			descSpan.className = 'text-dracula-dim';
+			descSpan.className = 'text-muted';
 
 			let mounted = false;
 			const ensureRowMounted = () => {
@@ -247,7 +247,7 @@ export function initTerminal(): TerminalController {
 				keywordSpans.forEach(({ span }, index) => {
 					if (index > 0) {
 						const slash = document.createElement('span');
-						slash.className = 'text-dracula-dim';
+						slash.className = 'text-muted';
 						slash.textContent = ' / ';
 						cmdCol.appendChild(slash);
 					}
@@ -292,14 +292,14 @@ export function initTerminal(): TerminalController {
 			container,
 			PROFILE.stackGroups.map((group) => ({
 				text: `${group.title}: ${group.items.join(', ')}`,
-				className: 'text-dracula-soft'
+				className: 'text-graphite'
 			}))
 		);
 	}
 
 	async function renderProjects(container: HTMLElement, userArg?: string): Promise<void> {
 		const myGeneration = clearGeneration;
-		const statusLine = appendLine(container, 'consultando /api/github...', 'text-dracula-dim');
+		const statusLine = appendLine(container, 'consultando /api/github...', 'text-muted');
 
 		try {
 			const repos = await fetchGithubRepos(userArg);
@@ -312,7 +312,7 @@ export function initTerminal(): TerminalController {
 			statusLine.remove();
 
 			if (repos.length === 0) {
-				await typewriter.typeLine(container, 'sin repositorios públicos.', 'text-dracula-dim');
+				await typewriter.typeLine(container, 'sin repositorios públicos.', 'text-muted');
 				return;
 			}
 
@@ -322,18 +322,18 @@ export function initTerminal(): TerminalController {
 				const row = document.createElement('div');
 				row.className = 'repo-card flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-0.5';
 
-				const link = createSafeLink(repo.html_url, '', 'repo-name font-semibold text-dracula-cyan');
+				const link = createSafeLink(repo.html_url, '', 'repo-name font-semibold text-cobalt');
 
 				const lang = document.createElement('span');
-				lang.className = 'text-xs text-dracula-pink';
+				lang.className = 'text-xs font-semibold text-pop';
 				lang.textContent = repo.language ?? '-';
 
 				const stars = document.createElement('span');
-				stars.className = 'text-xs text-dracula-yellow';
+				stars.className = 'border border-ink bg-comic px-1 text-[11px] font-bold text-ink';
 				stars.textContent = `★${repo.stargazers_count}`;
 
 				const desc = document.createElement('span');
-				desc.className = 'text-xs text-dracula-soft';
+				desc.className = 'text-xs text-graphite';
 
 				let mounted = false;
 				const ensureRowMounted = () => {
@@ -365,7 +365,7 @@ export function initTerminal(): TerminalController {
 				beforeType: () => {
 					if (hintMounted) return;
 					hintMounted = true;
-					const line = appendLine(container, '', 'text-dracula-dim');
+					const line = appendLine(container, '', 'text-muted');
 					line.appendChild(hintTextEl);
 				}
 			});
@@ -376,7 +376,7 @@ export function initTerminal(): TerminalController {
 				return;
 			}
 			const message = error instanceof Error ? error.message : 'Error desconocido';
-			statusLine.className = 'text-dracula-red';
+			statusLine.className = 'font-semibold text-crimson';
 			statusLine.textContent = '';
 			await typewriter.typeSegments([{ element: statusLine, text: `error: ${message}` }]);
 		} finally {
@@ -404,7 +404,7 @@ export function initTerminal(): TerminalController {
 			const targetQuery = nameTokens.join(' ').trim();
 
 			if (!targetQuery) {
-				await typewriter.typeLine(container, 'uso: open projects <nombre> [--web]', 'text-dracula-dim');
+				await typewriter.typeLine(container, 'uso: open projects <nombre> [--web]', 'text-muted');
 				return;
 			}
 
@@ -413,7 +413,7 @@ export function initTerminal(): TerminalController {
 				if (preferWeb) {
 					if (curated.hasDetailPage) {
 						const path = `/proyectos/${curated.slug}`;
-						appendLine(container, `abriendo ${path}`, 'text-dracula-dim');
+						appendLine(container, `abriendo ${path}`, 'text-muted');
 						window.location.assign(path);
 						return;
 					}
@@ -429,7 +429,7 @@ export function initTerminal(): TerminalController {
 				}
 				if (curated.hasDetailPage) {
 					const path = `/proyectos/${curated.slug}`;
-					appendLine(container, `abriendo ${path}`, 'text-dracula-dim');
+					appendLine(container, `abriendo ${path}`, 'text-muted');
 					window.location.assign(path);
 					return;
 				}
@@ -459,14 +459,18 @@ export function initTerminal(): TerminalController {
 			if (myGeneration !== clearGeneration) {
 				return;
 			}
-			await typewriter.typeLine(container, `proyecto no encontrado: "${targetQuery}"`, 'text-dracula-red');
+			await typewriter.typeLine(
+				container,
+				`proyecto no encontrado: "${targetQuery}"`,
+				'font-semibold text-crimson'
+			);
 			return;
 		}
 
 		await typewriter.typeLine(
 			container,
 			'uso: open <github|linkedin> | open projects <nombre> [--web]',
-			'text-dracula-dim'
+			'text-muted'
 		);
 	}
 
@@ -476,12 +480,12 @@ export function initTerminal(): TerminalController {
 
 		const uid = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 		const inputClasses =
-			'w-full border border-dracula-comment bg-dracula-surface px-2.5 py-1.5 font-mono text-[13px] text-dracula-ink placeholder:text-dracula-dim focus:border-dracula-purple focus:bg-dracula-bar';
+			'w-full border-2 border-dashed border-ink bg-notebook px-2.5 py-1.5 font-hand text-[15px] text-ink placeholder:text-muted focus:bg-sheet';
 
 		const nameField = document.createElement('div');
 		nameField.className = 'flex flex-col gap-1';
 		const nameLabel = document.createElement('label');
-		nameLabel.className = 'text-xs text-dracula-dim';
+		nameLabel.className = 'font-display text-xs font-bold text-ink';
 		nameLabel.htmlFor = `contact-name-${uid}`;
 		nameLabel.textContent = 'Nombre';
 		const nameInput = document.createElement('input');
@@ -495,7 +499,7 @@ export function initTerminal(): TerminalController {
 		const emailField = document.createElement('div');
 		emailField.className = 'flex flex-col gap-1';
 		const emailLabel = document.createElement('label');
-		emailLabel.className = 'text-xs text-dracula-dim';
+		emailLabel.className = 'font-display text-xs font-bold text-ink';
 		emailLabel.htmlFor = `contact-email-${uid}`;
 		emailLabel.textContent = 'Email';
 		const emailInput = document.createElement('input');
@@ -509,7 +513,7 @@ export function initTerminal(): TerminalController {
 		const msgField = document.createElement('div');
 		msgField.className = 'flex flex-col gap-1';
 		const msgLabel = document.createElement('label');
-		msgLabel.className = 'text-xs text-dracula-dim';
+		msgLabel.className = 'font-display text-xs font-bold text-ink';
 		msgLabel.htmlFor = `contact-msg-${uid}`;
 		msgLabel.textContent = 'Mensaje';
 		const msgInput = document.createElement('textarea');
@@ -529,7 +533,7 @@ export function initTerminal(): TerminalController {
 		submitBtn.textContent = 'Enviar mensaje';
 
 		const feedback = document.createElement('span');
-		feedback.className = 'text-dracula-dim';
+		feedback.className = 'text-xs font-semibold text-graphite';
 
 		actions.append(submitBtn, feedback);
 		form.append(nameField, emailField, msgField, actions);
@@ -582,7 +586,7 @@ export function initTerminal(): TerminalController {
 				await renderHelp(body);
 				break;
 			default:
-				await typewriter.typeLine(body, `sh: ${cmd}: comando no encontrado`, 'text-dracula-red');
+				await typewriter.typeLine(body, `sh: ${cmd}: comando no encontrado`, 'font-semibold text-crimson');
 		}
 
 		scrollToBottom();

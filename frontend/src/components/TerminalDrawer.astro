@@ -4,46 +4,44 @@ import { PROFILE } from '../data/profile';
 
 <aside
 	id="terminal-panel"
-	class="fixed inset-x-0 bottom-0 z-40 flex h-[68dvh] flex-col border-t-2 border-dracula-purple bg-dracula-bar font-mono text-[13px] sm:h-[min(38dvh,320px)]"
+	class="notebook-panel fixed inset-x-3 bottom-3 z-40 mx-auto flex h-[66dvh] w-[calc(100%-1.5rem)] max-w-[1360px] flex-col overflow-hidden border-2 border-ink bg-notebook font-hand text-[16px] leading-[28px] text-ink shadow-comic-pop sm:inset-x-6 sm:bottom-4 sm:h-[min(38dvh,320px)] sm:w-[calc(100%-3rem)]"
 	aria-label="Consola interactiva"
 	hidden
 >
-	<div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-dracula-rule bg-dracula-bar px-4 py-1.5">
-		<div class="inline-flex items-center gap-2 text-xs text-dracula-dim">
-			<span class="font-bold text-dracula-purple">tty01</span>
-			<span>{PROFILE.shortHandle}@portafolio:~</span>
+	<div class="flex flex-wrap items-center justify-between gap-2.5 border-b-2 border-dashed border-ink bg-comic px-4 py-1.5">
+		<div class="inline-flex items-center gap-2 text-xs text-ink">
+			<span class="inline-block -rotate-2 border-2 border-ink bg-pop px-1.5 py-0.5 font-display text-[11px] font-extrabold text-white">
+				cuaderno · tty01
+			</span>
+			<span class="font-hand text-[16px] leading-none text-ink">{PROFILE.shortHandle}@portafolio:~</span>
 		</div>
 		<span
-			class="ticker-viewport order-last w-full text-center text-xs text-dracula-dim sm:order-none sm:w-auto sm:text-left"
+			class="ticker-viewport order-last w-full text-center font-hand text-[15px] leading-none text-ink sm:order-none sm:w-auto sm:text-left"
 		>
 			<span data-command-ticker class="ticker-text">
 				Ctrl + . para abrir o cerrar la consola
 			</span>
 		</span>
-		<button
-			type="button"
-			id="close-terminal-btn"
-			class="cursor-pointer border border-dracula-comment bg-dracula-surface px-2.5 py-0.5 font-mono text-xs text-dracula-ink transition-colors hover:border-dracula-purple hover:text-dracula-purple"
-		>
+		<button type="button" id="close-terminal-btn" class="btn-secondary px-2.5 py-0.5 text-xs">
 			Cerrar
 		</button>
 	</div>
 
-	<div id="terminal-output" class="flex flex-1 flex-col gap-2.5 overflow-y-auto px-4 py-3" aria-live="polite"></div>
+	<div id="terminal-output" class="notebook-paper flex flex-1 flex-col gap-1 overflow-y-auto py-2 pr-4 pl-[52px]" aria-live="polite"></div>
 
-	<form id="prompt-form" class="flex items-center gap-2 border-t border-dracula-rule bg-dracula-bar px-4 py-2" autocomplete="off">
+	<form id="prompt-form" class="notebook-prompt flex items-center gap-2 border-t-2 border-dashed border-ink py-1.5 pr-4 pl-[52px]" autocomplete="off">
 		<label for="command-input" class="whitespace-nowrap select-none">
-			<span class="font-semibold text-dracula-purple">{PROFILE.shortHandle}@portafolio</span><span class="text-dracula-dim">:</span><span class="text-dracula-cyan">~</span><span class="text-dracula-dim">$</span>
+			<span class="font-bold text-pop">{PROFILE.shortHandle}@portafolio</span><span class="text-muted">:</span><span class="font-bold text-cobalt">~</span><span class="text-muted">$</span>
 		</label>
 		<div class="relative min-w-0 flex-1">
 			<div
 				id="command-highlight"
 				aria-hidden="true"
-				class="pointer-events-none absolute inset-0 overflow-hidden whitespace-pre py-0.5 font-mono text-[13px] leading-5"
+				class="pointer-events-none absolute inset-0 overflow-hidden whitespace-pre py-0.5 font-hand text-[16px] leading-6 tracking-normal"
 			></div>
 			<input
 				id="command-input"
-				class="relative w-full border-none bg-transparent p-0 py-0.5 font-mono text-[13px] leading-5 text-dracula-ink outline-none placeholder:text-dracula-dim selection:bg-dracula-purple/30"
+				class="relative w-full border-none bg-transparent p-0 py-0.5 font-hand text-[16px] leading-6 tracking-normal text-ink outline-none placeholder:text-muted selection:bg-comic/70"
 				type="text"
 				name="command"
 				spellcheck="false"
