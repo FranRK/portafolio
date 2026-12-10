@@ -38,7 +38,8 @@ test.describe('Portfolio Terminal E2E', () => {
     // Profile, LinkedIn, ticker, and terminal hidden by default
     await expect(page.getByRole('heading', { name: 'Francisco Valentin Recalde' })).toBeVisible();
     await expect(page.locator(`a[href="${LINKEDIN_URL}"]`).first()).toBeVisible();
-    await expect(page.locator('[data-command-ticker]').first()).toBeVisible();
+    await expect(page.locator('header [data-command-ticker]')).toBeVisible();
+    await expect(page.locator('footer [data-command-ticker]')).toHaveCount(0);
     await expect(page.locator('#terminal-panel')).toBeHidden();
     await expect(page.locator('button[data-cmd]')).toHaveCount(0);
 
@@ -55,6 +56,19 @@ test.describe('Portfolio Terminal E2E', () => {
     await expect(page.locator('#projects-showcase .project-card')).toHaveCount(5);
     await expect(page.locator('#projects-showcase')).toContainText('EcoAhorro Bahía');
     await expect(page.locator('#projects-showcase')).toContainText('Equipo de EcoAhorro');
+
+    // Hovering EcoAhorro and MarioBros cards reveals their screenshot previews
+    const marioCard = page.locator('#projects-showcase .project-card', { hasText: 'MarioBros-UNS' });
+    await marioCard.hover();
+    await expect(marioCard.locator('.project-hover-preview')).toHaveCSS('opacity', '1');
+    await expect(marioCard.locator('.project-hover-preview img')).toHaveCount(3);
+    await expect(marioCard.locator('.project-hover-preview img').first()).toHaveJSProperty('complete', true);
+
+    const ecoCard = page.locator('#projects-showcase .project-card', { hasText: 'EcoAhorro Bahía' });
+    await ecoCard.hover();
+    await expect(ecoCard.locator('.project-hover-preview')).toHaveCSS('opacity', '1');
+    await expect(ecoCard.locator('.project-hover-preview img')).toHaveCount(3);
+    await expect(ecoCard.locator('.project-hover-preview img').first()).toHaveJSProperty('complete', true);
 
     // Toggle terminal drawer via Ctrl + . keyboard shortcut
     await page.keyboard.press('Control+.');
