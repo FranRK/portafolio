@@ -110,14 +110,14 @@ export const PROJECTS: Project[] = [
 					caption: 'Menú principal · Selector Modo 1, Modo 2 y Ranking'
 				},
 				{
-					src: '/images/projects/mariobros/modo-mario.png',
-					alt: 'Pantalla temática del Modo 1 clásico con Mario en MarioBros-UNS',
-					caption: 'Modo 1 · Modo clásico con sprites de Mario'
+					src: '/images/projects/mariobros/jugando-mario.png',
+					alt: 'Partida en curso de Mario en el Nivel 1-1 enfrentando enemigos y bloques',
+					caption: 'Modo 1 · Partida en curso de Mario en World 1-1'
 				},
 				{
-					src: '/images/projects/mariobros/modo-peach.png',
-					alt: 'Pantalla del Modo 2 alternativo con Princesa Peach en MarioBros-UNS',
-					caption: 'Modo 2 · Dominio alternativo con Princesa Peach'
+					src: '/images/projects/mariobros/jugando-peach.png',
+					alt: 'Partida en curso del modo alternativo con Princesa Peach saltando en el Nivel 1-1',
+					caption: 'Modo 2 · Partida en curso con Princesa Peach en World 1-1'
 				}
 			]
 		}
