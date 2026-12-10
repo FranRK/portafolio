@@ -7,13 +7,13 @@ export async function refreshHealth(): Promise<void> {
 
 	try {
 		const data = await fetchHealth();
-		healthDot.className = 'health-dot is-online size-[7px] shrink-0 bg-dracula-green';
-		healthText.className = 'health-text is-online text-dracula-green';
+		healthDot.className = 'health-dot is-online size-2 shrink-0 rounded-none border border-ink bg-mint';
+		healthText.className = 'health-text is-online font-semibold text-mint';
 		healthText.textContent = `${data.status.toUpperCase()} · ${data.service}`;
 	} catch (error) {
 		const message = error instanceof Error ? error.message : 'unreachable';
-		healthDot.className = 'health-dot is-offline size-[7px] shrink-0 bg-dracula-red';
-		healthText.className = 'health-text is-offline text-dracula-red';
+		healthDot.className = 'health-dot is-offline size-2 shrink-0 rounded-none border border-ink bg-crimson';
+		healthText.className = 'health-text is-offline font-semibold text-crimson';
 		healthText.textContent = `OFFLINE · ${message}`;
 	}
 }

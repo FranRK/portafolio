@@ -18,24 +18,29 @@ export function attachContactHandler(
 			message: msgInput.value.trim()
 		};
 
+		const inDarkTerminal = Boolean(form.closest('#terminal-panel'));
+		const errClass = inDarkTerminal ? 'text-dracula-red' : 'font-semibold text-crimson';
+		const pendingClass = inDarkTerminal ? 'text-dracula-purple' : 'font-semibold text-cobalt';
+		const okClass = inDarkTerminal ? 'text-dracula-green' : 'font-semibold text-mint';
+
 		if (!payload.name || !payload.email || !payload.message) {
-			feedback.className = 'text-dracula-red';
+			feedback.className = errClass;
 			feedback.textContent = 'Completá nombre, email y mensaje.';
 			return;
 		}
 
 		submitBtn.disabled = true;
-		feedback.className = 'text-dracula-purple';
+		feedback.className = pendingClass;
 		feedback.textContent = 'Enviando...';
 
 		try {
 			await postContactMessage(payload);
-			feedback.className = 'text-dracula-green';
+			feedback.className = okClass;
 			feedback.textContent = 'Mensaje enviado correctamente.';
 			form.reset();
 		} catch (error) {
 			const message = error instanceof Error ? error.message : 'Error al enviar';
-			feedback.className = 'text-dracula-red';
+			feedback.className = errClass;
 			feedback.textContent = `Error: ${message}`;
 		} finally {
 			submitBtn.disabled = false;

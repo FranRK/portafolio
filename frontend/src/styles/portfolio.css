@@ -1,52 +1,103 @@
 @import "tailwindcss";
 
 @theme {
-	--color-dracula-bg: #1e1f29;
-	--color-dracula-bar: #15161e;
-	--color-dracula-surface: #282a36;
+	--color-paper: #faf9f5;
+	--color-sheet: #ffffff;
+	--color-ink: #12131a;
+	--color-graphite: #454959;
+	--color-muted: #5c6070;
+	--color-pop: #ff2e63;
+	--color-comic: #ffe14d;
+	--color-cobalt: #2563eb;
+	--color-mint: #15803d;
+	--color-crimson: #dc2626;
+
+	/* Preserved Dracula palette tokens for the optional Dev Console drawer */
+	--color-dracula-bg: #282a36;
+	--color-dracula-bar: #1f202a;
+	--color-dracula-surface: #303344;
 	--color-dracula-hover: #383b50;
 	--color-dracula-rule: #44475a;
 	--color-dracula-comment: #6272a4;
 	--color-dracula-ink: #f8f8f2;
-	--color-dracula-soft: #d5d8ea;
-	--color-dracula-dim: #9aa6d6;
+	--color-dracula-soft: #e2e4f0;
+	--color-dracula-dim: #9aa2c6;
 	--color-dracula-purple: #bd93f9;
 	--color-dracula-pink: #ff79c6;
-	--color-dracula-yellow: #f1fa8c;
-	--color-dracula-cyan: #8be9fd;
 	--color-dracula-green: #50fa7b;
+	--color-dracula-cyan: #8be9fd;
+	--color-dracula-yellow: #f1fa8c;
 	--color-dracula-red: #ff5555;
 
-	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	--font-display: 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+	--font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @layer base {
 	html,
 	body {
-		@apply m-0 min-h-full w-full bg-dracula-bg font-mono text-sm leading-relaxed text-dracula-ink antialiased;
-		font-variant-numeric: tabular-nums;
+		min-height: 100%;
+		margin: 0;
+		background-color: var(--color-paper);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		font-size: 14px;
+		line-height: 1.55;
+		-webkit-font-smoothing: antialiased;
 	}
 
 	a {
-		@apply text-dracula-cyan no-underline hover:underline focus-visible:underline;
-		text-underline-offset: 3px;
+		color: var(--color-cobalt);
+		text-decoration: none;
 	}
 
-	button:focus-visible,
-	input:focus-visible,
-	textarea:focus-visible {
-		outline: 1px solid var(--color-dracula-purple);
+	a:hover {
+		text-decoration: underline;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-cobalt);
 		outline-offset: 2px;
 	}
 }
 
 @layer components {
+	.comic-panel {
+		@apply border-2 border-ink bg-sheet shadow-[4px_4px_0_#12131a];
+	}
+
+	.comic-panel-sm {
+		@apply border-2 border-ink bg-sheet shadow-[3px_3px_0_#12131a];
+	}
+
+	.comic-halftone {
+		background-image: radial-gradient(rgba(18, 19, 26, 0.1) 1.25px, transparent 1.25px);
+		background-size: 14px 14px;
+	}
+
 	.btn-primary {
-		@apply inline-flex cursor-pointer items-center justify-center gap-1.5 border border-dracula-purple bg-transparent px-3 py-1 font-mono text-[13px] font-semibold text-dracula-purple no-underline transition-colors hover:bg-dracula-purple hover:text-dracula-bar hover:no-underline focus-visible:text-dracula-bar disabled:cursor-not-allowed disabled:opacity-55;
+		@apply inline-flex cursor-pointer items-center justify-center gap-1.5 border-2 border-ink bg-pop px-4 py-1.5 font-display text-[13px] font-bold text-white no-underline shadow-[3px_3px_0_#12131a] transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-ink hover:text-comic hover:no-underline hover:shadow-[4px_4px_0_#ff2e63] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-55;
 	}
 
 	.btn-secondary {
-		@apply inline-flex cursor-pointer items-center justify-center gap-1.5 border border-dracula-comment bg-transparent px-3 py-1 font-mono text-[13px] font-medium text-dracula-ink no-underline transition-colors hover:border-dracula-purple hover:bg-dracula-hover hover:text-dracula-purple hover:no-underline disabled:cursor-not-allowed disabled:opacity-55;
+		@apply inline-flex cursor-pointer items-center justify-center gap-1.5 border-2 border-ink bg-sheet px-4 py-1.5 font-sans text-[13px] font-bold text-ink no-underline shadow-[3px_3px_0_#12131a] transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-comic hover:text-ink hover:no-underline hover:shadow-[4px_4px_0_#12131a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-55;
+	}
+
+	.comic-tag {
+		@apply inline-flex items-center border-2 border-ink bg-comic px-2 py-0.5 font-display text-xs font-bold text-ink;
+	}
+
+	.comic-chip {
+		@apply inline-flex items-center border border-ink bg-paper px-2 py-0.5 text-xs font-semibold text-ink;
+	}
+
+	.spread-tab {
+		@apply inline-flex cursor-pointer items-center gap-1.5 border-2 border-transparent px-2.5 py-1 font-display text-[13px] font-bold text-graphite no-underline transition-colors hover:border-ink hover:bg-paper hover:text-ink hover:no-underline;
+	}
+
+	.spread-tab.is-active {
+		@apply border-ink bg-comic text-ink shadow-[2px_2px_0_#12131a];
 	}
 }
 
@@ -54,52 +105,43 @@
 	display: none !important;
 }
 
-.cursor-block {
-	display: inline-block;
-	width: 8px;
-	height: 15px;
-	background: var(--color-dracula-purple);
-	vertical-align: middle;
-	animation: blink-cursor 1.1s steps(1, end) infinite;
+.spread-section.is-active {
+	animation: spread-enter 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes blink-cursor {
-	0%,
-	49% {
-		opacity: 1;
-	}
-	50%,
-	100% {
+@keyframes spread-enter {
+	from {
 		opacity: 0;
+		transform: translateX(10px);
 	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.cursor-block {
-		animation: none;
+	to {
+		opacity: 1;
+		transform: translateX(0);
 	}
 }
 
 .health-dot.is-online {
-	background-color: var(--color-dracula-green);
+	background-color: var(--color-mint);
 }
 
 .health-dot.is-offline {
-	background-color: var(--color-dracula-red);
+	background-color: var(--color-crimson);
 }
 
 .health-text.is-online {
-	color: var(--color-dracula-green);
+	color: var(--color-mint);
 }
 
 .health-text.is-offline {
-	color: var(--color-dracula-red);
+	color: var(--color-crimson);
 }
 
 .shell-toggle-btn.is-active {
-	background-color: var(--color-dracula-purple);
-	border-color: var(--color-dracula-purple);
-	color: var(--color-dracula-bar);
+	background-color: var(--color-ink);
+	border-color: var(--color-ink);
+	color: var(--color-comic);
+	box-shadow: none;
+	transform: translate(1px, 1px);
 }
 
 .ticker-viewport {
@@ -119,6 +161,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.spread-section.is-active {
+		animation: none;
+	}
+
 	.ticker-text {
 		transition: none;
 	}

@@ -1,4 +1,5 @@
 import { attachContactHandler } from './contactForm';
+import { initMagazineSpreads } from './magazine';
 import { refreshHealth } from './showcase';
 import { initTerminal } from './terminal';
 import { initCommandTicker } from './ticker';
@@ -29,6 +30,7 @@ function initWipModal(): { isOpen: () => boolean; close: () => void } {
 export function initPortfolio(): void {
 	const wip = initWipModal();
 	const terminal = initTerminal();
+	initMagazineSpreads();
 	initCommandTicker();
 
 	document.addEventListener('keydown', (event: KeyboardEvent) => {
