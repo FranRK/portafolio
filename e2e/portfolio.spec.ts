@@ -42,6 +42,8 @@ test.describe('Portfolio Terminal E2E', () => {
     await expect(page.locator('footer [data-command-ticker]')).toHaveCount(0);
     await expect(page.locator('#terminal-panel')).toBeHidden();
     await expect(page.locator('button[data-cmd]')).toHaveCount(0);
+    await expect(page.locator('#spread-counter')).toHaveText('Pliego 01 / 04');
+    await expect(page.locator('#proyectos')).toBeHidden();
 
     // Live /api/health status check
     const healthResponse = await healthResponsePromise;
@@ -51,6 +53,11 @@ test.describe('Portfolio Terminal E2E', () => {
 
     await expect(page.locator('#health-dot')).toHaveClass(/is-online/);
     await expect(page.locator('#health-text')).toContainText('OK · portfolio-backend');
+
+    // Flip to Proyectos spread (Pliego 02) via bottom/magazine navigation
+    await page.locator('#next-spread-btn').click();
+    await expect(page.locator('#proyectos')).toBeVisible();
+    await expect(page.locator('#spread-counter')).toHaveText('Pliego 02 / 04');
 
     // Curated projects showcase renders selected projects
     await expect(page.locator('#projects-showcase .project-card')).toHaveCount(5);
@@ -69,6 +76,11 @@ test.describe('Portfolio Terminal E2E', () => {
     await expect(ecoCard.locator('.project-hover-preview')).toHaveCSS('opacity', '1');
     await expect(ecoCard.locator('.project-hover-preview img')).toHaveCount(3);
     await expect(ecoCard.locator('.project-hover-preview img').first()).toHaveJSProperty('complete', true);
+
+    // Flip back to Cover spread (Pliego 01) using Previous button
+    await page.locator('#prev-spread-btn').click();
+    await expect(page.locator('#sobre-mi')).toBeVisible();
+    await expect(page.locator('#spread-counter')).toHaveText('Pliego 01 / 04');
 
     // Toggle terminal drawer via Ctrl + . keyboard shortcut
     await page.keyboard.press('Control+.');
@@ -159,7 +171,10 @@ test.describe('Portfolio Terminal E2E', () => {
     await page.locator('#close-terminal-btn').click();
     await expect(page.locator('#terminal-panel')).toBeHidden();
 
-    // Submit visual contact form (POST /api/contact)
+    // Flip to Contacto spread (Pliego 04) and submit visual contact form (POST /api/contact)
+    await page.locator('header a[data-spread-tab="contacto"]').click();
+    await expect(page.locator('#contacto')).toBeVisible();
+    await expect(page.locator('#spread-counter')).toHaveText('Pliego 04 / 04');
     await page.locator('#visual-name').fill('Fran Test');
     await page.locator('#visual-email').fill('fran@example.com');
     await page.locator('#visual-message').fill('Mensaje E2E desde Playwright');
@@ -175,7 +190,9 @@ test.describe('Portfolio Terminal E2E', () => {
     expect(contactJson).toEqual({ ok: true });
     await expect(page.locator('#visual-feedback')).toContainText('Mensaje enviado correctamente.');
 
-    // Navigate to dedicated project detail page and return
+    // Flip to Proyectos spread and navigate to dedicated project detail pages
+    await page.locator('header a[data-spread-tab="proyectos"]').click();
+    await expect(page.locator('#proyectos')).toBeVisible();
     await page.locator('#projects-showcase a[href="/proyectos/portafolio"]').first().click();
     await expect(page).toHaveURL(/\/proyectos\/portafolio\/?$/);
     await expect(page.getByRole('heading', { level: 1, name: 'portafolio' })).toBeVisible();
@@ -183,6 +200,7 @@ test.describe('Portfolio Terminal E2E', () => {
     await page.getByRole('link', { name: '← Volver a proyectos' }).click();
     await expect(page).toHaveURL(/\/#proyectos$/);
     await page.locator('#close-wip-btn').click();
+    await expect(page.locator('#proyectos')).toBeVisible();
 
     // Navigate to EcoAhorro detail page and verify authors and screenshots
     await page.locator('#projects-showcase a[href="/proyectos/ecoahorro"]').first().click();
