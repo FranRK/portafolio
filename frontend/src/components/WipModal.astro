@@ -1,24 +1,26 @@
 <div
 	id="wip-modal"
-	class="fixed inset-0 z-60 flex items-center justify-center bg-dracula-bar/80 p-4 backdrop-blur-xs"
+	class="fixed inset-0 z-60 flex items-center justify-center bg-ink/55 p-4 backdrop-blur-xs"
 	role="dialog"
 	aria-modal="true"
 	aria-labelledby="wip-title"
 >
-	<div class="w-full max-w-[480px] border border-dracula-purple bg-dracula-surface p-6">
-		<div class="mb-3 flex items-center justify-between text-xs text-dracula-dim">
-			<span class="font-semibold text-dracula-purple">aviso</span>
-			<span>en desarrollo</span>
+	<div class="comic-panel w-full max-w-[460px] bg-sheet p-6">
+		<div class="mb-3 flex items-center justify-between gap-2">
+			<span class="comic-tag -rotate-1">EDICIÓN EN CURSO</span>
+			<span class="font-display text-xs font-bold text-pop">N.º 05 · 2026</span>
 		</div>
 		<div class="flex flex-col gap-3">
-			<h2 id="wip-title" class="m-0 text-[17px] font-semibold text-dracula-ink">Sitio en construcción</h2>
-			<p class="m-0 text-[13px] text-dracula-soft">
+			<h2 id="wip-title" class="m-0 font-display text-2xl font-extrabold tracking-tight text-ink">
+				Sitio en construcción
+			</h2>
+			<p class="m-0 text-sm leading-relaxed text-graphite">
 				Este portafolio está en desarrollo activo: sigo sumando proyectos y mejoras. Podés
-				recorrer lo que ya está publicado o abrir la consola interactiva.
+				recorrer los pliegos de esta edición o abrir la consola Dev cuando quieras.
 			</p>
 			<div class="mt-2 flex justify-end">
 				<button type="button" id="close-wip-btn" class="btn-primary">
-					Continuar al sitio
+					Abrir edición
 				</button>
 			</div>
 		</div>

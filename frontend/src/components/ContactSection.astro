@@ -2,75 +2,102 @@
 import { PROFILE } from '../data/profile';
 ---
 
-<section id="contacto" class="flex w-full flex-col gap-4">
+<section
+	id="contacto"
+	data-spread-id="contacto"
+	class="spread-section flex w-full flex-col gap-5"
+	hidden
+>
 	<div class="flex flex-wrap items-baseline justify-between gap-3">
-		<h2 class="m-0 text-base font-bold text-dracula-purple">Contacto</h2>
-		<span class="text-xs text-dracula-dim">POST /api/contact</span>
+		<div class="flex flex-wrap items-center gap-2.5">
+			<span class="comic-tag">PLIEGO 04 · CORREO DEL LECTOR</span>
+			<h2 class="m-0 font-display text-2xl font-extrabold tracking-tight text-ink">
+				Contacto
+			</h2>
+		</div>
+		<span class="text-xs font-semibold text-cobalt">POST /api/contact</span>
 	</div>
 
-	<div class="grid grid-cols-1 items-start gap-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-		<div class="flex flex-col gap-3.5">
-			<p class="m-0 max-w-[56ch] text-dracula-soft">
-				Podés escribirme por LinkedIn, revisar mis repositorios en GitHub o mandar un mensaje
-				directo desde el formulario.
-			</p>
-			<dl class="m-0 flex flex-col gap-2 border border-dracula-rule bg-dracula-surface p-4 text-[13px]">
-				<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
-					<dt class="text-dracula-yellow">linkedin</dt>
-					<dd class="m-0 break-all text-dracula-soft">
-						<a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">
+	<div class="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+		<article class="comic-panel flex flex-col justify-between gap-5 p-6">
+			<div class="flex flex-col gap-3">
+				<div class="flex items-center justify-between border-b-2 border-ink pb-2">
+					<span class="font-display text-xs font-extrabold tracking-wide text-pop">
+						TARJETA POSTAL · CONTACTO DIRECTO
+					</span>
+					<span class="border border-ink bg-comic px-2 py-0.5 font-display text-[11px] font-bold text-ink">
+						ABIERTO A CHARLAR
+					</span>
+				</div>
+
+				<p class="m-0 text-sm leading-relaxed text-graphite">
+					Podés escribirme por LinkedIn, revisar mis repositorios en GitHub o mandar un mensaje
+					directo desde este formulario conectado al backend en Rust.
+				</p>
+			</div>
+
+			<dl class="m-0 flex flex-col gap-3 border-2 border-ink bg-paper p-4 text-[13px]">
+				<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[90px_minmax(0,1fr)] sm:gap-2">
+					<dt class="font-bold text-pop">linkedin</dt>
+					<dd class="m-0 break-all">
+						<a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" class="font-semibold">
 							{PROFILE.linkedinUrl}
 						</a>
 					</dd>
 				</div>
-				<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
-					<dt class="text-dracula-yellow">github</dt>
-					<dd class="m-0 break-all text-dracula-soft">
-						<a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
+				<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[90px_minmax(0,1fr)] sm:gap-2">
+					<dt class="font-bold text-pop">github</dt>
+					<dd class="m-0 break-all">
+						<a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" class="font-semibold">
 							{PROFILE.githubUrl}
 						</a>
 					</dd>
 				</div>
 			</dl>
-		</div>
+		</article>
 
-		<form id="visual-contact-form" class="flex max-w-[620px] flex-col gap-3.5">
-			<div class="flex flex-col gap-1">
-				<label for="visual-name" class="text-xs text-dracula-dim">Nombre</label>
-				<input
-					id="visual-name"
-					type="text"
-					name="name"
-					required
-					placeholder="Tu nombre"
-					class="w-full border border-dracula-comment bg-dracula-surface px-2.5 py-2 font-mono text-[13px] text-dracula-ink placeholder:text-dracula-dim focus:border-dracula-purple focus:bg-dracula-bar"
-				/>
+		<form
+			id="visual-contact-form"
+			class="comic-panel flex flex-col justify-between gap-3.5 p-6"
+		>
+			<div class="flex flex-col gap-3.5">
+				<div class="flex flex-col gap-1">
+					<label for="visual-name" class="font-display text-xs font-bold text-ink">Nombre</label>
+					<input
+						id="visual-name"
+						type="text"
+						name="name"
+						required
+						placeholder="Tu nombre"
+						class="w-full border-2 border-ink bg-paper px-3 py-2 text-[13px] text-ink placeholder:text-muted focus:bg-sheet"
+					/>
+				</div>
+				<div class="flex flex-col gap-1">
+					<label for="visual-email" class="font-display text-xs font-bold text-ink">Email</label>
+					<input
+						id="visual-email"
+						type="email"
+						name="email"
+						required
+						placeholder="tu@email.com"
+						class="w-full border-2 border-ink bg-paper px-3 py-2 text-[13px] text-ink placeholder:text-muted focus:bg-sheet"
+					/>
+				</div>
+				<div class="flex flex-col gap-1">
+					<label for="visual-message" class="font-display text-xs font-bold text-ink">Mensaje</label>
+					<textarea
+						id="visual-message"
+						name="message"
+						rows={3}
+						required
+						placeholder="Contame sobre tu proyecto, propuesta o consulta"
+						class="w-full border-2 border-ink bg-paper px-3 py-2 text-[13px] text-ink placeholder:text-muted focus:bg-sheet"
+					></textarea>
+				</div>
 			</div>
-			<div class="flex flex-col gap-1">
-				<label for="visual-email" class="text-xs text-dracula-dim">Email</label>
-				<input
-					id="visual-email"
-					type="email"
-					name="email"
-					required
-					placeholder="tu@email.com"
-					class="w-full border border-dracula-comment bg-dracula-surface px-2.5 py-2 font-mono text-[13px] text-dracula-ink placeholder:text-dracula-dim focus:border-dracula-purple focus:bg-dracula-bar"
-				/>
-			</div>
-			<div class="flex flex-col gap-1">
-				<label for="visual-message" class="text-xs text-dracula-dim">Mensaje</label>
-				<textarea
-					id="visual-message"
-					name="message"
-					rows={3}
-					required
-					placeholder="Contame sobre tu proyecto, propuesta o consulta"
-					class="w-full border border-dracula-comment bg-dracula-surface px-2.5 py-2 font-mono text-[13px] text-dracula-ink placeholder:text-dracula-dim focus:border-dracula-purple focus:bg-dracula-bar"
-				></textarea>
-			</div>
-			<div class="flex flex-wrap items-center gap-3.5">
+			<div class="flex flex-wrap items-center gap-3.5 pt-1">
 				<button type="submit" id="visual-submit" class="btn-primary">Enviar mensaje</button>
-				<span id="visual-feedback" class="text-dracula-dim"></span>
+				<span id="visual-feedback" class="text-xs font-semibold text-graphite"></span>
 			</div>
 		</form>
 	</div>

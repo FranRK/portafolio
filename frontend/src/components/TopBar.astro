@@ -1,72 +1,101 @@
 ---
 import { PROFILE } from '../data/profile';
+
+interface Props {
+	activeSection?: 'sobre-mi' | 'proyectos' | 'stack' | 'contacto';
+}
+
+const { activeSection = 'sobre-mi' } = Astro.props;
 ---
 
-<header
-	class="sticky top-0 z-25 flex w-full flex-wrap items-center justify-between gap-4 border-b border-dracula-rule bg-dracula-bar px-4 py-2.5 text-[13px] sm:px-8 md:px-11"
->
-	<div class="flex flex-wrap items-center gap-3.5">
-		<a
-			href="/#sobre-mi"
-			class="font-semibold text-dracula-ink hover:text-dracula-purple hover:no-underline"
-		>
-			<span>{PROFILE.shortHandle}@portafolio:</span><span class="text-dracula-purple">~</span>
-		</a>
-		<span class="hidden text-dracula-comment select-none sm:inline" aria-hidden="true">|</span>
-		<nav class="hidden flex-wrap items-center gap-3.5 sm:flex" aria-label="Secciones">
-			<a href="/#sobre-mi" class="text-[13px] text-dracula-dim hover:text-dracula-ink hover:no-underline">
-				sobre-mi
-			</a>
-			<a href="/#proyectos" class="text-[13px] text-dracula-dim hover:text-dracula-ink hover:no-underline">
-				proyectos
-			</a>
-			<a href="/#stack" class="text-[13px] text-dracula-dim hover:text-dracula-ink hover:no-underline">
-				stack
-			</a>
-			<a href="/#contacto" class="text-[13px] text-dracula-dim hover:text-dracula-ink hover:no-underline">
-				contacto
-			</a>
-		</nav>
-	</div>
-
-	<span
-		class="ticker-viewport order-last w-full text-center text-xs text-dracula-dim xl:order-none xl:w-auto xl:text-left"
+<header class="sticky top-0 z-25 w-full border-b-2 border-ink bg-sheet">
+	<div
+		class="mx-auto flex w-full max-w-[1360px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-8 md:px-10"
 	>
-		<span data-command-ticker class="ticker-text">
-			Ctrl + . para abrir o cerrar la consola
-		</span>
-	</span>
+		<div class="flex flex-wrap items-center gap-3">
+			<a
+				href="/#sobre-mi"
+				data-spread-tab="sobre-mi"
+				class="inline-flex items-center gap-2 font-display text-sm font-extrabold tracking-tight text-ink hover:no-underline"
+			>
+				<span class="border-2 border-ink bg-comic px-1.5 py-0.5 text-xs font-extrabold text-ink shadow-[2px_2px_0_#12131a]">
+					N.º 05
+				</span>
+				<span>REVISTA {PROFILE.shortHandle.toUpperCase()}</span>
+			</a>
 
-	<div class="flex flex-wrap items-center gap-3.5">
-		<a
-			href={PROFILE.linkedinUrl}
-			target="_blank"
-			rel="noopener noreferrer"
-			class="text-[13px] text-dracula-dim hover:text-dracula-ink hover:no-underline"
-		>
-			LinkedIn
-		</a>
-		<a
-			href={PROFILE.githubUrl}
-			target="_blank"
-			rel="noopener noreferrer"
-			class="text-[13px] text-dracula-dim hover:text-dracula-ink hover:no-underline"
-		>
-			GitHub
-		</a>
-		<button
-			type="button"
-			id="toggle-terminal-btn"
-			class="shell-toggle-btn btn-primary py-0.5"
-			aria-expanded="false"
-			aria-controls="terminal-panel"
-			title="Abrir o cerrar la consola interactiva (Ctrl + .)"
-		>
-			Consola
-		</button>
-		<div class="inline-flex items-center gap-1.5 text-xs text-dracula-dim" title="Estado del backend en vivo">
-			<span id="health-dot" class="health-dot size-[7px] shrink-0 bg-dracula-purple" aria-hidden="true"></span>
-			<span id="health-text" class="health-text text-dracula-dim">comprobando /api/health</span>
+			<nav class="hidden items-center gap-1 sm:flex" aria-label="Secciones de la revista">
+				<a
+					href="/#sobre-mi"
+					data-spread-tab="sobre-mi"
+					class={`spread-tab ${activeSection === 'sobre-mi' ? 'is-active' : ''}`}
+				>
+					01 Portada
+				</a>
+				<a
+					href="/#proyectos"
+					data-spread-tab="proyectos"
+					class={`spread-tab ${activeSection === 'proyectos' ? 'is-active' : ''}`}
+				>
+					02 Proyectos
+				</a>
+				<a
+					href="/#stack"
+					data-spread-tab="stack"
+					class={`spread-tab ${activeSection === 'stack' ? 'is-active' : ''}`}
+				>
+					03 Stack
+				</a>
+				<a
+					href="/#contacto"
+					data-spread-tab="contacto"
+					class={`spread-tab ${activeSection === 'contacto' ? 'is-active' : ''}`}
+				>
+					04 Contacto
+				</a>
+			</nav>
+		</div>
+
+		<span class="ticker-viewport hidden text-xs font-medium text-graphite xl:inline-block">
+			<span data-command-ticker class="ticker-text">
+				Ctrl + . para abrir o cerrar la consola
+			</span>
+		</span>
+
+		<div class="flex flex-wrap items-center gap-2.5">
+			<a
+				href={PROFILE.linkedinUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="hidden text-xs font-semibold text-graphite hover:text-ink sm:inline"
+			>
+				LinkedIn
+			</a>
+			<a
+				href={PROFILE.githubUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="hidden text-xs font-semibold text-graphite hover:text-ink sm:inline"
+			>
+				GitHub
+			</a>
+			<button
+				type="button"
+				id="toggle-terminal-btn"
+				class="shell-toggle-btn btn-secondary px-2.5 py-1 text-xs"
+				aria-expanded="false"
+				aria-controls="terminal-panel"
+				title="Abrir o cerrar consola Dev (Ctrl + .)"
+			>
+				Consola
+			</button>
+			<div
+				class="inline-flex items-center gap-1.5 border-2 border-ink bg-paper px-2 py-0.5 text-xs text-graphite"
+				title="Estado del backend en vivo"
+			>
+				<span id="health-dot" class="health-dot size-2 shrink-0 border border-ink bg-comic" aria-hidden="true"></span>
+				<span id="health-text" class="health-text font-semibold text-ink">comprobando /api/health</span>
+			</div>
 		</div>
 	</div>
 </header>

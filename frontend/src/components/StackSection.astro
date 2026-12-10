@@ -1,20 +1,88 @@
 ---
 import { PROFILE } from '../data/profile';
+
+const HEADER_THEMES = [
+	'bg-comic text-ink',
+	'bg-pop text-white',
+	'bg-cobalt text-white'
+] as const;
+
+const PIPELINE_STEPS = [
+	{
+		badge: '01 ASTRO',
+		title: 'Build estático',
+		desc: 'Genera HTML, Tailwind CSS v4 y assets optimizados en ./dist sin runtime Node en producción.'
+	},
+	{
+		badge: '02 RUST + AXUM',
+		title: 'Binario único :3000',
+		desc: 'Sirve ./dist junto a /api/health, caché GitHub con RwLock y POST /api/contact.'
+	},
+	{
+		badge: '03 DOCKER + E2E',
+		title: 'Despliegue continuo',
+		desc: 'Imagen Debian Slim multi-stage validada con Playwright Chromium en GitHub Actions.'
+	}
+] as const;
 ---
 
-<section id="stack" class="flex w-full flex-col gap-4">
+<section
+	id="stack"
+	data-spread-id="stack"
+	class="spread-section flex w-full flex-col gap-5"
+	hidden
+>
 	<div class="flex flex-wrap items-baseline justify-between gap-3">
-		<h2 class="m-0 text-base font-bold text-dracula-purple">Stack</h2>
-		<span class="text-xs text-dracula-dim">herramientas y entorno</span>
+		<div class="flex flex-wrap items-center gap-2.5">
+			<span class="comic-tag">PLIEGO 03 · FICHA TÉCNICA</span>
+			<h2 class="m-0 font-display text-2xl font-extrabold tracking-tight text-ink">
+				Stack &amp; Arquitectura
+			</h2>
+		</div>
+		<span class="text-xs font-medium text-graphite">herramientas detrás de cada proyecto</span>
 	</div>
-	<div class="border border-dracula-rule bg-dracula-surface px-4 py-1">
+
+	<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
 		{
-			PROFILE.stackGroups.map((group) => (
-				<div class="grid grid-cols-1 gap-1 py-2.5 md:grid-cols-[180px_minmax(0,1fr)] md:gap-4">
-					<span class="font-semibold text-dracula-pink">{group.title}</span>
-					<span class="text-dracula-soft">{group.items.join(', ')}</span>
-				</div>
+			PROFILE.stackGroups.map((group, index) => (
+				<article class="comic-panel flex flex-col overflow-hidden">
+					<div class={`flex items-center justify-between border-b-2 border-ink px-4 py-2.5 ${HEADER_THEMES[index % HEADER_THEMES.length]}`}>
+						<h3 class="m-0 font-display text-sm font-extrabold uppercase tracking-wide">
+							{group.title}
+						</h3>
+						<span class="font-display text-xs font-bold">0{index + 1}</span>
+					</div>
+					<div class="flex flex-wrap gap-2 p-4">
+						{group.items.map((item) => (
+							<span class="comic-chip bg-paper px-2.5 py-1 text-xs">{item}</span>
+						))}
+					</div>
+				</article>
 			))
 		}
+	</div>
+
+	<div class="comic-panel flex flex-col gap-3 p-5">
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<h3 class="m-0 font-display text-base font-extrabold text-ink">
+				Cómo corre esta edición en producción
+			</h3>
+			<span class="border border-ink bg-paper px-2 py-0.5 text-xs font-semibold text-cobalt">
+				Monolito multi-stage
+			</span>
+		</div>
+		<div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+			{
+				PIPELINE_STEPS.map((step) => (
+					<div class="flex flex-col gap-1 border-2 border-ink bg-paper p-3.5">
+						<span class="w-fit border border-ink bg-comic px-1.5 py-0.5 font-display text-[11px] font-extrabold text-ink">
+							{step.badge}
+						</span>
+						<span class="font-display text-sm font-bold text-ink">{step.title}</span>
+						<p class="m-0 text-xs leading-relaxed text-graphite">{step.desc}</p>
+					</div>
+				))
+			}
+		</div>
 	</div>
 </section>

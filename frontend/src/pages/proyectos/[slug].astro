@@ -1,5 +1,4 @@
 ---
-import BottomBar from '../../components/BottomBar.astro';
 import TerminalDrawer from '../../components/TerminalDrawer.astro';
 import TopBar from '../../components/TopBar.astro';
 import { PROFILE } from '../../data/profile';
@@ -31,40 +30,40 @@ const { project } = Astro.props;
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
 		/>
 		<meta name="description" content={`${project.title} — ${project.summary}`} />
 		<title>{project.title} · {PROFILE.name}</title>
 	</head>
 	<body>
-		<div class="flex min-h-dvh w-full flex-col bg-dracula-bg">
-			<TopBar />
+		<div class="comic-halftone flex min-h-dvh w-full flex-col bg-paper">
+			<TopBar activeSection="proyectos" />
 
-			<main class="flex w-full flex-1 flex-col gap-8 px-4 py-6 sm:px-8 md:px-11 md:py-10">
+			<main class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-7 px-4 py-6 sm:px-8 md:px-10 md:py-8">
 				<div class="flex flex-wrap items-center justify-between gap-3">
-					<a href="/#proyectos" class="text-[13px] font-medium text-dracula-cyan">
+					<a href="/#proyectos" class="btn-secondary px-3 py-1 text-xs">
 						← Volver a proyectos
 					</a>
-					<span class="text-xs text-dracula-dim">
-						<span class="font-semibold text-dracula-purple">{PROFILE.shortHandle}@portafolio:~/proyectos$</span>{' '}
-						cat {project.slug}.md
+					<span class="border-2 border-ink bg-comic px-2.5 py-0.5 font-display text-xs font-extrabold text-ink shadow-[2px_2px_0_#12131a]">
+						ARTÍCULO · {project.slug.toUpperCase()}
 					</span>
 				</div>
 
-				<header class="flex flex-col gap-3 border border-dracula-rule border-l-2 border-l-dracula-purple bg-dracula-surface p-6">
-					<div class="flex flex-wrap items-center gap-3 text-xs text-dracula-dim">
-						<span class="font-semibold text-dracula-pink">{project.category}</span>
-						<span>·</span>
-						<span>{project.year}</span>
-						<span>·</span>
-						<span class="text-dracula-yellow">{project.role}</span>
+				<header class="comic-panel flex flex-col gap-3 p-6 sm:p-8">
+					<div class="flex flex-wrap items-center gap-2.5 text-xs">
+						<span class="border-2 border-ink bg-pop px-2 py-0.5 font-display font-bold text-white">
+							{project.category}
+						</span>
+						<span class="font-bold text-ink">{project.year}</span>
+						<span class="text-muted">·</span>
+						<span class="font-semibold text-cobalt">{project.role}</span>
 					</div>
 
-					<h1 class="m-0 text-[clamp(26px,3.2vw,38px)] leading-tight font-bold text-dracula-ink">
+					<h1 class="m-0 font-display text-[clamp(28px,3.6vw,44px)] leading-tight font-extrabold tracking-tight text-ink">
 						{project.title}
 					</h1>
 
-					<p class="m-0 max-w-[74ch] text-sm leading-relaxed text-dracula-soft">
+					<p class="m-0 max-w-[74ch] text-sm leading-relaxed text-graphite sm:text-[15px]">
 						{project.summary}
 					</p>
 
@@ -85,7 +84,7 @@ const { project } = Astro.props;
 									href={project.liveUrl}
 									target="_blank"
 									rel="noopener noreferrer"
-									class="btn-secondary"
+									class="btn-secondary bg-comic"
 								>
 									Abrir demo en vivo
 								</a>
@@ -97,106 +96,119 @@ const { project } = Astro.props;
 				{
 					project.detail && (
 						<>
-							<div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(260px,0.8fr)]">
-							<div class="flex flex-col gap-6">
-								<section class="flex flex-col gap-3">
-									<h2 class="m-0 text-[15px] font-semibold text-dracula-purple">
-										Descripción técnica
-									</h2>
-									<div class="flex flex-col gap-2.5 text-dracula-soft">
-										{project.detail.overview.map((paragraph) => <p class="m-0">{paragraph}</p>)}
-									</div>
-								</section>
-
-								<section class="flex flex-col gap-3">
-									<h2 class="m-0 text-[15px] font-semibold text-dracula-purple">
-										Puntos clave
-									</h2>
-									<ul class="m-0 flex flex-col gap-2 pl-5 text-dracula-soft">
-										{project.detail.highlights.map((item) => <li>{item}</li>)}
-									</ul>
-								</section>
-
-								{project.detail.architecture && (
-									<section class="flex flex-col gap-3">
-										<h2 class="m-0 text-[15px] font-semibold text-dracula-purple">
-											Arquitectura
+							<div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(260px,0.8fr)]">
+								<div class="flex flex-col gap-5">
+									<section class="comic-panel flex flex-col gap-3 p-5">
+										<h2 class="m-0 font-display text-base font-extrabold text-pop">
+											Descripción técnica
 										</h2>
-										<p class="m-0 border border-dracula-rule bg-dracula-surface p-4 text-[13px] text-dracula-soft">
-											{project.detail.architecture}
-										</p>
+										<div class="flex flex-col gap-2.5 text-sm leading-relaxed text-graphite">
+											{project.detail.overview.map((paragraph) => <p class="m-0">{paragraph}</p>)}
+										</div>
 									</section>
-								)}
+
+									<section class="comic-panel flex flex-col gap-3 p-5">
+										<h2 class="m-0 font-display text-base font-extrabold text-pop">
+											Puntos clave
+										</h2>
+										<ul class="m-0 flex flex-col gap-2 pl-5 text-sm text-graphite">
+											{project.detail.highlights.map((item) => <li>{item}</li>)}
+										</ul>
+									</section>
+
+									{project.detail.architecture && (
+										<section class="comic-panel flex flex-col gap-3 bg-paper p-5">
+											<h2 class="m-0 font-display text-base font-extrabold text-cobalt">
+												Arquitectura
+											</h2>
+											<p class="m-0 text-sm leading-relaxed text-ink">
+												{project.detail.architecture}
+											</p>
+										</section>
+									)}
+								</div>
+
+								<aside class="flex flex-col gap-5">
+									<div class="comic-panel overflow-hidden">
+										<div class="border-b-2 border-ink bg-comic px-4 py-2">
+											<h2 class="m-0 font-display text-xs font-extrabold tracking-wide text-ink uppercase">
+												Stack utilizado
+											</h2>
+										</div>
+										<div class="flex flex-wrap gap-2 p-4">
+											{project.stack.map((tech) => (
+												<span class="comic-chip">{tech}</span>
+											))}
+										</div>
+									</div>
+
+									{project.detail.authors && project.detail.authors.length > 0 && (
+										<div class="comic-panel overflow-hidden">
+											<div class="border-b-2 border-ink bg-cobalt px-4 py-2 text-white">
+												<h2 class="m-0 font-display text-xs font-extrabold tracking-wide uppercase">
+													Autores
+												</h2>
+											</div>
+											<ul class="m-0 flex list-none flex-col gap-2 p-4 text-[13px]">
+												{project.detail.authors.map((author) => (
+													<li class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+														<span class="font-semibold text-ink">{author.name}</span>
+														{author.role && (
+															<span class="text-xs text-muted">{author.role}</span>
+														)}
+													</li>
+												))}
+											</ul>
+										</div>
+									)}
+								</aside>
 							</div>
 
-							<aside class="flex flex-col gap-4">
-								<div class="border border-dracula-rule bg-dracula-surface p-4">
-									<h2 class="m-0 mb-3 text-xs font-semibold text-dracula-dim">
-										stack utilizado
-									</h2>
-									<div class="flex flex-wrap gap-2">
-										{project.stack.map((tech) => (
-											<span class="bg-dracula-bg/70 px-2.5 py-1 text-xs text-dracula-cyan">
-												{tech}
-											</span>
+							{project.detail.screenshots && project.detail.screenshots.length > 0 && (
+								<section class="flex flex-col gap-3">
+									<div class="flex items-center gap-2.5">
+										<span class="comic-tag">GALERÍA</span>
+										<h2 class="m-0 font-display text-xl font-extrabold text-ink">
+											Capturas del proyecto
+										</h2>
+									</div>
+									<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+										{project.detail.screenshots.map((shot) => (
+											<figure class="comic-panel m-0 flex flex-col overflow-hidden">
+												<a
+													href={shot.src}
+													target="_blank"
+													rel="noopener noreferrer"
+													class="block aspect-video overflow-hidden bg-paper hover:no-underline"
+												>
+													<img
+														src={shot.src}
+														alt={shot.alt}
+														class="h-full w-full object-cover object-top transition-transform duration-200 hover:scale-[1.03]"
+													/>
+												</a>
+												<figcaption class="border-t-2 border-ink bg-sheet px-3 py-2 text-xs font-semibold text-graphite">
+													{shot.caption}
+												</figcaption>
+											</figure>
 										))}
 									</div>
-								</div>
-
-								{project.detail.authors && project.detail.authors.length > 0 && (
-									<div class="border border-dracula-rule bg-dracula-surface p-4">
-										<h2 class="m-0 mb-3 text-xs font-semibold text-dracula-dim">
-											autores
-										</h2>
-										<ul class="m-0 flex list-none flex-col gap-2 p-0 text-xs">
-											{project.detail.authors.map((author) => (
-												<li class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-													<span class="font-medium text-dracula-ink">{author.name}</span>
-													{author.role && (
-														<span class="text-dracula-dim">{author.role}</span>
-													)}
-												</li>
-											))}
-										</ul>
-									</div>
-								)}
-							</aside>
-						</div>
-
-						{project.detail.screenshots && project.detail.screenshots.length > 0 && (
-							<section class="flex flex-col gap-3">
-								<h2 class="m-0 text-[15px] font-semibold text-dracula-purple">
-									Capturas del proyecto
-								</h2>
-								<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-									{project.detail.screenshots.map((shot) => (
-										<figure class="m-0 flex flex-col overflow-hidden border border-dracula-rule bg-dracula-surface">
-											<a
-												href={shot.src}
-												target="_blank"
-												rel="noopener noreferrer"
-												class="block aspect-video overflow-hidden bg-dracula-bar hover:no-underline"
-											>
-												<img
-													src={shot.src}
-													alt={shot.alt}
-													class="h-full w-full object-cover object-top transition-transform duration-200 hover:scale-[1.02]"
-												/>
-											</a>
-											<figcaption class="border-t border-dracula-rule px-3 py-2 text-xs text-dracula-soft">
-												{shot.caption}
-											</figcaption>
-										</figure>
-									))}
-								</div>
-							</section>
-						)}
-					</>
+								</section>
+							)}
+						</>
 					)
 				}
 			</main>
 
-			<BottomBar />
+			<footer class="w-full border-t-2 border-ink bg-sheet">
+				<div class="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-3 px-4 py-3 text-xs sm:px-8 md:px-10">
+					<span class="font-display font-bold text-ink">REVISTA {PROFILE.shortHandle.toUpperCase()} · EDICIÓN 2026</span>
+					<a href="/#proyectos" class="btn-secondary px-3 py-1 text-xs">
+						← Volver a la revista
+					</a>
+				</div>
+			</footer>
+
 			<TerminalDrawer />
 		</div>
 

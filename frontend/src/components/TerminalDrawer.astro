@@ -4,7 +4,7 @@ import { PROFILE } from '../data/profile';
 
 <aside
 	id="terminal-panel"
-	class="fixed inset-x-0 bottom-0 z-40 flex h-[70dvh] flex-col border-t-2 border-dracula-purple bg-dracula-bar font-mono text-[13px] sm:h-[min(42dvh,380px)]"
+	class="fixed inset-x-0 bottom-0 z-40 flex h-[68dvh] flex-col border-t-2 border-dracula-purple bg-dracula-bar font-mono text-[13px] sm:h-[min(38dvh,320px)]"
 	aria-label="Consola interactiva"
 	hidden
 >
@@ -20,7 +20,11 @@ import { PROFILE } from '../data/profile';
 				Ctrl + . para abrir o cerrar la consola
 			</span>
 		</span>
-		<button type="button" id="close-terminal-btn" class="btn-secondary py-0.5 text-xs">
+		<button
+			type="button"
+			id="close-terminal-btn"
+			class="cursor-pointer border border-dracula-comment bg-dracula-surface px-2.5 py-0.5 font-mono text-xs text-dracula-ink transition-colors hover:border-dracula-purple hover:text-dracula-purple"
+		>
 			Cerrar
 		</button>
 	</div>

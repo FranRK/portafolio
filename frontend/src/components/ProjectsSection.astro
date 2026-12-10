@@ -1,72 +1,97 @@
 ---
 import { PROJECTS } from '../data/projects';
+
+const CATEGORY_ACCENTS = [
+	'bg-pop text-white',
+	'bg-comic text-ink',
+	'bg-cobalt text-white',
+	'bg-comic text-ink',
+	'bg-ink text-comic'
+] as const;
 ---
 
-<section id="proyectos" class="flex w-full flex-col gap-5">
+<section
+	id="proyectos"
+	data-spread-id="proyectos"
+	class="spread-section flex w-full flex-col gap-4"
+	hidden
+>
 	<div class="flex flex-wrap items-baseline justify-between gap-3">
-		<h2 class="m-0 text-base font-bold text-dracula-purple">Proyectos</h2>
-		<span class="text-xs text-dracula-dim">
-			repositorios recientes de GitHub disponibles con el comando <code class="text-dracula-cyan">projects</code> en consola
+		<div class="flex flex-wrap items-center gap-2.5">
+			<span class="comic-tag">PLIEGO 02 · REPORTAJE</span>
+			<h2 class="m-0 font-display text-2xl font-extrabold tracking-tight text-ink">
+				Proyectos Destacados
+			</h2>
+		</div>
+		<span class="text-xs font-medium text-graphite">
+			Pasá el cursor sobre una viñeta para ver capturas · Clic para abrir su artículo
 		</span>
 	</div>
 
-	<div id="projects-showcase" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+	<div id="projects-showcase" class="grid grid-cols-1 gap-4 md:grid-cols-6">
 		{
 			PROJECTS.map((project, index) => {
 				const primaryHref = project.hasDetailPage
 					? `/proyectos/${project.slug}`
 					: project.repoUrl;
 				const isExternalPrimary = !project.hasDetailPage && Boolean(project.repoUrl);
-				const hasFooterActions = project.hasDetailPage || Boolean(project.repoUrl) || Boolean(project.liveUrl);
+				const hasFooterActions =
+					project.hasDetailPage || Boolean(project.repoUrl) || Boolean(project.liveUrl);
 				const screenshots = project.detail?.screenshots ?? [];
+				const gridSpan = index < 3 ? 'md:col-span-2' : 'md:col-span-3';
+				const accentClass = CATEGORY_ACCENTS[index % CATEGORY_ACCENTS.length];
+				const verticalAnchor =
+					index < 3 ? 'top-[calc(100%+10px)]' : 'bottom-[calc(100%+10px)]';
+				const horizontalAnchor =
+					index === 0 || index === 3
+						? 'left-0'
+						: index === 2 || index === 4
+							? 'right-0'
+							: 'left-1/2 -translate-x-1/2';
 
 				return (
 					<article
-						class={`project-card group relative flex h-full flex-col justify-between gap-4 border border-dracula-rule bg-dracula-surface p-5 transition-colors hover:z-30 hover:border-dracula-purple hover:bg-dracula-hover focus-within:z-30 ${
-							project.hasDetailPage
-								? 'border-l-2 border-l-dracula-purple'
-								: 'border-l-2 border-l-dracula-comment'
-						} ${index === 0 ? 'md:col-span-2' : ''}`}
+						class={`project-card comic-panel group relative flex h-full flex-col justify-between gap-3.5 p-4 transition-all hover:z-30 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#ff2e63] focus-within:z-30 ${gridSpan}`}
 					>
-						<div class="flex flex-col gap-2.5">
+						<div class="flex flex-col gap-2">
 							<div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-								<span class="font-medium text-dracula-pink">{project.category}</span>
-								<span class="text-dracula-dim">
+								<span class={`border-2 border-ink px-2 py-0.5 font-display text-[11px] font-bold ${accentClass}`}>
+									{project.category}
+								</span>
+								<span class="font-medium text-muted">
 									{project.year} · {project.role}
 								</span>
 							</div>
 
-							<h3 class="m-0 text-lg font-bold text-dracula-ink">
+							<h3 class="m-0 font-display text-xl leading-tight font-extrabold text-ink">
 								{primaryHref ? (
 									<a
 										href={primaryHref}
 										target={isExternalPrimary ? '_blank' : undefined}
 										rel={isExternalPrimary ? 'noopener noreferrer' : undefined}
-										class="project-title text-dracula-cyan hover:text-dracula-purple"
+										class="project-title text-ink hover:text-pop hover:no-underline"
 									>
 										{project.title}
 									</a>
 								) : (
-									<span class="project-title text-dracula-ink">{project.title}</span>
+									<span class="project-title text-ink">{project.title}</span>
 								)}
 							</h3>
 
-							<p class="m-0 text-[13px] leading-relaxed text-dracula-soft">{project.summary}</p>
+							<p class="m-0 text-[13px] leading-relaxed text-graphite">{project.summary}</p>
 						</div>
 
-						<div class="mt-auto flex flex-col gap-3">
-							<div class="flex flex-wrap gap-2">
+						<div class="mt-auto flex flex-col gap-2.5">
+							<div class="flex flex-wrap gap-1.5">
 								{project.stack.map((tech) => (
-									<span class="bg-dracula-bg/70 px-2 py-0.5 text-xs text-dracula-yellow">
-										{tech}
-									</span>
+									<span class="comic-chip">{tech}</span>
 								))}
 							</div>
 
 							{hasFooterActions && (
-								<div class="flex flex-wrap items-center gap-3 text-xs">
+								<div class="flex flex-wrap items-center gap-2 border-t border-ink/15 pt-2.5 text-xs">
 									{project.hasDetailPage && (
-										<a href={`/proyectos/${project.slug}`} class="btn-primary text-xs">
+										<a href={`/proyectos/${project.slug}`} class="btn-primary px-3 py-1 text-xs">
 											Ver detalle
 										</a>
 									)}
@@ -75,7 +100,7 @@ import { PROJECTS } from '../data/projects';
 											href={project.repoUrl}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="btn-secondary text-xs"
+											class="btn-secondary px-3 py-1 text-xs"
 										>
 											GitHub
 										</a>
@@ -85,7 +110,7 @@ import { PROJECTS } from '../data/projects';
 											href={project.liveUrl}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="btn-secondary text-xs text-dracula-green"
+											class="btn-secondary bg-comic px-3 py-1 text-xs"
 										>
 											Demo en vivo
 										</a>
@@ -96,14 +121,12 @@ import { PROJECTS } from '../data/projects';
 
 						{screenshots.length > 0 && (
 							<div
-								class={`project-hover-preview pointer-events-none absolute left-1/2 z-30 hidden w-[min(540px,100%)] -translate-x-1/2 border border-dracula-purple bg-dracula-bar p-2.5 opacity-0 shadow-2xl transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 md:block ${
-									index === 0 ? 'top-[calc(100%+10px)]' : 'bottom-[calc(100%+10px)]'
-								}`}
+								class={`project-hover-preview comic-panel pointer-events-none absolute z-30 hidden w-[min(480px,42vw)] p-2.5 opacity-0 shadow-[6px_6px_0_#12131a] transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 md:block ${verticalAnchor} ${horizontalAnchor}`}
 								aria-hidden="true"
 							>
-								<div class="mb-2 flex items-center justify-between text-[11px] text-dracula-dim">
-									<span class="font-semibold text-dracula-cyan">capturas · {project.title}</span>
-									<span>{screenshots.length} vistas</span>
+								<div class="mb-2 flex items-center justify-between text-[11px] font-bold text-ink">
+									<span class="bg-comic px-1.5 py-0.5 font-display">capturas · {project.title}</span>
+									<span class="text-cobalt">{screenshots.length} vistas</span>
 								</div>
 								<div
 									class={`grid gap-2 ${
@@ -111,7 +134,7 @@ import { PROJECTS } from '../data/projects';
 									}`}
 								>
 									{screenshots.map((shot) => (
-										<div class="overflow-hidden border border-dracula-rule bg-dracula-surface">
+										<div class="overflow-hidden border-2 border-ink bg-paper">
 											<img
 												src={shot.src}
 												alt=""

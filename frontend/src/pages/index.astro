@@ -22,24 +22,24 @@ import '../styles/portfolio.css';
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
 		/>
 		<meta
 			name="description"
-			content={`${PROFILE.name}, ${PROFILE.role}. Portafolio en Rust y Astro con proyectos de GitHub, LinkedIn y consola interactiva.`}
+			content={`${PROFILE.name}, ${PROFILE.role}. Edición interactiva con proyectos en Rust, Java, Astro y Next.js.`}
 		/>
-		<meta property="og:title" content={`${PROFILE.name} — Portafolio`} />
+		<meta property="og:title" content={`${PROFILE.name} — Edición Interactiva`} />
 		<meta
 			property="og:description"
-			content={`${PROFILE.role}. Proyectos en GitHub, LinkedIn, stack técnico y consola interactiva.`}
+			content={`${PROFILE.role}. Portafolio tipo revista interactiva con proyectos, stack técnico y contacto.`}
 		/>
 		<title>{PROFILE.name} — Portafolio</title>
 	</head>
 	<body>
-		<div class="flex min-h-dvh w-full flex-col bg-dracula-bg">
+		<div class="comic-halftone flex min-h-dvh w-full flex-col justify-between bg-paper">
 			<TopBar />
 
-			<main class="flex w-full flex-1 flex-col gap-11 px-4 py-6 sm:px-8 md:px-11 md:py-10">
+			<main class="mx-auto flex w-full max-w-[1360px] flex-1 flex-col px-4 py-5 sm:px-8 md:px-10 md:py-7">
 				<IdentitySection />
 				<ProjectsSection />
 				<StackSection />

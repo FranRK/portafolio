@@ -2,24 +2,39 @@
 import { PROFILE } from '../data/profile';
 ---
 
-<section id="sobre-mi" class="flex w-full flex-col gap-3">
-	<div class="flex items-center gap-2 text-[13px] text-dracula-dim">
-		<span class="font-semibold text-dracula-purple">{PROFILE.shortHandle}@portafolio:~$</span>
-		<span>whoami</span>
-		<span class="cursor-block" aria-hidden="true"></span>
-	</div>
+<section
+	id="sobre-mi"
+	data-spread-id="sobre-mi"
+	class="spread-section is-active flex w-full flex-col gap-5"
+>
+	<div class="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(300px,0.75fr)]">
+		<article class="comic-panel relative flex flex-col gap-5 overflow-hidden p-6 sm:p-7">
+			<div class="flex flex-col gap-4">
+				<div class="flex flex-wrap items-center justify-between gap-2">
+					<span class="comic-tag -rotate-1">PORTADA · SOFTWARE &amp; SISTEMAS</span>
+					<span class="font-display text-xs font-extrabold tracking-wide text-cobalt">
+						BAHÍA BLANCA · UNS
+					</span>
+				</div>
 
-	<div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.8fr)]">
-		<div class="flex flex-col gap-2.5">
-			<h1 class="m-0 text-[clamp(24px,2.8vw,34px)] leading-tight font-bold tracking-tight text-dracula-ink">
-				{PROFILE.name}
-			</h1>
-			<p class="m-0 text-[15px] font-medium text-dracula-pink">{PROFILE.role}</p>
-			<div class="flex max-w-[66ch] flex-col gap-1.5 text-[13px] text-dracula-soft">
-				{PROFILE.bio.map((paragraph) => <p class="m-0">{paragraph}</p>)}
+				<div class="flex flex-col gap-2">
+					<h1 class="m-0 font-display text-[clamp(32px,4.4vw,54px)] leading-[1.03] font-extrabold tracking-tight text-ink">
+						{PROFILE.name}
+					</h1>
+					<p class="m-0 font-display text-lg font-bold text-pop sm:text-xl">
+						{PROFILE.role}
+					</p>
+				</div>
+
+				<div class="flex max-w-[60ch] flex-col gap-2.5 text-sm leading-relaxed text-graphite sm:text-[15px]">
+					{PROFILE.bio.map((paragraph) => <p class="m-0">{paragraph}</p>)}
+				</div>
 			</div>
-			<div class="mt-2 flex flex-wrap gap-2">
-				<a href="#proyectos" class="btn-primary">Ver proyectos</a>
+
+			<div class="flex flex-wrap items-center gap-2.5 border-t-2 border-ink/15 pt-4">
+				<a href="#proyectos" data-go-spread="proyectos" class="btn-primary">
+					Explorar proyectos →
+				</a>
 				<a
 					href={PROFILE.linkedinUrl}
 					target="_blank"
@@ -46,36 +61,64 @@ import { PROFILE } from '../data/profile';
 					Abrir consola
 				</button>
 			</div>
-		</div>
+		</article>
 
-		<dl
-			class="m-0 flex flex-col gap-2 border border-dracula-rule bg-dracula-surface p-4 text-[13px]"
-			aria-label="Datos principales"
-		>
-			<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
-				<dt class="text-dracula-yellow">carrera</dt>
-				<dd class="m-0 break-words text-dracula-soft">{PROFILE.role}</dd>
-			</div>
-			<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
-				<dt class="text-dracula-yellow">linkedin</dt>
-				<dd class="m-0 break-words text-dracula-soft">
-					<a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">
-						in/francisco-valentin-recalde
+		<div class="flex flex-col gap-4">
+			<aside class="comic-panel flex flex-col overflow-hidden" aria-label="Datos principales">
+				<div class="flex items-center justify-between border-b-2 border-ink bg-comic px-4 py-2">
+					<span class="font-display text-xs font-extrabold tracking-wide text-ink">
+						FICHA DEL AUTOR
+					</span>
+					<span class="font-display text-xs font-bold text-ink">REV. 2026</span>
+				</div>
+				<dl class="m-0 flex flex-col gap-3 p-4 text-[13px]">
+					<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[92px_minmax(0,1fr)] sm:gap-2">
+						<dt class="font-bold text-pop">carrera</dt>
+						<dd class="m-0 break-words text-ink">{PROFILE.role}</dd>
+					</div>
+					<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[92px_minmax(0,1fr)] sm:gap-2">
+						<dt class="font-bold text-pop">linkedin</dt>
+						<dd class="m-0 break-words">
+							<a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" class="font-semibold">
+								in/francisco-valentin-recalde
+							</a>
+						</dd>
+					</div>
+					<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[92px_minmax(0,1fr)] sm:gap-2">
+						<dt class="font-bold text-pop">github</dt>
+						<dd class="m-0 break-words">
+							<a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" class="font-semibold">
+								github.com/{PROFILE.githubUser}
+							</a>
+						</dd>
+					</div>
+					<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[92px_minmax(0,1fr)] sm:gap-2">
+						<dt class="font-bold text-pop">entorno</dt>
+						<dd class="m-0 break-words font-medium text-graphite">Rust / Axum + Astro</dd>
+					</div>
+				</dl>
+			</aside>
+
+			<div class="comic-panel flex flex-1 flex-col justify-between gap-3 bg-cobalt p-5 text-white">
+				<div class="flex flex-col gap-1.5">
+					<span class="inline-block w-fit border-2 border-ink bg-comic px-2 py-0.5 font-display text-[11px] font-extrabold text-ink">
+						EN ESTE NÚMERO
+					</span>
+					<p class="m-0 font-display text-lg leading-snug font-bold">
+						5 proyectos reales con demos en vivo, capturas interactivas y modo Dev oculto.
+					</p>
+				</div>
+				<div class="flex items-center justify-between gap-2 pt-1">
+					<span class="text-xs text-white/85">EcoAhorro Bahía · MarioBros-UNS · Rust</span>
+					<a
+						href="#proyectos"
+						data-go-spread="proyectos"
+						class="shrink-0 whitespace-nowrap border-2 border-ink bg-sheet px-2.5 py-1 font-display text-xs font-extrabold text-ink no-underline shadow-[2px_2px_0_#12131a] hover:bg-comic hover:no-underline"
+					>
+						Pasar al pliego 02 →
 					</a>
-				</dd>
+				</div>
 			</div>
-			<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
-				<dt class="text-dracula-yellow">github</dt>
-				<dd class="m-0 break-words text-dracula-soft">
-					<a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
-						github.com/{PROFILE.githubUser}
-					</a>
-				</dd>
-			</div>
-			<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
-				<dt class="text-dracula-yellow">entorno</dt>
-				<dd class="m-0 break-words text-dracula-soft">Rust / Axum + Astro</dd>
-			</div>
-		</dl>
+		</div>
 	</div>
 </section>
