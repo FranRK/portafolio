@@ -17,6 +17,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comic-cobalt'] as const;
 ---
 
 <!doctype html>
@@ -30,7 +31,7 @@ const { project } = Astro.props;
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;600&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
 		/>
 		<meta name="description" content={`${project.title} — ${project.summary}`} />
 		<title>{project.title} · {PROFILE.name}</title>
@@ -44,14 +45,14 @@ const { project } = Astro.props;
 					<a href="/#proyectos" class="btn-secondary px-3 py-1 text-xs">
 						← Volver a proyectos
 					</a>
-					<span class="border-2 border-ink bg-comic px-2.5 py-0.5 font-display text-xs font-extrabold text-ink shadow-[2px_2px_0_#12131a]">
+					<span class="border-2 border-ink bg-comic px-2.5 py-0.5 font-display text-xs font-extrabold text-ink shadow-comic-xs">
 						ARTÍCULO · {project.slug.toUpperCase()}
 					</span>
 				</div>
 
 				<header class="comic-panel flex flex-col gap-3 p-6 sm:p-8">
 					<div class="flex flex-wrap items-center gap-2.5 text-xs">
-						<span class="border-2 border-ink bg-pop px-2 py-0.5 font-display font-bold text-white">
+						<span class="border-2 border-ink bg-sheet px-2 py-0.5 font-display font-bold text-ink">
 							{project.category}
 						</span>
 						<span class="font-bold text-ink">{project.year}</span>
@@ -98,7 +99,7 @@ const { project } = Astro.props;
 						<>
 							<div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(260px,0.8fr)]">
 								<div class="flex flex-col gap-5">
-									<section class="comic-panel flex flex-col gap-3 p-5">
+									<section class="comic-panel flex flex-col gap-3 p-5 shadow-comic-cobalt">
 										<h2 class="m-0 font-display text-base font-extrabold text-pop">
 											Descripción técnica
 										</h2>
@@ -107,7 +108,7 @@ const { project } = Astro.props;
 										</div>
 									</section>
 
-									<section class="comic-panel flex flex-col gap-3 p-5">
+									<section class="comic-panel flex flex-col gap-3 p-5 shadow-comic-yellow">
 										<h2 class="m-0 font-display text-base font-extrabold text-pop">
 											Puntos clave
 										</h2>
@@ -129,7 +130,7 @@ const { project } = Astro.props;
 								</div>
 
 								<aside class="flex flex-col gap-5">
-									<div class="comic-panel overflow-hidden">
+									<div class="comic-panel overflow-hidden shadow-comic-yellow">
 										<div class="border-b-2 border-ink bg-comic px-4 py-2">
 											<h2 class="m-0 font-display text-xs font-extrabold tracking-wide text-ink uppercase">
 												Stack utilizado
@@ -143,7 +144,7 @@ const { project } = Astro.props;
 									</div>
 
 									{project.detail.authors && project.detail.authors.length > 0 && (
-										<div class="comic-panel overflow-hidden">
+										<div class="comic-panel overflow-hidden shadow-comic-cobalt">
 											<div class="border-b-2 border-ink bg-cobalt px-4 py-2 text-white">
 												<h2 class="m-0 font-display text-xs font-extrabold tracking-wide uppercase">
 													Autores
@@ -173,8 +174,8 @@ const { project } = Astro.props;
 										</h2>
 									</div>
 									<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-										{project.detail.screenshots.map((shot) => (
-											<figure class="comic-panel m-0 flex flex-col overflow-hidden">
+										{project.detail.screenshots.map((shot, index) => (
+											<figure class={`comic-panel m-0 flex flex-col overflow-hidden ${GALLERY_SHADOWS[index % GALLERY_SHADOWS.length]}`}>
 												<a
 													href={shot.src}
 													target="_blank"

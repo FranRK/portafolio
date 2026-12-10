@@ -1,12 +1,12 @@
 ---
 import { PROJECTS } from '../data/projects';
 
-const CATEGORY_ACCENTS = [
-	'bg-pop text-white',
-	'bg-comic text-ink',
-	'bg-cobalt text-white',
-	'bg-comic text-ink',
-	'bg-ink text-comic'
+const CARD_SHADOWS = [
+	'shadow-comic-pop',
+	'shadow-comic-yellow',
+	'shadow-comic-cobalt',
+	'shadow-comic-cobalt',
+	'shadow-comic-pop'
 ] as const;
 ---
 
@@ -39,7 +39,7 @@ const CATEGORY_ACCENTS = [
 					project.hasDetailPage || Boolean(project.repoUrl) || Boolean(project.liveUrl);
 				const screenshots = project.detail?.screenshots ?? [];
 				const gridSpan = index < 3 ? 'md:col-span-2' : 'md:col-span-3';
-				const accentClass = CATEGORY_ACCENTS[index % CATEGORY_ACCENTS.length];
+				const shadowClass = CARD_SHADOWS[index % CARD_SHADOWS.length];
 				const verticalAnchor =
 					index < 3 ? 'top-[calc(100%+10px)]' : 'bottom-[calc(100%+10px)]';
 				const horizontalAnchor =
@@ -51,11 +51,11 @@ const CATEGORY_ACCENTS = [
 
 				return (
 					<article
-						class={`project-card comic-panel group relative flex h-full flex-col justify-between gap-3.5 p-4 transition-all hover:z-30 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#ff2e63] focus-within:z-30 ${gridSpan}`}
+						class={`project-card comic-panel group relative flex h-full flex-col justify-between gap-3.5 p-4 transition-all hover:z-30 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-comic-ink-lg focus-within:z-30 ${gridSpan} ${shadowClass}`}
 					>
 						<div class="flex flex-col gap-2">
 							<div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-								<span class={`border-2 border-ink px-2 py-0.5 font-display text-[11px] font-bold ${accentClass}`}>
+								<span class="border-2 border-ink bg-sheet px-2 py-0.5 font-display text-[11px] font-bold text-ink">
 									{project.category}
 								</span>
 								<span class="font-medium text-muted">
@@ -121,7 +121,7 @@ const CATEGORY_ACCENTS = [
 
 						{screenshots.length > 0 && (
 							<div
-								class={`project-hover-preview comic-panel pointer-events-none absolute z-30 hidden w-[min(480px,42vw)] p-2.5 opacity-0 shadow-[6px_6px_0_#12131a] transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 md:block ${verticalAnchor} ${horizontalAnchor}`}
+								class={`project-hover-preview comic-panel pointer-events-none absolute z-30 hidden w-[min(480px,42vw)] p-2.5 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 md:block ${shadowClass} ${verticalAnchor} ${horizontalAnchor}`}
 								aria-hidden="true"
 							>
 								<div class="mb-2 flex items-center justify-between text-[11px] font-bold text-ink">

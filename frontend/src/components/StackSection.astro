@@ -7,6 +7,12 @@ const HEADER_THEMES = [
 	'bg-cobalt text-white'
 ] as const;
 
+const CARD_SHADOWS = [
+	'shadow-comic-yellow',
+	'shadow-comic-pop',
+	'shadow-comic-cobalt'
+] as const;
+
 const PIPELINE_STEPS = [
 	{
 		badge: '01 ASTRO',
@@ -45,7 +51,7 @@ const PIPELINE_STEPS = [
 	<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
 		{
 			PROFILE.stackGroups.map((group, index) => (
-				<article class="comic-panel flex flex-col overflow-hidden">
+				<article class={`comic-panel flex flex-col overflow-hidden ${CARD_SHADOWS[index % CARD_SHADOWS.length]}`}>
 					<div class={`flex items-center justify-between border-b-2 border-ink px-4 py-2.5 ${HEADER_THEMES[index % HEADER_THEMES.length]}`}>
 						<h3 class="m-0 font-display text-sm font-extrabold uppercase tracking-wide">
 							{group.title}
@@ -62,7 +68,7 @@ const PIPELINE_STEPS = [
 		}
 	</div>
 
-	<div class="comic-panel flex flex-col gap-3 p-5">
+	<div class="comic-panel flex flex-col gap-3 p-5 shadow-comic-cobalt">
 		<div class="flex flex-wrap items-center justify-between gap-2">
 			<h3 class="m-0 font-display text-base font-extrabold text-ink">
 				Cómo corre esta edición en producción

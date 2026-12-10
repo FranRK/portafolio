@@ -11,27 +11,22 @@
 	--color-cobalt: #2563eb;
 	--color-mint: #15803d;
 	--color-crimson: #dc2626;
+	--color-notebook: #fffdf5;
+	--color-notebook-prompt: #fff9e8;
 
-	/* Preserved Dracula palette tokens for the optional Dev Console drawer */
-	--color-dracula-bg: #282a36;
-	--color-dracula-bar: #1f202a;
-	--color-dracula-surface: #303344;
-	--color-dracula-hover: #383b50;
-	--color-dracula-rule: #44475a;
-	--color-dracula-comment: #6272a4;
-	--color-dracula-ink: #f8f8f2;
-	--color-dracula-soft: #e2e4f0;
-	--color-dracula-dim: #9aa2c6;
-	--color-dracula-purple: #bd93f9;
-	--color-dracula-pink: #ff79c6;
-	--color-dracula-green: #50fa7b;
-	--color-dracula-cyan: #8be9fd;
-	--color-dracula-yellow: #f1fa8c;
-	--color-dracula-red: #ff5555;
+	--shadow-comic-xs: 2px 2px 0 var(--color-ink);
+	--shadow-comic-sm: 3px 3px 0 var(--color-ink);
+	--shadow-comic-md: 4px 4px 0 var(--color-ink);
+	--shadow-btn-pop: 4px 4px 0 var(--color-pop);
+	--shadow-comic-pop: 6px 6px 0 var(--color-pop);
+	--shadow-comic-yellow: 6px 6px 0 var(--color-comic);
+	--shadow-comic-cobalt: 6px 6px 0 var(--color-cobalt);
+	--shadow-comic-ink-lg: 8px 8px 0 var(--color-ink);
 
 	--font-display: 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 	--font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--font-hand: 'Patrick Hand', cursive, sans-serif;
 }
 
 @layer base {
@@ -64,24 +59,24 @@
 
 @layer components {
 	.comic-panel {
-		@apply border-2 border-ink bg-sheet shadow-[4px_4px_0_#12131a];
+		@apply border-2 border-ink bg-sheet shadow-comic-pop;
 	}
 
 	.comic-panel-sm {
-		@apply border-2 border-ink bg-sheet shadow-[3px_3px_0_#12131a];
+		@apply border-2 border-ink bg-sheet shadow-comic-sm;
 	}
 
 	.comic-halftone {
-		background-image: radial-gradient(rgba(18, 19, 26, 0.1) 1.25px, transparent 1.25px);
+		background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 10%, transparent) 1.25px, transparent 1.25px);
 		background-size: 14px 14px;
 	}
 
 	.btn-primary {
-		@apply inline-flex cursor-pointer items-center justify-center gap-1.5 border-2 border-ink bg-pop px-4 py-1.5 font-display text-[13px] font-bold text-white no-underline shadow-[3px_3px_0_#12131a] transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-ink hover:text-comic hover:no-underline hover:shadow-[4px_4px_0_#ff2e63] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-55;
+		@apply inline-flex cursor-pointer items-center justify-center gap-1.5 border-2 border-ink bg-pop px-4 py-1.5 font-display text-[13px] font-bold text-white no-underline shadow-comic-sm transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-ink hover:text-comic hover:no-underline hover:shadow-btn-pop active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-55;
 	}
 
 	.btn-secondary {
-		@apply inline-flex cursor-pointer items-center justify-center gap-1.5 border-2 border-ink bg-sheet px-4 py-1.5 font-sans text-[13px] font-bold text-ink no-underline shadow-[3px_3px_0_#12131a] transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-comic hover:text-ink hover:no-underline hover:shadow-[4px_4px_0_#12131a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-55;
+		@apply inline-flex cursor-pointer items-center justify-center gap-1.5 border-2 border-ink bg-sheet px-4 py-1.5 font-sans text-[13px] font-bold text-ink no-underline shadow-comic-sm transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-comic hover:text-ink hover:no-underline hover:shadow-comic-md active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-55;
 	}
 
 	.comic-tag {
@@ -97,7 +92,33 @@
 	}
 
 	.spread-tab.is-active {
-		@apply border-ink bg-comic text-ink shadow-[2px_2px_0_#12131a];
+		@apply border-ink bg-comic text-ink shadow-comic-xs;
+	}
+
+	.notebook-panel {
+		border-radius: 4px 14px 6px 12px / 12px 5px 14px 4px;
+	}
+
+	.notebook-paper {
+		background-color: var(--color-notebook);
+		background-image:
+			radial-gradient(circle at 20px 28px, var(--color-paper) 5px, color-mix(in srgb, var(--color-ink) 32%, transparent) 5.5px, transparent 6.5px),
+			linear-gradient(to right, transparent 39px, color-mix(in srgb, var(--color-pop) 38%, transparent) 39px, color-mix(in srgb, var(--color-pop) 38%, transparent) 41px, transparent 41px),
+			repeating-linear-gradient(to bottom, transparent 0, transparent 27px, color-mix(in srgb, var(--color-cobalt) 14%, transparent) 27px, color-mix(in srgb, var(--color-cobalt) 14%, transparent) 28px);
+		background-size: 40px 56px, 100% 100%, 100% 28px;
+		background-repeat: repeat-y, no-repeat, repeat;
+		background-attachment: local;
+	}
+
+	.notebook-prompt {
+		background-color: var(--color-notebook-prompt);
+		background-image: linear-gradient(
+			to right,
+			transparent 39px,
+			color-mix(in srgb, var(--color-pop) 38%, transparent) 39px,
+			color-mix(in srgb, var(--color-pop) 38%, transparent) 41px,
+			transparent 41px
+		);
 	}
 }
 
