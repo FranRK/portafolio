@@ -18,10 +18,11 @@ import { PROJECTS } from '../data/projects';
 					: project.repoUrl;
 				const isExternalPrimary = !project.hasDetailPage && Boolean(project.repoUrl);
 				const hasFooterActions = project.hasDetailPage || Boolean(project.repoUrl) || Boolean(project.liveUrl);
+				const screenshots = project.detail?.screenshots ?? [];
 
 				return (
 					<article
-						class={`project-card flex h-full flex-col justify-between gap-4 border border-dracula-rule bg-dracula-surface p-5 transition-colors hover:border-dracula-purple hover:bg-dracula-hover ${
+						class={`project-card group relative flex h-full flex-col justify-between gap-4 border border-dracula-rule bg-dracula-surface p-5 transition-colors hover:z-30 hover:border-dracula-purple hover:bg-dracula-hover focus-within:z-30 ${
 							project.hasDetailPage
 								? 'border-l-2 border-l-dracula-purple'
 								: 'border-l-2 border-l-dracula-comment'
@@ -92,6 +93,35 @@ import { PROJECTS } from '../data/projects';
 								</div>
 							)}
 						</div>
+
+						{screenshots.length > 0 && (
+							<div
+								class={`project-hover-preview pointer-events-none absolute left-1/2 z-30 hidden w-[min(540px,100%)] -translate-x-1/2 border border-dracula-purple bg-dracula-bar p-2.5 opacity-0 shadow-2xl transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 md:block ${
+									index === 0 ? 'top-[calc(100%+10px)]' : 'bottom-[calc(100%+10px)]'
+								}`}
+								aria-hidden="true"
+							>
+								<div class="mb-2 flex items-center justify-between text-[11px] text-dracula-dim">
+									<span class="font-semibold text-dracula-cyan">capturas · {project.title}</span>
+									<span>{screenshots.length} vistas</span>
+								</div>
+								<div
+									class={`grid gap-2 ${
+										screenshots.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
+									}`}
+								>
+									{screenshots.map((shot) => (
+										<div class="overflow-hidden border border-dracula-rule bg-dracula-surface">
+											<img
+												src={shot.src}
+												alt=""
+												class="aspect-video w-full object-cover object-top"
+											/>
+										</div>
+									))}
+								</div>
+							</div>
+						)}
 					</article>
 				);
 			})

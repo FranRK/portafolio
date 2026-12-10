@@ -57,7 +57,19 @@ export const PROJECTS: Project[] = [
 				'Pruebas unitarias con tower::ServiceExt::oneshot y pruebas End-to-End en Chromium contra el contenedor Docker.'
 			],
 			architecture:
-				'Etapa 1 (node:22-slim) compila Astro estático → Etapa 2 (rust:1-slim-bookworm) compila el binario release → Etapa 3 (debian:bookworm-slim) ejecuta únicamente el binario sirviendo ./dist.'
+				'Etapa 1 (node:22-slim) compila Astro estático → Etapa 2 (rust:1-slim-bookworm) compila el binario release → Etapa 3 (debian:bookworm-slim) ejecuta únicamente el binario sirviendo ./dist.',
+			screenshots: [
+				{
+					src: '/images/projects/portafolio/inicio.png',
+					alt: 'Vista principal del portafolio con temática Dracula y grilla de proyectos',
+					caption: 'Inicio · Presentación, grilla de proyectos y stack técnico'
+				},
+				{
+					src: '/images/projects/portafolio/consola.png',
+					alt: 'Consola interactiva abierta ejecutando help con palabras clave resaltadas',
+					caption: 'Consola · Comandos reales, resaltado de sintaxis y animación de escritura'
+				}
+			]
 		}
 	},
 	{
@@ -83,7 +95,31 @@ export const PROJECTS: Project[] = [
 				'Control de estados de partida, puntuación, vidas y transiciones entre niveles.'
 			],
 			architecture:
-				'Separación entre modelo lógico del mundo, controlador de ciclo de juego y capa gráfica encargada de dibujar sprites y animaciones.'
+				'Separación entre modelo lógico del mundo, controlador de ciclo de juego y capa gráfica encargada de dibujar sprites y animaciones.',
+			authors: [
+				{ name: 'Francisco Valentín Recalde' },
+				{ name: 'Luca Staffa' },
+				{ name: 'Caterina Carancini' },
+				{ name: 'Joaquín Mendez' },
+				{ name: 'Antonella Angelini' }
+			],
+			screenshots: [
+				{
+					src: '/images/projects/mariobros/menu-principal.png',
+					alt: 'Pantalla de inicio de Super Mario Bros UNS con selector de Modo 1, Modo 2 y Ranking',
+					caption: 'Menú principal · Selector Modo 1, Modo 2 y Ranking'
+				},
+				{
+					src: '/images/projects/mariobros/modo-mario.png',
+					alt: 'Pantalla temática del Modo 1 clásico con Mario en MarioBros-UNS',
+					caption: 'Modo 1 · Modo clásico con sprites de Mario'
+				},
+				{
+					src: '/images/projects/mariobros/modo-peach.png',
+					alt: 'Pantalla del Modo 2 alternativo con Princesa Peach en MarioBros-UNS',
+					caption: 'Modo 2 · Dominio alternativo con Princesa Peach'
+				}
+			]
 		}
 	},
 	{
@@ -112,12 +148,12 @@ export const PROJECTS: Project[] = [
 			architecture:
 				'Pipeline ETL batch en Python (Scrapy + Playwright) → PostgreSQL compartido (catálogo maestro por EAN e históricos) ← Monolito modular Next.js (APIs internas, /api/productos/{ean}, Clerk) → Web desplegada en Vercel.',
 			authors: [
-				{ name: 'Francisco Valentin Recalde', role: 'Frontend y analítica' },
-				{ name: 'Ignacio Tomás Hermida', role: 'Frontend y analítica' },
-				{ name: 'Emiliano Sensini Serier', role: 'Backend e integraciones' },
-				{ name: 'Abril Valeria Arrutti', role: 'Backend e integraciones' },
-				{ name: 'Valentina Payarola', role: 'Ingeniería de datos' },
-				{ name: 'Manuel Tejada Paronetto', role: 'QA y testing' }
+				{ name: 'Francisco Valentin Recalde' },
+				{ name: 'Ignacio Tomás Hermida' },
+				{ name: 'Emiliano Sensini Serier' },
+				{ name: 'Abril Valeria Arrutti' },
+				{ name: 'Valentina Payarola' },
+				{ name: 'Manuel Tejada Paronetto' }
 			],
 			screenshots: [
 				{
