@@ -393,7 +393,6 @@
 .spread-section {
 	transform-origin: left center;
 	backface-visibility: hidden;
-	will-change: transform, opacity;
 }
 
 .spread-section.is-flipping-out-forward,
@@ -404,9 +403,25 @@
 		transparent 1.25px
 	);
 	background-size: 14px 14px;
+	will-change: transform, opacity;
+}
+
+/* Spine crease and paper highlight overlay (zero layout reflow) */
+.spread-section.is-flipping-out-forward::before,
+.spread-section.is-flipping-in-backward::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 30;
 	border-left: 3px solid var(--color-ink);
-	border-right: 2px solid color-mix(in srgb, var(--color-ink) 35%, transparent);
-	padding: 0 10px 10px;
+	border-right: 1px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
+	background: linear-gradient(
+		to right,
+		color-mix(in srgb, var(--color-ink) 12%, transparent) 0px,
+		color-mix(in srgb, var(--color-paper) 28%, transparent) 14px,
+		transparent 42px
+	);
 }
 
 .spread-section.is-flipping-out-forward {
@@ -417,8 +432,7 @@
 	min-height: 100%;
 	z-index: 20;
 	pointer-events: none;
-	box-shadow: 16px 8px 30px color-mix(in srgb, var(--color-ink) 26%, transparent);
-	animation: page-turn-out-forward 0.56s cubic-bezier(0.32, 0.08, 0.22, 1) forwards;
+	animation: page-turn-out-forward 0.62s cubic-bezier(0.42, 0.04, 0.22, 1) forwards;
 }
 
 .spread-section.is-flipping-out-forward::after {
@@ -426,20 +440,42 @@
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
+	z-index: 25;
+	will-change: opacity;
 	background: linear-gradient(
 		to right,
-		color-mix(in srgb, var(--color-ink) 16%, transparent) 0%,
-		transparent 18%,
-		transparent 68%,
-		color-mix(in srgb, var(--color-ink) 18%, transparent) 100%
+		transparent 25%,
+		color-mix(in srgb, var(--color-ink) 14%, transparent) 72%,
+		color-mix(in srgb, var(--color-ink) 32%, transparent) 100%
 	);
-	animation: page-shadow-fade-in 0.56s ease forwards;
+	animation: page-shadow-fold-out 0.62s cubic-bezier(0.42, 0.04, 0.22, 1) forwards;
 }
 
 .spread-section.is-flipping-in-forward {
 	position: relative;
 	z-index: 10;
-	animation: page-uncover-forward 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+	will-change: transform, opacity;
+	animation: page-uncover-forward 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.spread-section.is-flipping-in-forward::after,
+.spread-section.is-staying-under-backward::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 15;
+	will-change: opacity;
+	background: linear-gradient(
+		to right,
+		color-mix(in srgb, var(--color-ink) 26%, transparent) 0%,
+		color-mix(in srgb, var(--color-ink) 10%, transparent) 45%,
+		transparent 100%
+	);
+}
+
+.spread-section.is-flipping-in-forward::after {
+	animation: page-cast-shadow-out 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .spread-section.is-flipping-in-backward {
@@ -447,8 +483,7 @@
 	z-index: 20;
 	flex: 1 0 auto;
 	min-height: 100%;
-	box-shadow: 16px 8px 30px color-mix(in srgb, var(--color-ink) 26%, transparent);
-	animation: page-turn-in-backward 0.56s cubic-bezier(0.22, 0.88, 0.3, 1) both;
+	animation: page-turn-in-backward 0.62s cubic-bezier(0.22, 0.9, 0.28, 1) both;
 }
 
 .spread-section.is-flipping-in-backward::after {
@@ -456,14 +491,15 @@
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
+	z-index: 25;
+	will-change: opacity;
 	background: linear-gradient(
 		to right,
-		color-mix(in srgb, var(--color-ink) 16%, transparent) 0%,
-		transparent 18%,
-		transparent 68%,
-		color-mix(in srgb, var(--color-ink) 18%, transparent) 100%
+		transparent 25%,
+		color-mix(in srgb, var(--color-ink) 14%, transparent) 72%,
+		color-mix(in srgb, var(--color-ink) 32%, transparent) 100%
 	);
-	animation: page-shadow-fade-out 0.56s ease forwards;
+	animation: page-shadow-fold-in 0.62s cubic-bezier(0.22, 0.9, 0.28, 1) forwards;
 }
 
 .spread-section.is-staying-under-backward {
@@ -473,7 +509,12 @@
 	width: 100%;
 	z-index: 10;
 	pointer-events: none;
-	animation: page-cover-backward 0.56s ease both;
+	will-change: transform, opacity;
+	animation: page-cover-backward 0.62s cubic-bezier(0.22, 0.9, 0.28, 1) both;
+}
+
+.spread-section.is-staying-under-backward::after {
+	animation: page-cast-shadow-in 0.62s cubic-bezier(0.22, 0.9, 0.28, 1) forwards;
 }
 
 @keyframes page-turn-out-forward {
@@ -481,70 +522,87 @@
 		opacity: 1;
 		transform: perspective(2800px) rotateY(0deg) scale(1);
 	}
-	45% {
+	72% {
 		opacity: 1;
-		transform: perspective(2800px) rotateY(-42deg) skewY(-0.8deg) scale(0.92);
-	}
-	82% {
-		opacity: 0.94;
-		transform: perspective(2800px) rotateY(-78deg) skewY(-1.4deg) scale(0.9);
 	}
 	100% {
 		opacity: 0;
-		transform: perspective(2800px) rotateY(-95deg) skewY(-1.6deg) scale(0.88);
+		transform: perspective(2800px) rotateY(-92deg) scale(0.92);
 	}
 }
 
 @keyframes page-uncover-forward {
 	0% {
-		filter: brightness(0.9);
+		opacity: 0.88;
+		transform: translate3d(10px, 0, 0) scale(0.986);
 	}
 	100% {
-		filter: brightness(1);
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1);
 	}
 }
 
 @keyframes page-turn-in-backward {
 	0% {
-		opacity: 0.85;
-		transform: perspective(2800px) rotateY(-84deg) skewY(-1.4deg) scale(0.9);
+		opacity: 0.2;
+		transform: perspective(2800px) rotateY(-88deg) scale(0.92);
 	}
-	48% {
+	28% {
 		opacity: 1;
-		transform: perspective(2800px) rotateY(-36deg) skewY(-0.7deg) scale(0.93);
 	}
 	100% {
 		opacity: 1;
-		transform: perspective(2800px) rotateY(0deg) skewY(0deg) scale(1);
+		transform: perspective(2800px) rotateY(0deg) scale(1);
 	}
 }
 
 @keyframes page-cover-backward {
 	0% {
 		opacity: 1;
-		filter: brightness(1);
+		transform: translate3d(0, 0, 0) scale(1);
 	}
 	100% {
-		opacity: 0.55;
-		filter: brightness(0.9);
+		opacity: 0.72;
+		transform: translate3d(10px, 0, 0) scale(0.986);
 	}
 }
 
-@keyframes page-shadow-fade-in {
-	from {
+@keyframes page-shadow-fold-out {
+	0% {
 		opacity: 0;
 	}
-	to {
-		opacity: 1;
+	55% {
+		opacity: 0.95;
+	}
+	100% {
+		opacity: 0.4;
 	}
 }
 
-@keyframes page-shadow-fade-out {
-	from {
+@keyframes page-shadow-fold-in {
+	0% {
+		opacity: 0.95;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes page-cast-shadow-out {
+	0% {
 		opacity: 1;
 	}
-	to {
+	100% {
 		opacity: 0;
+	}
+}
+
+@keyframes page-cast-shadow-in {
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
 	}
 }
 

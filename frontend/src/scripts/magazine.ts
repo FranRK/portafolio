@@ -8,7 +8,7 @@ const FLIP_CLASSES = [
 	'is-flipping-in-backward',
 	'is-staying-under-backward'
 ] as const;
-const FLIP_DURATION_MS = 620;
+const FLIP_DURATION_MS = 680;
 
 export function initMagazineSpreads(): void {
 	const book = document.querySelector<HTMLElement>('.magazine-book');
