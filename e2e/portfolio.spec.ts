@@ -103,18 +103,20 @@ test.describe('Portfolio Terminal E2E', () => {
     await page.locator('#open-terminal-hero-btn').click();
     await expect(page.locator('#terminal-panel')).toBeHidden();
 
-    // Toggle night mode from TopBar button (positioned right after Consola) with comic Moon/Sun
+    // Toggle night mode from TopBar icon-only button (positioned right after Consola) with comic Moon/Sun
     await expect(page.locator('#toggle-terminal-btn + #toggle-theme-btn')).toBeVisible();
+    await expect(page.locator('#toggle-theme-btn')).toHaveText('');
+    await expect(page.locator('#toggle-theme-btn')).toHaveAttribute('aria-label', 'Cambiar a modo noche');
     await expect(page.locator('#toggle-theme-btn .theme-moon')).toHaveCSS('opacity', '1');
     await expect(page.locator('#toggle-theme-btn .theme-sun')).toHaveCSS('opacity', '0');
     await page.locator('#toggle-theme-btn').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(page.locator('#theme-toggle-label')).toHaveText('Modo día');
+    await expect(page.locator('#toggle-theme-btn')).toHaveAttribute('aria-label', 'Cambiar a modo día');
     await expect(page.locator('#toggle-theme-btn .theme-sun')).toHaveCSS('opacity', '1');
     await expect(page.locator('#toggle-theme-btn .theme-moon')).toHaveCSS('opacity', '0');
     await page.locator('#toggle-theme-btn').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await expect(page.locator('#theme-toggle-label')).toHaveText('Modo noche');
+    await expect(page.locator('#toggle-theme-btn')).toHaveAttribute('aria-label', 'Cambiar a modo noche');
 
     // Open optional terminal drawer via topbar toggle button
     await page.locator('#toggle-terminal-btn').click();

@@ -43,13 +43,8 @@ function syncThemeToggleButton(resolved: ResolvedTheme, preference: ThemePrefere
 	if (!toggleBtn) return;
 
 	const isDark = resolved === 'dark';
-	const labelEl = document.getElementById('theme-toggle-label');
-	if (labelEl) {
-		labelEl.textContent = isDark ? 'Modo día' : 'Modo noche';
-	} else {
-		toggleBtn.textContent = isDark ? 'Modo día' : 'Modo noche';
-	}
 	toggleBtn.setAttribute('aria-pressed', String(isDark));
+	toggleBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo día' : 'Cambiar a modo noche');
 	toggleBtn.setAttribute(
 		'title',
 		preference === 'system'

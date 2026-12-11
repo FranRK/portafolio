@@ -111,8 +111,9 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 			<button
 				type="button"
 				id="toggle-theme-btn"
-				class="btn-secondary group px-2.5 py-1 text-xs"
+				class="btn-secondary group px-2 py-1"
 				aria-pressed="false"
+				aria-label="Cambiar a modo noche"
 				title="Cambiar entre modo claro y modo noche"
 			>
 				<span class="theme-celestial relative inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center" aria-hidden="true">
@@ -145,7 +146,6 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 						<circle class="theme-sun-highlight" cx="10.4" cy="10.4" r="1.1" />
 					</svg>
 				</span>
-				<span id="theme-toggle-label">Modo noche</span>
 			</button>
 			<div
 				class="inline-flex items-center gap-1.5 border-2 border-ink bg-paper px-2 py-0.5 text-xs text-graphite"
