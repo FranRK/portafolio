@@ -307,14 +307,27 @@ test.describe('Portfolio Terminal E2E', () => {
     await expect(page.locator('main')).toContainText('Abril Valeria Arrutti');
     await expect(page.locator('main')).toContainText('Valentina Payarola');
     await expect(page.locator('main')).toContainText('Manuel Tejada Paronetto');
-    const ecoShots = page.locator('main img');
+    const ecoLogo = page.locator('main header img');
+    await expect(ecoLogo).toBeVisible();
+    await expect(ecoLogo).toHaveJSProperty('complete', true);
+    const ecoShots = page.locator('main figure img');
     await expect(ecoShots).toHaveCount(3);
     await expect(ecoShots.first()).toHaveJSProperty('complete', true);
     await page.getByRole('link', { name: '← Volver a proyectos' }).click();
     await expect(page).toHaveURL(/\/#proyectos$/);
     await page.locator('#close-wip-btn').click();
 
-    // Navigate to RepairDash detail page by clicking on its card body and verify authors, ecosystem repos and screenshots
+    // Navigate to MarioBros-UNS detail page and verify pixel-art app logo
+    await page.locator('#projects-showcase a[href="/proyectos/mariobros-uns"]').first().click();
+    await expect(page).toHaveURL(/\/proyectos\/mariobros-uns\/?$/);
+    const marioLogo = page.locator('main header img');
+    await expect(marioLogo).toBeVisible();
+    await expect(marioLogo).toHaveJSProperty('complete', true);
+    await page.getByRole('link', { name: '← Volver a proyectos' }).click();
+    await expect(page).toHaveURL(/\/#proyectos$/);
+    await page.locator('#close-wip-btn').click();
+
+    // Navigate to RepairDash detail page by clicking on its card body and verify logo, authors with implemented apps, ecosystem repos and screenshots
     const repairCardP = page
       .locator('#projects-showcase .project-card', { hasText: 'RepairDash · Feedback App' })
       .locator('p');
@@ -324,15 +337,23 @@ test.describe('Portfolio Terminal E2E', () => {
     await page.mouse.click((repairSummaryBox?.x ?? 0) + 20, (repairSummaryBox?.y ?? 0) + 12);
     await expect(page).toHaveURL(/\/proyectos\/repairdash\/?$/);
     await expect(page.getByRole('heading', { level: 1, name: 'RepairDash · Feedback App' })).toBeVisible();
+    const repairLogo = page.locator('main header img');
+    await expect(repairLogo).toBeVisible();
+    await expect(repairLogo).toHaveJSProperty('complete', true);
     await expect(page.locator('main')).toContainText('Francisco Valentín Recalde');
+    await expect(page.locator('main')).toContainText('Feedback App');
     await expect(page.locator('main')).toContainText('Manuel Tejada Paronetto');
+    await expect(page.locator('main')).toContainText('Driver App');
     await expect(page.locator('main')).toContainText('Luca David Fueyo');
+    await expect(page.locator('main')).toContainText('Rider App');
     await expect(page.locator('main')).toContainText('David Felder');
+    await expect(page.locator('main')).toContainText('Payments App');
     await expect(page.locator('main')).toContainText('Valentina Payarola');
+    await expect(page.locator('main')).toContainText('Promotions App');
     await expect(page.locator('main a[href*="etapa-1-repairdash"]')).toBeVisible();
     await expect(page.locator('main a[href*="etapa-3-control-plane-repairdash"]')).toBeVisible();
     await expect(page.locator('main a[href*="etapa-3-analytics-dashboard-repairdash"]')).toBeVisible();
-    const repairShots = page.locator('main img');
+    const repairShots = page.locator('main figure img');
     await expect(repairShots).toHaveCount(3);
     await expect(repairShots.first()).toHaveJSProperty('complete', true);
     await page.getByRole('link', { name: '← Volver a proyectos' }).click();

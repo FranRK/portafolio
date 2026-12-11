@@ -69,22 +69,36 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 				</div>
 
 				<header class="comic-panel flex flex-col gap-3 p-6 sm:p-8">
-					<div class="flex flex-wrap items-center gap-2.5 text-xs">
-						<span class="border-2 border-ink bg-sheet px-2 py-0.5 font-display font-bold text-ink" data-i18n={`project.${project.slug}.category`}>
-							{project.category}
-						</span>
-						<span class="font-bold text-ink">{project.year}</span>
-						<span class="text-muted">·</span>
-						<span class="font-semibold text-cobalt" data-i18n={`project.${project.slug}.role`}>{project.role}</span>
+					<div class="flex items-start justify-between gap-4 sm:gap-6">
+						<div class="flex min-w-0 flex-1 flex-col gap-3">
+							<div class="flex flex-wrap items-center gap-2.5 text-xs">
+								<span class="border-2 border-ink bg-sheet px-2 py-0.5 font-display font-bold text-ink" data-i18n={`project.${project.slug}.category`}>
+									{project.category}
+								</span>
+								<span class="font-bold text-ink">{project.year}</span>
+								<span class="text-muted">·</span>
+								<span class="font-semibold text-cobalt" data-i18n={`project.${project.slug}.role`}>{project.role}</span>
+							</div>
+
+							<h1 class="m-0 font-display text-[clamp(28px,3.6vw,44px)] leading-tight font-extrabold tracking-tight text-ink" data-i18n={`project.${project.slug}.title`}>
+								{project.title}
+							</h1>
+
+							<p class="m-0 max-w-[74ch] text-sm leading-relaxed text-graphite sm:text-[15px]" data-i18n={`project.${project.slug}.summary`}>
+								{project.summary}
+							</p>
+						</div>
+
+						{project.logo && (
+							<div class="flex size-16 shrink-0 items-center justify-center border-2 border-ink bg-white p-1.5 shadow-comic-sm sm:size-20 md:size-24">
+								<img
+									src={project.logo}
+									alt={`Logo de ${project.title}`}
+									class={`h-full w-full object-contain ${project.logoPixelated ? '[image-rendering:pixelated]' : ''}`}
+								/>
+							</div>
+						)}
 					</div>
-
-					<h1 class="m-0 font-display text-[clamp(28px,3.6vw,44px)] leading-tight font-extrabold tracking-tight text-ink" data-i18n={`project.${project.slug}.title`}>
-						{project.title}
-					</h1>
-
-					<p class="m-0 max-w-[74ch] text-sm leading-relaxed text-graphite sm:text-[15px]" data-i18n={`project.${project.slug}.summary`}>
-						{project.summary}
-					</p>
 
 					{(project.repoUrl || project.liveUrl) && (
 						<div class="mt-2 flex flex-wrap gap-2.5">

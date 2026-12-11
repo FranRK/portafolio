@@ -35,6 +35,8 @@ export interface Project {
 	hasDetailPage: boolean;
 	repoUrl?: string;
 	liveUrl?: string;
+	logo?: string;
+	logoPixelated?: boolean;
 	detail?: ProjectDetail;
 }
 
@@ -90,6 +92,8 @@ export const PROJECTS: Project[] = [
 		featured: true,
 		hasDetailPage: true,
 		repoUrl: 'https://github.com/FranRK/MarioBros-UNS',
+		logo: '/images/projects/mariobros/logo.png',
+		logoPixelated: true,
 		detail: {
 			overview: [
 				'Proyecto académico enfocado en diseñar un motor 2D limpio aplicando patrones de diseño orientados a objetos para separar lógica de entidades, renderizado, colisiones y estados del juego.',
@@ -141,6 +145,7 @@ export const PROJECTS: Project[] = [
 		hasDetailPage: true,
 		repoUrl: 'https://github.com/ignaciotomash/EcoAhorro-Bahia',
 		liveUrl: 'https://ecoahorro-bahia.vercel.app',
+		logo: '/images/projects/ecoahorro/logo.png',
 		detail: {
 			overview: [
 				'Proyecto de Arquitectura y Diseño de Sistemas (Grupo N°8, UNS) orientado a mitigar la dispersión de precios en supermercados de Bahía Blanca (Cooperativa Obrera, Vea, Chango Más y La Banderita), unificando productos entre cadenas mediante código de barras EAN.',
@@ -193,6 +198,7 @@ export const PROJECTS: Project[] = [
 		hasDetailPage: true,
 		repoUrl: 'https://github.com/IAW-2026/proyecto-a-feedback-repairdash',
 		liveUrl: 'https://proyecto-a-feedback-repairdash.vercel.app/bienvenida',
+		logo: '/images/projects/repairdash/logo.png',
 		detail: {
 			overview: [
 				'Proyecto de Ingeniería de Aplicaciones Web (IAW 2026, UNS) estructurado en tres etapas: planificación de arquitectura y contratos OpenAPI (Etapa 1), desarrollo individual de microservicios web en Next.js 16 + PostgreSQL/Prisma + Clerk y posterior integración colaborativa en Etapa 3.',
@@ -206,11 +212,11 @@ export const PROJECTS: Project[] = [
 			architecture:
 				'Etapa 1 (Contratos OpenAPI) → Feedback App (Next.js 16 + React 19 + Prisma/PostgreSQL + Clerk + Cloudinary) ↔ Microservicios RepairDash (Driver, Rider, Payments, Promotions) → Control Plane & Analytics Dashboard (Etapa 3) desplegados en Vercel.',
 			authors: [
-				{ name: 'Francisco Valentín Recalde' },
-				{ name: 'Manuel Tejada Paronetto' },
-				{ name: 'Luca David Fueyo' },
-				{ name: 'David Felder' },
-				{ name: 'Valentina Payarola' }
+				{ name: 'Francisco Valentín Recalde', role: 'Feedback App' },
+				{ name: 'Manuel Tejada Paronetto', role: 'Driver App' },
+				{ name: 'Luca David Fueyo', role: 'Rider App' },
+				{ name: 'David Felder', role: 'Payments App' },
+				{ name: 'Valentina Payarola', role: 'Promotions App' }
 			],
 			relatedRepos: [
 				{
