@@ -367,4 +367,65 @@ test.describe('Portfolio Terminal E2E', () => {
     expect(pageErrors).toEqual([]);
     expect(requestFailures).toEqual([]);
   });
+
+  test('supports ebook-style horizontal touch swipe between spreads on mobile', async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true
+    });
+    const page = await context.newPage();
+    const cdp = await context.newCDPSession(page);
+
+    async function touchSwipe(startX: number, endX: number, y: number, steps = 8): Promise<void> {
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [{ x: startX, y, id: 1 }]
+      });
+      for (let i = 1; i <= steps; i++) {
+        const x = Math.round(startX + ((endX - startX) * i) / steps);
+        await cdp.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{ x, y, id: 1 }]
+        });
+        await page.waitForTimeout(16);
+      }
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchEnd',
+        touchPoints: []
+      });
+    }
+
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.locator('#wip-modal')).toBeVisible();
+    await page.locator('#close-wip-btn').tap();
+    await expect(page.locator('#wip-modal')).toBeHidden();
+
+    await expect(page.locator('#spread-counter')).toHaveText('Pliego 01 / 04');
+    await expect(page.locator('[data-i18n="bottom.mobileHint"]')).toBeVisible();
+    await expect(page.locator('#sobre-mi')).toBeVisible();
+
+    // Swipe left (Cover -> Proyectos)
+    await touchSwipe(320, 120, 420);
+    await expect(page.locator('#proyectos')).toBeVisible();
+    await expect(page.locator('#spread-counter')).toHaveText('Pliego 02 / 04');
+
+    // Swipe left directly over a clickable project card (Proyectos -> Stack without opening detail page)
+    await touchSwipe(320, 120, 320);
+    await expect(page.locator('#stack')).toBeVisible();
+    await expect(page.locator('#spread-counter')).toHaveText('Pliego 03 / 04');
+    await expect(page).toHaveURL(/\/#stack$/);
+
+    // Tiny swipe (< threshold) should snap back without turning the page
+    await touchSwipe(220, 185, 420, 10);
+    await expect(page.locator('#stack')).toBeVisible();
+    await expect(page.locator('#spread-counter')).toHaveText('Pliego 03 / 04');
+
+    // Swipe right (Stack -> Proyectos)
+    await touchSwipe(70, 270, 420);
+    await expect(page.locator('#proyectos')).toBeVisible();
+    await expect(page.locator('#spread-counter')).toHaveText('Pliego 02 / 04');
+
+    await context.close();
+  });
 });

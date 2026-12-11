@@ -9,6 +9,11 @@ const FLIP_CLASSES = [
 	'is-staying-under-backward'
 ] as const;
 const FLIP_DURATION_MS = 680;
+const SWIPE_DURATION_MS = 240;
+const SWIPE_LOCK_DISTANCE_PX = 10;
+const SWIPE_COMMIT_RATIO = 0.22;
+const SWIPE_FLICK_MIN_PX = 36;
+const SWIPE_FLICK_VELOCITY = 0.32;
 
 export function initMagazineSpreads(): void {
 	const book = document.querySelector<HTMLElement>('.magazine-book');
@@ -31,6 +36,51 @@ export function initMagazineSpreads(): void {
 	let cleanupFlipTimer: number | null = null;
 	let activeAnimatedSection: HTMLElement | null = null;
 	let activeAnimationListener: ((event: AnimationEvent) => void) | null = null;
+
+	let swipeAxis: 'pending' | 'horizontal' | 'vertical' | null = null;
+	let swipeStartX = 0;
+	let swipeStartY = 0;
+	let swipeStartTime = 0;
+	let swipeLastDx = 0;
+	let swipeDir: -1 | 0 | 1 = 0;
+	let swipeWidth = 0;
+	let swipeCurrentSection: HTMLElement | null = null;
+	let swipeTargetSection: HTMLElement | null = null;
+	let swipeSettleTimer: number | null = null;
+	let suppressClickUntil = 0;
+
+	function resetSwipeTarget(): void {
+		if (!swipeTargetSection) return;
+		swipeTargetSection.style.transition = '';
+		swipeTargetSection.style.transform = '';
+		swipeTargetSection.style.top = '';
+		swipeTargetSection.classList.remove('is-swipe-target');
+		const currentId = spreadIds[activeIndex];
+		if (swipeTargetSection.dataset.spreadId !== currentId) {
+			swipeTargetSection.hidden = true;
+		}
+		swipeTargetSection = null;
+	}
+
+	function resetSwipeStyles(): void {
+		if (swipeSettleTimer !== null) {
+			window.clearTimeout(swipeSettleTimer);
+			swipeSettleTimer = null;
+		}
+		book?.classList.remove('is-swiping');
+		if (book) book.style.minHeight = '';
+
+		if (swipeCurrentSection) {
+			swipeCurrentSection.style.transition = '';
+			swipeCurrentSection.style.transform = '';
+			swipeCurrentSection.classList.remove('is-swipe-current');
+			swipeCurrentSection = null;
+		}
+		resetSwipeTarget();
+		swipeAxis = null;
+		swipeDir = 0;
+		swipeLastDx = 0;
+	}
 
 	function resolveInitialSpread(): string {
 		const rawHash = window.location.hash.replace(/^#/, '').trim();
@@ -68,6 +118,7 @@ export function initMagazineSpreads(): void {
 		if (!nextSection) return;
 
 		const prevHeight = prevSection ? prevSection.offsetHeight : 0;
+		resetSwipeStyles();
 		clearPendingFlip(targetId);
 		activeIndex = nextIdx;
 
@@ -165,6 +216,196 @@ export function initMagazineSpreads(): void {
 
 	prevBtn?.addEventListener('click', () => stepSpread(-1));
 	nextBtn?.addEventListener('click', () => stepSpread(1));
+
+	const swipeHost = book?.parentElement ?? book;
+
+	book?.addEventListener(
+		'click',
+		(event: MouseEvent) => {
+			if (Date.now() < suppressClickUntil) {
+				event.preventDefault();
+				event.stopPropagation();
+			}
+		},
+		true
+	);
+
+	function settleSwipe(commit: boolean): void {
+		const current = swipeCurrentSection;
+		const target = swipeTargetSection;
+		const dir = swipeDir;
+		const width = swipeWidth;
+		const targetId = target?.dataset.spreadId ?? '';
+		swipeAxis = null;
+
+		if (!current) {
+			resetSwipeStyles();
+			return;
+		}
+
+		const shouldTurn = commit && target !== null && targetId.length > 0;
+		if (reducedMotion.matches) {
+			resetSwipeStyles();
+			if (shouldTurn) {
+				showSpread(targetId, true, false);
+				if (window.scrollY > 36) window.scrollTo({ top: 0, behavior: 'auto' });
+			}
+			return;
+		}
+
+		const ease = `transform ${SWIPE_DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+		current.style.transition = ease;
+		if (target) target.style.transition = ease;
+
+		if (shouldTurn && target) {
+			current.style.transform = `translate3d(${dir === 1 ? -width : width}px, 0, 0)`;
+			target.style.transform = 'translate3d(0px, 0, 0)';
+			swipeSettleTimer = window.setTimeout(() => {
+				resetSwipeStyles();
+				showSpread(targetId, true, false);
+				if (window.scrollY > 36) {
+					window.scrollTo({ top: 0, behavior: 'smooth' });
+				}
+			}, SWIPE_DURATION_MS);
+		} else {
+			current.style.transform = 'translate3d(0px, 0, 0)';
+			if (target) {
+				target.style.transform = `translate3d(${dir === 1 ? width : -width}px, 0, 0)`;
+			}
+			swipeSettleTimer = window.setTimeout(() => {
+				resetSwipeStyles();
+			}, SWIPE_DURATION_MS);
+		}
+	}
+
+	swipeHost?.addEventListener(
+		'touchstart',
+		(event: TouchEvent) => {
+			if (event.touches.length !== 1) return;
+			if (terminalPanel && !terminalPanel.hidden) return;
+			if (wipModal && !wipModal.hidden) return;
+			if (isEditableTarget(event.target)) return;
+
+			if (swipeSettleTimer !== null) {
+				resetSwipeStyles();
+			}
+
+			const touch = event.touches[0];
+			swipeStartX = touch.clientX;
+			swipeStartY = touch.clientY;
+			swipeStartTime = performance.now();
+			swipeAxis = 'pending';
+			swipeLastDx = 0;
+			swipeDir = 0;
+		},
+		{ passive: true }
+	);
+
+	swipeHost?.addEventListener(
+		'touchmove',
+		(event: TouchEvent) => {
+			if (swipeAxis === null || swipeAxis === 'vertical' || event.touches.length !== 1) return;
+
+			const touch = event.touches[0];
+			const dx = touch.clientX - swipeStartX;
+			const dy = touch.clientY - swipeStartY;
+
+			if (swipeAxis === 'pending') {
+				if (Math.abs(dx) < SWIPE_LOCK_DISTANCE_PX && Math.abs(dy) < SWIPE_LOCK_DISTANCE_PX) {
+					return;
+				}
+				if (Math.abs(dy) >= Math.abs(dx)) {
+					swipeAxis = 'vertical';
+					return;
+				}
+				swipeAxis = 'horizontal';
+				suppressClickUntil = Date.now() + 450;
+				const currentId = spreadIds[activeIndex];
+				if (currentId) clearPendingFlip(currentId);
+				swipeWidth = Math.max(book?.clientWidth ?? window.innerWidth, 1);
+			}
+
+			event.preventDefault();
+			const dir: -1 | 1 = dx < 0 ? 1 : -1;
+
+			if (dir !== swipeDir) {
+				resetSwipeTarget();
+				swipeDir = dir;
+				swipeCurrentSection = spreads[activeIndex] ?? null;
+				const candidateIdx = activeIndex + dir;
+				swipeTargetSection =
+					candidateIdx >= 0 && candidateIdx < spreads.length ? (spreads[candidateIdx] ?? null) : null;
+
+				book?.classList.add('is-swiping');
+				if (swipeCurrentSection) {
+					swipeCurrentSection.style.transition = '';
+					swipeCurrentSection.classList.add('is-swipe-current');
+				}
+				if (swipeTargetSection && swipeCurrentSection) {
+					swipeTargetSection.hidden = false;
+					swipeTargetSection.style.transition = '';
+					swipeTargetSection.classList.add('is-swipe-target');
+
+					const activeHeight = swipeCurrentSection.offsetHeight;
+					const targetHeight = swipeTargetSection.offsetHeight;
+					const maxHeight = Math.max(activeHeight, targetHeight);
+					if (book && maxHeight > 0) {
+						book.style.minHeight = `${maxHeight}px`;
+					}
+					const bookTop = book ? book.getBoundingClientRect().top + window.scrollY : 0;
+					const scrolledInBook = Math.max(0, window.scrollY - bookTop);
+					const topOffset = Math.min(scrolledInBook, Math.max(0, maxHeight - targetHeight));
+					swipeTargetSection.style.top = `${topOffset}px`;
+				}
+			}
+
+			swipeLastDx = dx;
+			if (!swipeCurrentSection) return;
+
+			if (swipeTargetSection) {
+				const clampedDx =
+					dir === 1 ? Math.min(0, Math.max(-swipeWidth, dx)) : Math.max(0, Math.min(swipeWidth, dx));
+				const targetOffsetX = dir === 1 ? swipeWidth + clampedDx : clampedDx - swipeWidth;
+				swipeCurrentSection.style.transform = `translate3d(${clampedDx}px, 0, 0)`;
+				swipeTargetSection.style.transform = `translate3d(${targetOffsetX}px, 0, 0)`;
+			} else {
+				const resisted = Math.sign(dx) * Math.min(48, Math.abs(dx) * 0.22);
+				swipeCurrentSection.style.transform = `translate3d(${resisted}px, 0, 0)`;
+			}
+		},
+		{ passive: false }
+	);
+
+	swipeHost?.addEventListener(
+		'touchend',
+		() => {
+			if (swipeAxis !== 'horizontal') {
+				swipeAxis = null;
+				return;
+			}
+			suppressClickUntil = Date.now() + 350;
+			const elapsed = Math.max(1, performance.now() - swipeStartTime);
+			const velocity = Math.abs(swipeLastDx) / elapsed;
+			const shouldCommit =
+				swipeTargetSection !== null &&
+				(Math.abs(swipeLastDx) >= swipeWidth * SWIPE_COMMIT_RATIO ||
+					(Math.abs(swipeLastDx) >= SWIPE_FLICK_MIN_PX && velocity >= SWIPE_FLICK_VELOCITY));
+			settleSwipe(shouldCommit);
+		},
+		{ passive: true }
+	);
+
+	swipeHost?.addEventListener(
+		'touchcancel',
+		() => {
+			if (swipeAxis !== 'horizontal') {
+				swipeAxis = null;
+				return;
+			}
+			settleSwipe(false);
+		},
+		{ passive: true }
+	);
 
 	window.addEventListener('hashchange', () => {
 		const targetId = resolveInitialSpread();

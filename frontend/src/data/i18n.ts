@@ -12,6 +12,7 @@ export const STATIC_TRANSLATIONS: Record<Language, Record<string, string>> = {
 		'bottom.prev': '← Anterior',
 		'bottom.next': 'Siguiente →',
 		'bottom.hint': '· Navegá con ← → o desde el índice',
+		'bottom.mobileHint': 'Deslizá para pasar ↔',
 		'wip.tag': 'EDICIÓN EN CURSO',
 		'wip.title': 'Sitio en construcción',
 		'wip.body':
@@ -187,6 +188,7 @@ export const STATIC_TRANSLATIONS: Record<Language, Record<string, string>> = {
 		'bottom.prev': '← Previous',
 		'bottom.next': 'Next →',
 		'bottom.hint': '· Navigate with ← → or from the index',
+		'bottom.mobileHint': 'Swipe to turn ↔',
 		'wip.tag': 'WORK IN PROGRESS',
 		'wip.title': 'Site under construction',
 		'wip.body':
