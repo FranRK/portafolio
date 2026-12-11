@@ -640,6 +640,37 @@
 	transform: rotate(0deg) scale(1);
 }
 
+/* Page-wide circular theme transition wipe */
+::view-transition,
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+	pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+	z-index: 1;
+}
+
+::view-transition-new(root) {
+	z-index: 2;
+}
+
+html.theme-transitioning,
+html.theme-transitioning * {
+	transition:
+		background-color 0.36s ease,
+		color 0.28s ease,
+		border-color 0.32s ease,
+		box-shadow 0.32s ease !important;
+}
+
 .ticker-viewport {
 	overflow: hidden;
 }
