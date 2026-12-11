@@ -46,6 +46,10 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 								? 'dark'
 								: 'light';
 					document.documentElement.dataset.theme = theme;
+					const savedLang = localStorage.getItem('portfolio-lang');
+					const lang = savedLang === 'en' ? 'en' : 'es';
+					document.documentElement.lang = lang;
+					document.documentElement.dataset.lang = lang;
 				} catch {}
 			})();
 		</script>
@@ -56,29 +60,29 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 
 			<main class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-7 px-4 py-6 sm:px-8 md:px-10 md:py-8">
 				<div class="flex flex-wrap items-center justify-between gap-3">
-					<a href="/#proyectos" class="btn-secondary px-3 py-1 text-xs">
+					<a href="/#proyectos" class="btn-secondary px-3 py-1 text-xs" data-i18n="detail.backProjects">
 						← Volver a proyectos
 					</a>
-					<span class="border-2 border-ink bg-comic px-2.5 py-0.5 font-display text-xs font-extrabold text-stamp shadow-comic-xs">
+					<span class="border-2 border-ink bg-comic px-2.5 py-0.5 font-display text-xs font-extrabold text-stamp shadow-comic-xs" data-i18n="detail.articlePrefix" data-i18n-mode="prefix" data-i18n-suffix={project.slug.toUpperCase()}>
 						ARTÍCULO · {project.slug.toUpperCase()}
 					</span>
 				</div>
 
 				<header class="comic-panel flex flex-col gap-3 p-6 sm:p-8">
 					<div class="flex flex-wrap items-center gap-2.5 text-xs">
-						<span class="border-2 border-ink bg-sheet px-2 py-0.5 font-display font-bold text-ink">
+						<span class="border-2 border-ink bg-sheet px-2 py-0.5 font-display font-bold text-ink" data-i18n={`project.${project.slug}.category`}>
 							{project.category}
 						</span>
 						<span class="font-bold text-ink">{project.year}</span>
 						<span class="text-muted">·</span>
-						<span class="font-semibold text-cobalt">{project.role}</span>
+						<span class="font-semibold text-cobalt" data-i18n={`project.${project.slug}.role`}>{project.role}</span>
 					</div>
 
-					<h1 class="m-0 font-display text-[clamp(28px,3.6vw,44px)] leading-tight font-extrabold tracking-tight text-ink">
+					<h1 class="m-0 font-display text-[clamp(28px,3.6vw,44px)] leading-tight font-extrabold tracking-tight text-ink" data-i18n={`project.${project.slug}.title`}>
 						{project.title}
 					</h1>
 
-					<p class="m-0 max-w-[74ch] text-sm leading-relaxed text-graphite sm:text-[15px]">
+					<p class="m-0 max-w-[74ch] text-sm leading-relaxed text-graphite sm:text-[15px]" data-i18n={`project.${project.slug}.summary`}>
 						{project.summary}
 					</p>
 
@@ -90,6 +94,7 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 									target="_blank"
 									rel="noopener noreferrer"
 									class="btn-primary"
+									data-i18n="detail.viewGithub"
 								>
 									Ver código en GitHub
 								</a>
@@ -100,6 +105,7 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 									target="_blank"
 									rel="noopener noreferrer"
 									class="btn-secondary bg-comic text-stamp"
+									data-i18n="detail.openLive"
 								>
 									Abrir demo en vivo
 								</a>
@@ -114,29 +120,29 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 							<div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(260px,0.8fr)]">
 								<div class="flex flex-col gap-5">
 									<section class="comic-panel flex flex-col gap-3 p-5 shadow-comic-cobalt">
-										<h2 class="m-0 font-display text-base font-extrabold text-pop">
+										<h2 class="m-0 font-display text-base font-extrabold text-pop" data-i18n="detail.overview">
 											Descripción técnica
 										</h2>
 										<div class="flex flex-col gap-2.5 text-sm leading-relaxed text-graphite">
-											{project.detail.overview.map((paragraph) => <p class="m-0">{paragraph}</p>)}
+											{project.detail.overview.map((paragraph, idx) => <p class="m-0" data-i18n={`project.${project.slug}.overview.${idx}`}>{paragraph}</p>)}
 										</div>
 									</section>
 
 									<section class="comic-panel flex flex-col gap-3 p-5 shadow-comic-yellow">
-										<h2 class="m-0 font-display text-base font-extrabold text-pop">
+										<h2 class="m-0 font-display text-base font-extrabold text-pop" data-i18n="detail.highlights">
 											Puntos clave
 										</h2>
 										<ul class="m-0 flex flex-col gap-2 pl-5 text-sm text-graphite">
-											{project.detail.highlights.map((item) => <li>{item}</li>)}
+											{project.detail.highlights.map((item, idx) => <li data-i18n={`project.${project.slug}.highlight.${idx}`}>{item}</li>)}
 										</ul>
 									</section>
 
 									{project.detail.architecture && (
 										<section class="comic-panel flex flex-col gap-3 bg-paper p-5">
-											<h2 class="m-0 font-display text-base font-extrabold text-cobalt">
+											<h2 class="m-0 font-display text-base font-extrabold text-cobalt" data-i18n="detail.architecture">
 												Arquitectura
 											</h2>
-											<p class="m-0 text-sm leading-relaxed text-ink">
+											<p class="m-0 text-sm leading-relaxed text-ink" data-i18n={`project.${project.slug}.architecture`}>
 												{project.detail.architecture}
 											</p>
 										</section>
@@ -146,13 +152,13 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 								<aside class="flex flex-col gap-5">
 									<div class="comic-panel overflow-hidden shadow-comic-yellow">
 										<div class="border-b-2 border-ink bg-comic px-4 py-2">
-											<h2 class="m-0 font-display text-xs font-extrabold tracking-wide text-stamp uppercase">
+											<h2 class="m-0 font-display text-xs font-extrabold tracking-wide text-stamp uppercase" data-i18n="detail.stack">
 												Stack utilizado
 											</h2>
 										</div>
 										<div class="flex flex-wrap gap-2 p-4">
 											{project.stack.map((tech) => (
-												<span class="comic-chip">{tech}</span>
+												<span class="comic-chip" data-i18n={`chip.${tech}`}>{tech}</span>
 											))}
 										</div>
 									</div>
@@ -160,7 +166,7 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 									{project.detail.authors && project.detail.authors.length > 0 && (
 										<div class="comic-panel overflow-hidden shadow-comic-cobalt">
 											<div class="border-b-2 border-ink bg-panel-cobalt px-4 py-2 text-on-panel">
-												<h2 class="m-0 font-display text-xs font-extrabold tracking-wide uppercase">
+												<h2 class="m-0 font-display text-xs font-extrabold tracking-wide uppercase" data-i18n="detail.authors">
 													Autores
 												</h2>
 											</div>
@@ -182,8 +188,8 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 							{project.detail.screenshots && project.detail.screenshots.length > 0 && (
 								<section class="flex flex-col gap-3">
 									<div class="flex items-center gap-2.5">
-										<span class="comic-tag">GALERÍA</span>
-										<h2 class="m-0 font-display text-xl font-extrabold text-ink">
+										<span class="comic-tag" data-i18n="detail.gallery">GALERÍA</span>
+										<h2 class="m-0 font-display text-xl font-extrabold text-ink" data-i18n="detail.screenshots">
 											Capturas del proyecto
 										</h2>
 									</div>
@@ -202,7 +208,7 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 														class="h-full w-full object-cover object-top transition-transform duration-200 hover:scale-[1.03]"
 													/>
 												</a>
-												<figcaption class="border-t-2 border-ink bg-sheet px-3 py-2 text-xs font-semibold text-graphite">
+												<figcaption class="border-t-2 border-ink bg-sheet px-3 py-2 text-xs font-semibold text-graphite" data-i18n={`project.${project.slug}.shot.${index}`}>
 													{shot.caption}
 												</figcaption>
 											</figure>
@@ -217,8 +223,8 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 
 			<footer class="w-full border-t-2 border-ink bg-sheet">
 				<div class="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-3 px-4 py-3 text-xs sm:px-8 md:px-10">
-					<span class="font-display font-bold text-ink">REVISTA {PROFILE.shortHandle.toUpperCase()} · EDICIÓN 2026</span>
-					<a href="/#proyectos" class="btn-secondary px-3 py-1 text-xs">
+					<span class="font-display font-bold text-ink" data-i18n="detail.footerEdition">REVISTA {PROFILE.shortHandle.toUpperCase()} · EDICIÓN 2026</span>
+					<a href="/#proyectos" class="btn-secondary px-3 py-1 text-xs" data-i18n="detail.backZine">
 						← Volver a la revista
 					</a>
 				</div>

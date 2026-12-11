@@ -29,6 +29,7 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 					href="/#sobre-mi"
 					data-spread-tab="sobre-mi"
 					class="text-ink hover:no-underline"
+					data-i18n="topbar.brand"
 				>
 					REVISTA {PROFILE.shortHandle.toUpperCase()}
 				</a>
@@ -39,7 +40,7 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 					hidden
 					class="comic-callout absolute top-full left-0 z-50 mt-2 w-max border-2 border-ink bg-sheet px-2.5 py-1 font-display text-[11px] font-bold text-ink shadow-comic-sm"
 				>
-					<span class="text-pop">17</span> · es mi número favorito
+					<span class="text-pop">17</span> · <span data-i18n="topbar.easterEgg">es mi número favorito</span>
 				</div>
 			</div>
 
@@ -47,6 +48,7 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 				<a
 					href="/#sobre-mi"
 					data-spread-tab="sobre-mi"
+					data-i18n="nav.cover"
 					class={`spread-tab ${activeSection === 'sobre-mi' ? 'is-active' : ''}`}
 				>
 					01 Portada
@@ -54,6 +56,7 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 				<a
 					href="/#proyectos"
 					data-spread-tab="proyectos"
+					data-i18n="nav.projects"
 					class={`spread-tab ${activeSection === 'proyectos' ? 'is-active' : ''}`}
 				>
 					02 Proyectos
@@ -61,6 +64,7 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 				<a
 					href="/#stack"
 					data-spread-tab="stack"
+					data-i18n="nav.stack"
 					class={`spread-tab ${activeSection === 'stack' ? 'is-active' : ''}`}
 				>
 					03 Stack
@@ -68,6 +72,7 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 				<a
 					href="/#contacto"
 					data-spread-tab="contacto"
+					data-i18n="nav.contact"
 					class={`spread-tab ${activeSection === 'contacto' ? 'is-active' : ''}`}
 				>
 					04 Contacto
@@ -105,6 +110,7 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 				aria-expanded="false"
 				aria-controls="terminal-panel"
 				title="Abrir o cerrar consola Dev (Ctrl + .)"
+				data-i18n="topbar.console"
 			>
 				Consola
 			</button>
@@ -147,12 +153,35 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 					</svg>
 				</span>
 			</button>
+			<button
+				type="button"
+				id="toggle-lang-btn"
+				class="btn-secondary h-7 gap-1.5 px-2 py-0 text-xs leading-none"
+				aria-pressed="false"
+				aria-label="Idioma: Español (ARG). Cambiar a inglés (UK)"
+				title="Cambiar idioma a English (UK)"
+			>
+				<svg class="lang-flag-arg h-3 w-[18px] shrink-0 border border-stamp" viewBox="0 0 18 12" aria-hidden="true">
+					<rect width="18" height="4" y="0" fill="#74acdf" />
+					<rect width="18" height="4" y="4" fill="#ffffff" />
+					<rect width="18" height="4" y="8" fill="#74acdf" />
+					<circle cx="9" cy="6" r="1.35" fill="#f6b40e" stroke="#855a00" stroke-width="0.35" />
+				</svg>
+				<svg class="lang-flag-uk h-3 w-[18px] shrink-0 border border-stamp" viewBox="0 0 18 12" hidden aria-hidden="true">
+					<rect width="18" height="12" fill="#012169" />
+					<path d="M0 0L18 12M18 0L0 12" stroke="#ffffff" stroke-width="2.2" />
+					<path d="M0 0L18 12M18 0L0 12" stroke="#c8102e" stroke-width="1" />
+					<path d="M9 0V12M0 6H18" stroke="#ffffff" stroke-width="3.6" />
+					<path d="M9 0V12M0 6H18" stroke="#c8102e" stroke-width="2" />
+				</svg>
+				<span id="lang-toggle-code" class="font-display text-[11px] font-extrabold tracking-wide">ARG</span>
+			</button>
 			<div
 				class="inline-flex h-7 items-center gap-1.5 border-2 border-ink bg-paper px-2 text-xs leading-none text-graphite"
 				title="Estado del backend en vivo"
 			>
 				<span id="health-dot" class="health-dot size-2 shrink-0 border border-ink bg-comic" aria-hidden="true"></span>
-				<span id="health-text" class="health-text font-semibold text-ink">comprobando /api/health</span>
+				<span id="health-text" class="health-text font-semibold text-ink" data-i18n="topbar.healthChecking">comprobando /api/health</span>
 			</div>
 		</div>
 	</div>

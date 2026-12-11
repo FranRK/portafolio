@@ -79,12 +79,12 @@ const CARD_BTN_BASE =
 >
 	<div class="flex flex-wrap items-baseline justify-between gap-3">
 		<div class="flex flex-wrap items-center gap-2.5">
-			<span class="comic-tag">PLIEGO 02 · REPORTAJE</span>
-			<h2 class="m-0 font-display text-2xl font-extrabold tracking-tight text-ink">
+			<span class="comic-tag" data-i18n="projects.tag">PLIEGO 02 · REPORTAJE</span>
+			<h2 class="m-0 font-display text-2xl font-extrabold tracking-tight text-ink" data-i18n="projects.title">
 				Proyectos Destacados
 			</h2>
 		</div>
-		<span class="text-xs font-medium text-graphite">
+		<span class="text-xs font-medium text-graphite" data-i18n="projects.hint">
 			Pasá el cursor sobre una viñeta para ver capturas · Clic para abrir su artículo
 		</span>
 	</div>
@@ -116,11 +116,11 @@ const CARD_BTN_BASE =
 					>
 						<div class="flex flex-col gap-2">
 							<div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-								<span class={`px-2 py-0.5 font-display text-[11px] font-bold ${theme.tag}`}>
+								<span class={`px-2 py-0.5 font-display text-[11px] font-bold ${theme.tag}`} data-i18n={`project.${project.slug}.category`}>
 									{project.category}
 								</span>
 								<span class={`font-medium ${theme.meta}`}>
-									{project.year} · {project.role}
+									{project.year} · <span data-i18n={`project.${project.slug}.role`}>{project.role}</span>
 								</span>
 							</div>
 
@@ -131,28 +131,29 @@ const CARD_BTN_BASE =
 										target={isExternalPrimary ? '_blank' : undefined}
 										rel={isExternalPrimary ? 'noopener noreferrer' : undefined}
 										class={`project-title hover:no-underline ${theme.title}`}
+										data-i18n={`project.${project.slug}.title`}
 									>
 										{project.title}
 									</a>
 								) : (
-									<span class={`project-title ${theme.title}`}>{project.title}</span>
+									<span class={`project-title ${theme.title}`} data-i18n={`project.${project.slug}.title`}>{project.title}</span>
 								)}
 							</h3>
 
-							<p class={`m-0 text-[13px] leading-relaxed ${theme.summary}`}>{project.summary}</p>
+							<p class={`m-0 text-[13px] leading-relaxed ${theme.summary}`} data-i18n={`project.${project.slug}.summary`}>{project.summary}</p>
 						</div>
 
 						<div class="mt-auto flex flex-col gap-2.5">
 							<div class="flex flex-wrap gap-1.5">
 								{project.stack.map((tech) => (
-									<span class={`comic-chip ${theme.chip}`}>{tech}</span>
+									<span class={`comic-chip ${theme.chip}`} data-i18n={`chip.${tech}`}>{tech}</span>
 								))}
 							</div>
 
 							{hasFooterActions && (
 								<div class={`flex flex-wrap items-center gap-2 border-t pt-2.5 text-xs ${theme.divider}`}>
 									{project.hasDetailPage && (
-										<a href={`/proyectos/${project.slug}`} class={`${CARD_BTN_BASE} ${theme.detailBtn}`}>
+										<a href={`/proyectos/${project.slug}`} class={`${CARD_BTN_BASE} ${theme.detailBtn}`} data-i18n="projects.viewDetail">
 											Ver detalle
 										</a>
 									)}
@@ -172,6 +173,7 @@ const CARD_BTN_BASE =
 											target="_blank"
 											rel="noopener noreferrer"
 											class={`${CARD_BTN_BASE} ${theme.liveBtn}`}
+											data-i18n="projects.liveDemo"
 										>
 											Demo en vivo
 										</a>
@@ -186,8 +188,8 @@ const CARD_BTN_BASE =
 								aria-hidden="true"
 							>
 								<div class="mb-2 flex items-center justify-between text-[11px] font-bold text-ink">
-									<span class="bg-comic px-1.5 py-0.5 font-display text-stamp">capturas · {project.title}</span>
-									<span class="text-cobalt">{screenshots.length} vistas</span>
+									<span class="bg-comic px-1.5 py-0.5 font-display text-stamp" data-i18n="projects.capturesPrefix" data-i18n-mode="prefix" data-i18n-suffix={` · ${project.title}`}>capturas · {project.title}</span>
+									<span class="text-cobalt" data-i18n="projects.viewsSuffix" data-i18n-mode="suffix" data-i18n-prefix={`${screenshots.length} `}>{screenshots.length} vistas</span>
 								</div>
 								<div
 									class={`grid gap-2 ${

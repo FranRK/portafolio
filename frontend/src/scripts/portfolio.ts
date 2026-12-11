@@ -1,4 +1,5 @@
 import { attachContactHandler } from './contactForm';
+import { initLanguage } from './i18n';
 import { initMagazineSpreads } from './magazine';
 import { refreshHealth } from './showcase';
 import { initTerminal } from './terminal';
@@ -83,6 +84,7 @@ export function initPortfolio(): void {
 	const terminal = initTerminal();
 	initMagazineSpreads();
 	initCommandTicker();
+	initLanguage();
 
 	document.addEventListener('keydown', (event: KeyboardEvent) => {
 		if (event.key !== 'Escape') return;

@@ -40,12 +40,12 @@ const PIPELINE_STEPS = [
 >
 	<div class="flex flex-wrap items-baseline justify-between gap-3">
 		<div class="flex flex-wrap items-center gap-2.5">
-			<span class="comic-tag">PLIEGO 03 · FICHA TÉCNICA</span>
-			<h2 class="m-0 font-display text-2xl font-extrabold tracking-tight text-ink">
+			<span class="comic-tag" data-i18n="stack.tag">PLIEGO 03 · FICHA TÉCNICA</span>
+			<h2 class="m-0 font-display text-2xl font-extrabold tracking-tight text-ink" data-i18n="stack.title">
 				Stack &amp; Arquitectura
 			</h2>
 		</div>
-		<span class="text-xs font-medium text-graphite">herramientas detrás de cada proyecto</span>
+		<span class="text-xs font-medium text-graphite" data-i18n="stack.hint">herramientas detrás de cada proyecto</span>
 	</div>
 
 	<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -53,15 +53,23 @@ const PIPELINE_STEPS = [
 			PROFILE.stackGroups.map((group, index) => (
 				<article class={`comic-panel flex flex-col overflow-hidden ${CARD_SHADOWS[index % CARD_SHADOWS.length]}`}>
 					<div class={`flex items-center justify-between border-b-2 border-ink px-4 py-2.5 ${HEADER_THEMES[index % HEADER_THEMES.length]}`}>
-						<h3 class="m-0 font-display text-sm font-extrabold uppercase tracking-wide">
+						<h3 class="m-0 font-display text-sm font-extrabold uppercase tracking-wide" data-i18n={`stack.group.${index}.title`}>
 							{group.title}
 						</h3>
 						<span class="font-display text-xs font-bold">0{index + 1}</span>
 					</div>
 					<div class="flex flex-wrap gap-2 p-4">
-						{group.items.map((item) => (
-							<span class="comic-chip bg-paper px-2.5 py-1 text-xs">{item}</span>
-						))}
+						{group.items.map((item) => {
+							const itemKey =
+								item === 'TypeScript estricto'
+									? 'stack.item.ts'
+									: item === 'Consola interactiva'
+										? 'stack.item.console'
+										: undefined;
+							return (
+								<span class="comic-chip bg-paper px-2.5 py-1 text-xs" data-i18n={itemKey}>{item}</span>
+							);
+						})}
 					</div>
 				</article>
 			))
@@ -70,22 +78,22 @@ const PIPELINE_STEPS = [
 
 	<div class="comic-panel flex flex-col gap-3 p-5 shadow-comic-cobalt">
 		<div class="flex flex-wrap items-center justify-between gap-2">
-			<h3 class="m-0 font-display text-base font-extrabold text-ink">
+			<h3 class="m-0 font-display text-base font-extrabold text-ink" data-i18n="stack.prodTitle">
 				Cómo corre esta edición en producción
 			</h3>
-			<span class="border border-ink bg-paper px-2 py-0.5 text-xs font-semibold text-cobalt">
+			<span class="border border-ink bg-paper px-2 py-0.5 text-xs font-semibold text-cobalt" data-i18n="stack.prodBadge">
 				Monolito multi-stage
 			</span>
 		</div>
 		<div class="grid grid-cols-1 gap-3 md:grid-cols-3">
 			{
-				PIPELINE_STEPS.map((step) => (
+				PIPELINE_STEPS.map((step, index) => (
 					<div class="flex flex-col gap-1 border-2 border-ink bg-paper p-3.5">
 						<span class="w-fit border border-ink bg-comic px-1.5 py-0.5 font-display text-[11px] font-extrabold text-stamp">
 							{step.badge}
 						</span>
-						<span class="font-display text-sm font-bold text-ink">{step.title}</span>
-						<p class="m-0 text-xs leading-relaxed text-graphite">{step.desc}</p>
+						<span class="font-display text-sm font-bold text-ink" data-i18n={`stack.step.${index}.title`}>{step.title}</span>
+						<p class="m-0 text-xs leading-relaxed text-graphite" data-i18n={`stack.step.${index}.desc`}>{step.desc}</p>
 					</div>
 				))
 			}

@@ -10,8 +10,8 @@ import { PROFILE } from '../data/profile';
 >
 	<div class="flex flex-wrap items-baseline justify-between gap-3">
 		<div class="flex flex-wrap items-center gap-2.5">
-			<span class="comic-tag">PLIEGO 04 · CORREO DEL LECTOR</span>
-			<h2 class="m-0 font-display text-2xl font-extrabold tracking-tight text-ink">
+			<span class="comic-tag" data-i18n="contact.tag">PLIEGO 04 · CORREO DEL LECTOR</span>
+			<h2 class="m-0 font-display text-2xl font-extrabold tracking-tight text-ink" data-i18n="contact.title">
 				Contacto
 			</h2>
 		</div>
@@ -22,15 +22,15 @@ import { PROFILE } from '../data/profile';
 		<article class="comic-panel flex flex-col justify-between gap-5 p-6 shadow-comic-cobalt">
 			<div class="flex flex-col gap-3">
 				<div class="flex items-center justify-between border-b-2 border-ink pb-2">
-					<span class="font-display text-xs font-extrabold tracking-wide text-pop">
+					<span class="font-display text-xs font-extrabold tracking-wide text-pop" data-i18n="contact.cardTitle">
 						TARJETA POSTAL · CONTACTO DIRECTO
 					</span>
-					<span class="border border-ink bg-comic px-2 py-0.5 font-display text-[11px] font-bold text-stamp">
+					<span class="border border-ink bg-comic px-2 py-0.5 font-display text-[11px] font-bold text-stamp" data-i18n="contact.cardStatus">
 						ABIERTO A CHARLAR
 					</span>
 				</div>
 
-				<p class="m-0 text-sm leading-relaxed text-graphite">
+				<p class="m-0 text-sm leading-relaxed text-graphite" data-i18n="contact.cardBody">
 					Podés escribirme por LinkedIn, revisar mis repositorios en GitHub o mandar un mensaje
 					directo desde este formulario conectado al backend en Rust.
 				</p>
@@ -77,41 +77,44 @@ import { PROFILE } from '../data/profile';
 		>
 			<div class="flex flex-col gap-3.5">
 				<div class="flex flex-col gap-1">
-					<label for="visual-name" class="font-display text-xs font-bold text-ink">Nombre</label>
+					<label for="visual-name" class="font-display text-xs font-bold text-ink" data-i18n="contact.name">Nombre</label>
 					<input
 						id="visual-name"
 						type="text"
 						name="name"
 						required
 						placeholder="Tu nombre"
+						data-i18n-placeholder="contact.namePlaceholder"
 						class="comic-field"
 					/>
 				</div>
 				<div class="flex flex-col gap-1">
-					<label for="visual-email" class="font-display text-xs font-bold text-ink">Email</label>
+					<label for="visual-email" class="font-display text-xs font-bold text-ink" data-i18n="contact.email">Email</label>
 					<input
 						id="visual-email"
 						type="email"
 						name="email"
 						required
 						placeholder="tu@email.com"
+						data-i18n-placeholder="contact.emailPlaceholder"
 						class="comic-field"
 					/>
 				</div>
 				<div class="flex flex-col gap-1">
-					<label for="visual-message" class="font-display text-xs font-bold text-ink">Mensaje</label>
+					<label for="visual-message" class="font-display text-xs font-bold text-ink" data-i18n="contact.message">Mensaje</label>
 					<textarea
 						id="visual-message"
 						name="message"
 						rows={3}
 						required
 						placeholder="Contame sobre tu proyecto, propuesta o consulta"
+						data-i18n-placeholder="contact.messagePlaceholder"
 						class="comic-field"
 					></textarea>
 				</div>
 			</div>
 			<div class="flex flex-wrap items-center gap-3.5 pt-1">
-				<button type="submit" id="visual-submit" class="btn-primary">Enviar mensaje</button>
+				<button type="submit" id="visual-submit" class="btn-primary" data-i18n="contact.submit">Enviar mensaje</button>
 				<span id="visual-feedback" class="text-xs font-semibold text-graphite"></span>
 			</div>
 		</form>

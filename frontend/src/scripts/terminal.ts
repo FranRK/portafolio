@@ -3,6 +3,7 @@ import { PROJECTS, type Project } from '../data/projects';
 import { type GithubRepo, fetchGithubRepos } from './api';
 import { attachContactHandler } from './contactForm';
 import { appendLine, createSafeLink } from './dom';
+import { getLanguage, setLanguage, t } from './i18n';
 import { getThemeState, setThemePreference, type ThemePreference } from './theme';
 import { createTypewriter, type TypeSegment } from './typewriter';
 
@@ -14,35 +15,71 @@ const AVAILABLE_COMMANDS = [
 	'stack',
 	'contact',
 	'mode',
+	'lang',
 	'clear',
 	'help'
 ] as const;
 
-const VALID_COMMANDS = new Set<string>([...AVAILABLE_COMMANDS, 'about', 'theme']);
+const VALID_COMMANDS = new Set<string>([...AVAILABLE_COMMANDS, 'about', 'theme', 'idioma']);
 
 interface HelpCommandSpec {
 	keywords: readonly string[];
 	args?: string;
-	description: string;
+	descriptionEs: string;
+	descriptionEn: string;
 }
 
 const HELP_SPECS: readonly HelpCommandSpec[] = [
-	{ keywords: ['whoami', 'quiensoy'], description: 'breve descripción' },
-	{ keywords: ['projects'], args: '[usuario]', description: 'lista repositorios (/api/github)' },
+	{
+		keywords: ['whoami', 'quiensoy'],
+		descriptionEs: 'breve descripción',
+		descriptionEn: 'short summary'
+	},
+	{
+		keywords: ['projects'],
+		args: '[usuario]',
+		descriptionEs: 'lista repositorios (/api/github)',
+		descriptionEn: 'list repositories (/api/github)'
+	},
 	{
 		keywords: ['open'],
 		args: 'github | linkedin',
-		description: 'abre red social en nueva pestaña'
+		descriptionEs: 'abre red social en nueva pestaña',
+		descriptionEn: 'open social link in a new tab'
 	},
 	{
 		keywords: ['open'],
 		args: 'projects <nombre> [--web]',
-		description: 'abre repo de GitHub o página del proyecto'
+		descriptionEs: 'abre repo de GitHub o página del proyecto',
+		descriptionEn: 'open GitHub repo or project article'
 	},
-	{ keywords: ['stack'], description: 'muestra stack técnico' },
-	{ keywords: ['contact'], description: 'despliega formulario de contacto' },
-	{ keywords: ['mode'], args: '<light|dark|system>', description: 'cambia entre modo claro y noche' },
-	{ keywords: ['clear'], description: 'limpia la consola' }
+	{
+		keywords: ['stack'],
+		descriptionEs: 'muestra stack técnico',
+		descriptionEn: 'show technical stack'
+	},
+	{
+		keywords: ['contact'],
+		descriptionEs: 'despliega formulario de contacto',
+		descriptionEn: 'render contact form'
+	},
+	{
+		keywords: ['mode'],
+		args: '<light|dark|system>',
+		descriptionEs: 'cambia entre modo claro y noche',
+		descriptionEn: 'switch light or dark theme'
+	},
+	{
+		keywords: ['lang'],
+		args: '<arg|uk>',
+		descriptionEs: 'cambia el idioma (ARG / UK)',
+		descriptionEn: 'switch language (ARG / UK)'
+	},
+	{
+		keywords: ['clear'],
+		descriptionEs: 'limpia la consola',
+		descriptionEn: 'clear the console'
+	}
 ];
 
 export interface TerminalController {
@@ -98,7 +135,7 @@ export function initTerminal(): TerminalController {
 		toggleTerminalBtn?.setAttribute('aria-expanded', 'true');
 		toggleTerminalBtn?.classList.add('is-active');
 		openTerminalHeroBtn?.setAttribute('aria-expanded', 'true');
-		if (openTerminalHeroBtn) openTerminalHeroBtn.textContent = 'Cerrar consola';
+		if (openTerminalHeroBtn) openTerminalHeroBtn.textContent = t('cover.closeConsole');
 		scrollToBottom();
 		commandInput?.focus({ preventScroll: true });
 	}
@@ -109,7 +146,7 @@ export function initTerminal(): TerminalController {
 		toggleTerminalBtn?.setAttribute('aria-expanded', 'false');
 		toggleTerminalBtn?.classList.remove('is-active');
 		openTerminalHeroBtn?.setAttribute('aria-expanded', 'false');
-		if (openTerminalHeroBtn) openTerminalHeroBtn.textContent = 'Abrir consola';
+		if (openTerminalHeroBtn) openTerminalHeroBtn.textContent = t('cover.openConsole');
 	}
 
 	function toggle(): void {
@@ -206,9 +243,11 @@ export function initTerminal(): TerminalController {
 	}
 
 	async function renderWhoami(container: HTMLElement): Promise<void> {
+		const lang = getLanguage();
 		await typewriter.typeLines(container, [
-			{ text: `${PROFILE.name} — ${PROFILE.role}`, className: 'font-bold text-pop' },
-			...PROFILE.bio.map((paragraph) => ({ text: paragraph, className: 'text-graphite' })),
+			{ text: `${PROFILE.name} — ${t('cover.role', lang)}`, className: 'font-bold text-pop' },
+			{ text: t('cover.bio.0', lang), className: 'text-graphite' },
+			{ text: t('cover.bio.1', lang), className: 'text-graphite' },
 			{
 				text: `github: ${PROFILE.githubUrl} | linkedin: ${PROFILE.linkedinUrl}`,
 				className: 'text-muted'
@@ -282,7 +321,7 @@ export function initTerminal(): TerminalController {
 
 			segments.push({
 				element: descSpan,
-				text: spec.description,
+				text: getLanguage() === 'en' ? spec.descriptionEn : spec.descriptionEs,
 				beforeType: ensureRowMounted
 			});
 		}
@@ -510,14 +549,56 @@ export function initTerminal(): TerminalController {
 			return;
 		}
 
+		const isEn = getLanguage() === 'en';
 		const resolved = setThemePreference(nextPref);
-		const msg =
-			nextPref === 'system'
+		const msg = isEn
+			? nextPref === 'system'
+				? `automatic system theme (${resolved})`
+				: nextPref === 'dark'
+					? 'dark mode enabled (dark)'
+					: 'light mode enabled (light)'
+			: nextPref === 'system'
 				? `tema automático según sistema (${resolved})`
 				: nextPref === 'dark'
 					? 'modo nocturno activado (dark)'
 					: 'modo claro activado (light)';
 		await typewriter.typeLine(container, msg, 'font-semibold text-mint');
+	}
+
+	async function handleLang(container: HTMLElement, args: string[]): Promise<void> {
+		const raw = args[0]?.toLowerCase() ?? '';
+		const current = getLanguage();
+		if (!raw) {
+			const label = current === 'en' ? 'UK (English)' : 'ARG (Español)';
+			await typewriter.typeLines(container, [
+				{
+					text: current === 'en' ? `current language: ${label}` : `idioma actual: ${label}`,
+					className: 'font-semibold text-mint'
+				},
+				{ text: 'uso: lang <arg|uk>', className: 'text-muted' }
+			]);
+			return;
+		}
+
+		if (raw === 'arg' || raw === 'es') {
+			setLanguage('es');
+			await typewriter.typeLine(container, 'idioma cambiado a Español (ARG)', 'font-semibold text-mint');
+			return;
+		}
+
+		if (raw === 'uk' || raw === 'en') {
+			setLanguage('en');
+			await typewriter.typeLine(container, 'language switched to English (UK)', 'font-semibold text-mint');
+			return;
+		}
+
+		await typewriter.typeLine(
+			container,
+			current === 'en'
+				? `invalid language: "${raw}" — usage: lang <arg|uk>`
+				: `idioma inválido: "${raw}" — uso: lang <arg|uk>`,
+			'font-semibold text-crimson'
+		);
 	}
 
 	function renderContact(container: HTMLElement): void {
@@ -631,6 +712,10 @@ export function initTerminal(): TerminalController {
 			case 'mode':
 			case 'theme':
 				await handleMode(body, args);
+				break;
+			case 'lang':
+			case 'idioma':
+				await handleLang(body, args);
 				break;
 			case 'help':
 				await renderHelp(body);

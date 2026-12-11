@@ -1,4 +1,5 @@
 import { type ContactPayload, postContactMessage } from './api';
+import { getLanguage } from './i18n';
 
 type FieldControl = HTMLInputElement | HTMLTextAreaElement;
 
@@ -34,6 +35,7 @@ function validateFields(
 	emailInput: HTMLInputElement,
 	msgInput: HTMLTextAreaElement
 ): FieldControl | null {
+	const isEn = getLanguage() === 'en';
 	const name = nameInput.value.trim();
 	const email = emailInput.value.trim();
 	const message = msgInput.value.trim();
@@ -41,24 +43,24 @@ function validateFields(
 	let firstInvalid: FieldControl | null = null;
 
 	if (!name) {
-		setFieldError(nameInput, 'Completá tu nombre');
+		setFieldError(nameInput, isEn ? 'Enter your name' : 'Completá tu nombre');
 		firstInvalid ??= nameInput;
 	} else {
 		setFieldError(nameInput, null);
 	}
 
 	if (!email) {
-		setFieldError(emailInput, 'Completá tu email');
+		setFieldError(emailInput, isEn ? 'Enter your email' : 'Completá tu email');
 		firstInvalid ??= emailInput;
 	} else if (!EMAIL_PATTERN.test(email)) {
-		setFieldError(emailInput, 'Ingresá un email válido');
+		setFieldError(emailInput, isEn ? 'Enter a valid email' : 'Ingresá un email válido');
 		firstInvalid ??= emailInput;
 	} else {
 		setFieldError(emailInput, null);
 	}
 
 	if (!message) {
-		setFieldError(msgInput, 'Escribí un mensaje');
+		setFieldError(msgInput, isEn ? 'Write a message' : 'Escribí un mensaje');
 		firstInvalid ??= msgInput;
 	} else {
 		setFieldError(msgInput, null);
@@ -87,6 +89,7 @@ export function attachContactHandler(
 
 	form.addEventListener('submit', async (event: SubmitEvent) => {
 		event.preventDefault();
+		const isEn = getLanguage() === 'en';
 
 		const errClass = 'font-semibold text-crimson';
 		const pendingClass = 'font-semibold text-cobalt';
@@ -95,7 +98,9 @@ export function attachContactHandler(
 		const firstInvalid = validateFields(nameInput, emailInput, msgInput);
 		if (firstInvalid) {
 			feedback.className = errClass;
-			feedback.textContent = 'Revisá los campos marcados.';
+			feedback.textContent = isEn
+				? 'Please check the highlighted fields.'
+				: 'Revisá los campos marcados.';
 			firstInvalid.focus();
 			onDone?.();
 			return;
@@ -109,18 +114,20 @@ export function attachContactHandler(
 
 		submitBtn.disabled = true;
 		feedback.className = pendingClass;
-		feedback.textContent = 'Enviando...';
+		feedback.textContent = isEn ? 'Sending...' : 'Enviando...';
 
 		try {
 			await postContactMessage(payload);
 			feedback.className = okClass;
-			feedback.textContent = 'Mensaje enviado correctamente.';
+			feedback.textContent = isEn
+				? 'Message sent successfully.'
+				: 'Mensaje enviado correctamente.';
 			form.reset();
 			for (const control of [nameInput, emailInput, msgInput]) {
 				setFieldError(control, null);
 			}
 		} catch (error) {
-			const message = error instanceof Error ? error.message : 'Error al enviar';
+			const message = error instanceof Error ? error.message : isEn ? 'Send error' : 'Error al enviar';
 			feedback.className = errClass;
 			feedback.textContent = `Error: ${message}`;
 		} finally {

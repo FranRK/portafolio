@@ -1,4 +1,5 @@
 import { isEditableTarget } from './dom';
+import { getLanguage, onLanguageChange } from './i18n';
 
 const SPREAD_ORDER = ['sobre-mi', 'proyectos', 'stack', 'contacto'] as const;
 const FLIP_CLASSES = [
@@ -83,7 +84,8 @@ export function initMagazineSpreads(): void {
 		if (counterEl) {
 			const currentLabel = String(activeIndex + 1).padStart(2, '0');
 			const totalLabel = String(spreadIds.length).padStart(2, '0');
-			counterEl.textContent = `Pliego ${currentLabel} / ${totalLabel}`;
+			const prefix = getLanguage() === 'en' ? 'Spread' : 'Pliego';
+			counterEl.textContent = `${prefix} ${currentLabel} / ${totalLabel}`;
 		}
 
 		if (prevBtn) prevBtn.disabled = activeIndex <= 0;
@@ -181,6 +183,15 @@ export function initMagazineSpreads(): void {
 		} else if (event.key === 'ArrowLeft') {
 			event.preventDefault();
 			stepSpread(-1);
+		}
+	});
+
+	onLanguageChange((lang) => {
+		if (counterEl && activeIndex >= 0) {
+			const currentLabel = String(activeIndex + 1).padStart(2, '0');
+			const totalLabel = String(spreadIds.length).padStart(2, '0');
+			const prefix = lang === 'en' ? 'Spread' : 'Pliego';
+			counterEl.textContent = `${prefix} ${currentLabel} / ${totalLabel}`;
 		}
 	});
 

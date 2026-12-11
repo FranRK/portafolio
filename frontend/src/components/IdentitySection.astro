@@ -11,7 +11,7 @@ import { PROFILE } from '../data/profile';
 		<article class="comic-panel relative flex flex-col gap-5 overflow-hidden p-6 sm:p-7">
 			<div class="flex flex-col gap-4">
 				<div class="flex flex-wrap items-center justify-between gap-2">
-					<span class="comic-tag -rotate-1">PORTADA · SOFTWARE &amp; SISTEMAS</span>
+					<span class="comic-tag -rotate-1" data-i18n="cover.tag">PORTADA · SOFTWARE &amp; SISTEMAS</span>
 					<span class="font-display text-xs font-extrabold tracking-wide text-cobalt">
 						BAHÍA BLANCA · UNS
 					</span>
@@ -21,18 +21,18 @@ import { PROFILE } from '../data/profile';
 					<h1 class="m-0 font-display text-[clamp(32px,4.4vw,54px)] leading-[1.03] font-extrabold tracking-tight text-ink">
 						{PROFILE.name}
 					</h1>
-					<p class="m-0 font-display text-lg font-bold text-pop sm:text-xl">
+					<p class="m-0 font-display text-lg font-bold text-pop sm:text-xl" data-i18n="cover.role">
 						{PROFILE.role}
 					</p>
 				</div>
 
 				<div class="flex max-w-[60ch] flex-col gap-2.5 text-sm leading-relaxed text-graphite sm:text-[15px]">
-					{PROFILE.bio.map((paragraph) => <p class="m-0">{paragraph}</p>)}
+					{PROFILE.bio.map((paragraph, index) => <p class="m-0" data-i18n={`cover.bio.${index}`}>{paragraph}</p>)}
 				</div>
 			</div>
 
 			<div class="flex flex-wrap items-center gap-2.5 border-t-2 border-ink/15 pt-4">
-				<a href="#proyectos" data-go-spread="proyectos" class="btn-primary">
+				<a href="#proyectos" data-go-spread="proyectos" class="btn-primary" data-i18n="cover.explore">
 					Explorar proyectos →
 				</a>
 				<a
@@ -57,6 +57,7 @@ import { PROFILE } from '../data/profile';
 					class="btn-secondary"
 					aria-expanded="false"
 					aria-controls="terminal-panel"
+					data-i18n="cover.openConsole"
 				>
 					Abrir consola
 				</button>
@@ -66,15 +67,15 @@ import { PROFILE } from '../data/profile';
 		<div class="flex flex-col gap-4">
 			<aside class="comic-panel flex flex-col overflow-hidden shadow-comic-cobalt" aria-label="Datos principales">
 				<div class="flex items-center justify-between border-b-2 border-ink bg-comic px-4 py-2">
-					<span class="font-display text-xs font-extrabold tracking-wide text-stamp">
+					<span class="font-display text-xs font-extrabold tracking-wide text-stamp" data-i18n="cover.cardTitle">
 						FICHA DEL AUTOR
 					</span>
-					<span class="font-display text-xs font-bold text-stamp">REV. 2026</span>
+					<span class="font-display text-xs font-bold text-stamp" data-i18n="cover.cardRev">REV. 2026</span>
 				</div>
 				<dl class="m-0 flex flex-col gap-3 p-4 text-[13px]">
 					<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[92px_minmax(0,1fr)] sm:gap-2">
-						<dt class="font-bold text-pop">carrera</dt>
-						<dd class="m-0 break-words text-ink">{PROFILE.role}</dd>
+						<dt class="font-bold text-pop" data-i18n="cover.field.degree">carrera</dt>
+						<dd class="m-0 break-words text-ink" data-i18n="cover.role">{PROFILE.role}</dd>
 					</div>
 					<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[92px_minmax(0,1fr)] sm:gap-2">
 						<dt class="font-bold text-pop">linkedin</dt>
@@ -93,7 +94,7 @@ import { PROFILE } from '../data/profile';
 						</dd>
 					</div>
 					<div class="grid grid-cols-1 gap-0.5 sm:grid-cols-[92px_minmax(0,1fr)] sm:gap-2">
-						<dt class="font-bold text-pop">entorno</dt>
+						<dt class="font-bold text-pop" data-i18n="cover.field.stack">entorno</dt>
 						<dd class="m-0 break-words font-medium text-graphite">Rust / Axum + Astro</dd>
 					</div>
 				</dl>
@@ -101,10 +102,10 @@ import { PROFILE } from '../data/profile';
 
 			<div class="comic-panel flex flex-1 flex-col justify-between gap-3 bg-panel-cobalt p-5 text-on-panel shadow-comic-yellow">
 				<div class="flex flex-col gap-1.5">
-					<span class="inline-block w-fit border-2 border-ink bg-comic px-2 py-0.5 font-display text-[11px] font-extrabold text-stamp">
+					<span class="inline-block w-fit border-2 border-ink bg-comic px-2 py-0.5 font-display text-[11px] font-extrabold text-stamp" data-i18n="cover.issueBadge">
 						EN ESTE NÚMERO
 					</span>
-					<p class="m-0 font-display text-lg leading-snug font-bold">
+					<p class="m-0 font-display text-lg leading-snug font-bold" data-i18n="cover.issueCopy">
 						5 proyectos reales con demos en vivo, capturas interactivas y modo Dev oculto.
 					</p>
 				</div>
@@ -113,6 +114,7 @@ import { PROFILE } from '../data/profile';
 					<a
 						href="#proyectos"
 						data-go-spread="proyectos"
+						data-i18n="cover.issueCta"
 						class="shrink-0 whitespace-nowrap border-2 border-ink bg-sheet px-2.5 py-1 font-display text-xs font-extrabold text-ink no-underline shadow-comic-xs hover:bg-comic hover:text-stamp hover:no-underline"
 					>
 						Pasar al pliego 02 →

@@ -1,3 +1,5 @@
+import { getLanguage, onLanguageChange } from './i18n';
+
 export type ThemePreference = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
 
@@ -43,13 +45,27 @@ function syncThemeToggleButton(resolved: ResolvedTheme, preference: ThemePrefere
 	if (!toggleBtn) return;
 
 	const isDark = resolved === 'dark';
+	const isEn = getLanguage() === 'en';
 	toggleBtn.setAttribute('aria-pressed', String(isDark));
-	toggleBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo día' : 'Cambiar a modo noche');
+	toggleBtn.setAttribute(
+		'aria-label',
+		isEn
+			? isDark
+				? 'Switch to light mode'
+				: 'Switch to dark mode'
+			: isDark
+				? 'Cambiar a modo día'
+				: 'Cambiar a modo noche'
+	);
 	toggleBtn.setAttribute(
 		'title',
-		preference === 'system'
-			? `Tema siguiendo el sistema (${isDark ? 'nocturno' : 'claro'})`
-			: `Tema manual (${isDark ? 'nocturno' : 'claro'})`
+		isEn
+			? preference === 'system'
+				? `Following system theme (${isDark ? 'dark' : 'light'})`
+				: `Manual theme (${isDark ? 'dark' : 'light'})`
+			: preference === 'system'
+				? `Tema siguiendo el sistema (${isDark ? 'nocturno' : 'claro'})`
+				: `Tema manual (${isDark ? 'nocturno' : 'claro'})`
 	);
 }
 
@@ -155,4 +171,9 @@ export function initTheme(): void {
 			}
 		});
 	}
+
+	onLanguageChange(() => {
+		const state = getThemeState();
+		syncThemeToggleButton(state.resolved, state.preference);
+	});
 }

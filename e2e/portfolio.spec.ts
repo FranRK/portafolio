@@ -105,11 +105,16 @@ test.describe('Portfolio Terminal E2E', () => {
 
     // Toggle night mode from TopBar icon-only button (positioned right after Consola) with equal height
     await expect(page.locator('#toggle-terminal-btn + #toggle-theme-btn')).toBeVisible();
+    await expect(page.locator('#toggle-theme-btn + #toggle-lang-btn')).toBeVisible();
     const terminalBox = await page.locator('#toggle-terminal-btn').boundingBox();
     const themeBox = await page.locator('#toggle-theme-btn').boundingBox();
+    const langBox = await page.locator('#toggle-lang-btn').boundingBox();
     expect(terminalBox).not.toBeNull();
     expect(themeBox).not.toBeNull();
+    expect(langBox).not.toBeNull();
     expect(Math.abs((themeBox?.height ?? 0) - (terminalBox?.height ?? 0))).toBeLessThanOrEqual(1);
+    expect(Math.abs((langBox?.height ?? 0) - (terminalBox?.height ?? 0))).toBeLessThanOrEqual(1);
+
     await expect(page.locator('#toggle-theme-btn')).toHaveText('');
     await expect(page.locator('#toggle-theme-btn')).toHaveAttribute('aria-label', 'Cambiar a modo noche');
     await expect(page.locator('#toggle-theme-btn .theme-moon')).toHaveCSS('opacity', '1');
@@ -122,6 +127,27 @@ test.describe('Portfolio Terminal E2E', () => {
     await page.locator('#toggle-theme-btn').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await expect(page.locator('#toggle-theme-btn')).toHaveAttribute('aria-label', 'Cambiar a modo noche');
+
+    // Toggle language ARG (es) <-> UK (en) from TopBar button
+    await expect(page.locator('#lang-toggle-code')).toHaveText('ARG');
+    await expect(page.locator('#toggle-lang-btn .lang-flag-arg')).toBeVisible();
+    await expect(page.locator('#toggle-lang-btn .lang-flag-uk')).toBeHidden();
+    await page.locator('#toggle-lang-btn').click();
+    await expect(page.locator('html')).toHaveAttribute('data-lang', 'en');
+    await expect(page.locator('#lang-toggle-code')).toHaveText('UK');
+    await expect(page.locator('#toggle-lang-btn .lang-flag-uk')).toBeVisible();
+    await expect(page.locator('#toggle-lang-btn .lang-flag-arg')).toBeHidden();
+    await expect(page.locator('#health-text')).toContainText('OK · portfolio-backend');
+    await expect(page.locator('#toggle-terminal-btn')).toHaveText('Console');
+    await expect(page.locator('#spread-counter')).toHaveText('Spread 01 / 04');
+    await expect(page.locator('a[data-go-spread="proyectos"]').first()).toHaveText('Explore projects →');
+    await page.locator('#toggle-lang-btn').click();
+    await expect(page.locator('html')).toHaveAttribute('data-lang', 'es');
+    await expect(page.locator('#lang-toggle-code')).toHaveText('ARG');
+    await expect(page.locator('#toggle-lang-btn .lang-flag-arg')).toBeVisible();
+    await expect(page.locator('#toggle-lang-btn .lang-flag-uk')).toBeHidden();
+    await expect(page.locator('#toggle-terminal-btn')).toHaveText('Consola');
+    await expect(page.locator('#spread-counter')).toHaveText('Pliego 01 / 04');
 
     // Open optional terminal drawer via topbar toggle button
     await page.locator('#toggle-terminal-btn').click();
