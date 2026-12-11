@@ -1,5 +1,4 @@
 ---
-import LanguageToggle from '../../components/LanguageToggle.astro';
 import TerminalDrawer from '../../components/TerminalDrawer.astro';
 import TopBar from '../../components/TopBar.astro';
 import { PROFILE } from '../../data/profile';
@@ -223,14 +222,11 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 			</main>
 
 			<footer class="w-full border-t-2 border-ink bg-sheet">
-				<div class="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs sm:px-8 md:px-10">
+				<div class="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-3 px-4 py-3 text-xs sm:px-8 md:px-10">
 					<span class="font-display font-bold text-ink" data-i18n="detail.footerEdition">REVISTA {PROFILE.shortHandle.toUpperCase()} · EDICIÓN 2026</span>
-					<div class="flex items-center gap-2.5">
-						<LanguageToggle />
-						<a href="/#proyectos" class="btn-secondary h-7 px-3 py-0 text-xs leading-none" data-i18n="detail.backZine">
-							← Volver a la revista
-						</a>
-					</div>
+					<a href="/#proyectos" class="btn-secondary h-7 px-3 py-0 text-xs leading-none" data-i18n="detail.backZine">
+						← Volver a la revista
+					</a>
 				</div>
 			</footer>
 

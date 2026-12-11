@@ -24,10 +24,6 @@ test.describe('Portfolio Terminal E2E', () => {
       );
     });
 
-    const healthResponsePromise = page.waitForResponse(
-      (res) => res.url().includes('/api/health') && res.request().method() === 'GET'
-    );
-
     await page.goto('/');
 
     // Work in progress modal appears on entry and can be dismissed
@@ -45,14 +41,13 @@ test.describe('Portfolio Terminal E2E', () => {
     await expect(page.locator('#spread-counter')).toHaveText('Pliego 01 / 04');
     await expect(page.locator('#proyectos')).toBeHidden();
 
-    // Live /api/health status check
-    const healthResponse = await healthResponsePromise;
+    // Verify backend /api/health endpoint is ok and UI pill was removed
+    await expect(page.locator('#health-dot')).toHaveCount(0);
+    await expect(page.locator('#health-text')).toHaveCount(0);
+    const healthResponse = await page.request.get('/api/health');
     expect(healthResponse.status()).toBe(200);
     const healthJson = (await healthResponse.json()) as { status: string; service: string };
     expect(healthJson).toEqual({ status: 'ok', service: 'portfolio-backend' });
-
-    await expect(page.locator('#health-dot')).toHaveClass(/is-online/);
-    await expect(page.locator('#health-text')).toContainText('OK · portfolio-backend');
 
     // Flip to Proyectos spread (Pliego 02) via bottom/magazine navigation
     await page.locator('#next-spread-btn').click();
@@ -103,13 +98,14 @@ test.describe('Portfolio Terminal E2E', () => {
     await page.locator('#open-terminal-hero-btn').click();
     await expect(page.locator('#terminal-panel')).toBeHidden();
 
-    // Toggle night mode from TopBar icon-only button (positioned right after Consola) with equal height
+    // Toggle night mode from TopBar icon-only button and language button right after it (same height)
     await expect(page.locator('#toggle-terminal-btn + #toggle-theme-btn')).toBeVisible();
-    await expect(page.locator('header #toggle-lang-btn')).toHaveCount(0);
-    await expect(page.locator('footer #toggle-lang-btn')).toBeVisible();
+    await expect(page.locator('#toggle-theme-btn + #toggle-lang-btn')).toBeVisible();
+    await expect(page.locator('header #toggle-lang-btn')).toBeVisible();
+    await expect(page.locator('footer #toggle-lang-btn')).toHaveCount(0);
     const terminalBox = await page.locator('#toggle-terminal-btn').boundingBox();
     const themeBox = await page.locator('#toggle-theme-btn').boundingBox();
-    const langBox = await page.locator('footer #toggle-lang-btn').boundingBox();
+    const langBox = await page.locator('header #toggle-lang-btn').boundingBox();
     expect(terminalBox).not.toBeNull();
     expect(themeBox).not.toBeNull();
     expect(langBox).not.toBeNull();
@@ -138,7 +134,6 @@ test.describe('Portfolio Terminal E2E', () => {
     await expect(page.locator('#lang-toggle-code')).toHaveText('UK');
     await expect(page.locator('#toggle-lang-btn .lang-flag-uk')).toBeVisible();
     await expect(page.locator('#toggle-lang-btn .lang-flag-arg')).toBeHidden();
-    await expect(page.locator('#health-text')).toContainText('OK · portfolio-backend');
     await expect(page.locator('#toggle-terminal-btn')).toHaveText('Console');
     await expect(page.locator('#spread-counter')).toHaveText('Spread 01 / 04');
     await expect(page.locator('a[data-go-spread="proyectos"]').first()).toHaveText('Explore projects →');
@@ -282,7 +277,7 @@ test.describe('Portfolio Terminal E2E', () => {
     await page.locator('#projects-showcase a[href="/proyectos/portafolio"]').first().click();
     await expect(page).toHaveURL(/\/proyectos\/portafolio\/?$/);
     await expect(page.getByRole('heading', { level: 1, name: 'portafolio' })).toBeVisible();
-    await expect(page.locator('#health-text')).toContainText('OK · portfolio-backend');
+    await expect(page.locator('header #toggle-lang-btn')).toBeVisible();
     await page.getByRole('link', { name: '← Volver a proyectos' }).click();
     await expect(page).toHaveURL(/\/#proyectos$/);
     await page.locator('#close-wip-btn').click();

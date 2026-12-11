@@ -1,5 +1,6 @@
 ---
 import { PROFILE } from '../data/profile';
+import LanguageToggle from './LanguageToggle.astro';
 
 interface Props {
 	activeSection?: 'sobre-mi' | 'proyectos' | 'stack' | 'contacto';
@@ -153,13 +154,7 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 					</svg>
 				</span>
 			</button>
-			<div
-				class="inline-flex h-7 items-center gap-1.5 border-2 border-ink bg-paper px-2 text-xs leading-none text-graphite"
-				title="Estado del backend en vivo"
-			>
-				<span id="health-dot" class="health-dot size-2 shrink-0 border border-ink bg-comic" aria-hidden="true"></span>
-				<span id="health-text" class="health-text font-semibold text-ink" data-i18n="topbar.healthChecking">comprobando /api/health</span>
-			</div>
+			<LanguageToggle />
 		</div>
 	</div>
 </header>

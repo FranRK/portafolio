@@ -1,7 +1,6 @@
 import { attachContactHandler } from './contactForm';
 import { initLanguage } from './i18n';
 import { initMagazineSpreads } from './magazine';
-import { refreshHealth } from './showcase';
 import { initTerminal } from './terminal';
 import { initTheme } from './theme';
 import { initCommandTicker } from './ticker';
@@ -114,9 +113,4 @@ export function initPortfolio(): void {
 			visualFeedback
 		);
 	}
-
-	void refreshHealth();
-	window.setInterval(() => {
-		void refreshHealth();
-	}, 30000);
 }

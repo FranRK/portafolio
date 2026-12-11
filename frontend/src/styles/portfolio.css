@@ -548,22 +548,6 @@
 	}
 }
 
-.health-dot.is-online {
-	background-color: var(--color-mint);
-}
-
-.health-dot.is-offline {
-	background-color: var(--color-crimson);
-}
-
-.health-text.is-online {
-	color: var(--color-mint);
-}
-
-.health-text.is-offline {
-	color: var(--color-crimson);
-}
-
 .shell-toggle-btn.is-active {
 	background-color: var(--color-comic);
 	border-color: var(--color-ink);
