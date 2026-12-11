@@ -572,6 +572,74 @@
 	transform: translate(1px, 1px);
 }
 
+/* Dynamic comic Moon / Sun toggle icon */
+.theme-moon,
+.theme-sun {
+	transition:
+		transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+		opacity 0.24s ease;
+}
+
+.theme-moon-body {
+	fill: var(--color-comic);
+	stroke: var(--color-stamp);
+}
+
+.theme-moon-star,
+.theme-moon-dot {
+	fill: var(--color-pop);
+	transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+	transform-origin: center;
+}
+
+.theme-sun-core {
+	fill: var(--color-comic);
+	stroke: var(--color-stamp);
+}
+
+.theme-sun-highlight {
+	fill: var(--color-pop);
+}
+
+.theme-sun-rays {
+	stroke: var(--color-ink);
+	transform-origin: 12px 12px;
+	transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#toggle-theme-btn:hover .theme-sun-rays {
+	stroke: var(--color-stamp);
+	transform: rotate(45deg);
+}
+
+#toggle-theme-btn:hover .theme-moon {
+	transform: rotate(-12deg) scale(1.08);
+}
+
+#toggle-theme-btn:hover .theme-moon-star {
+	transform: scale(1.22) rotate(18deg);
+}
+
+:root:not([data-theme='dark']) .theme-moon {
+	opacity: 1;
+	transform: rotate(-6deg) scale(1);
+}
+
+:root:not([data-theme='dark']) .theme-sun {
+	opacity: 0;
+	transform: rotate(75deg) scale(0.45);
+}
+
+:root[data-theme='dark'] .theme-moon {
+	opacity: 0;
+	transform: rotate(-75deg) scale(0.45);
+}
+
+:root[data-theme='dark'] .theme-sun {
+	opacity: 1;
+	transform: rotate(0deg) scale(1);
+}
+
 .ticker-viewport {
 	overflow: hidden;
 }
@@ -597,7 +665,12 @@
 		animation: none;
 	}
 
-	.ticker-text {
+	.ticker-text,
+	.theme-moon,
+	.theme-sun,
+	.theme-moon-star,
+	.theme-moon-dot,
+	.theme-sun-rays {
 		transition: none;
 	}
 }

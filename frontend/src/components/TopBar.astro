@@ -111,11 +111,41 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 			<button
 				type="button"
 				id="toggle-theme-btn"
-				class="btn-secondary px-2.5 py-1 text-xs"
+				class="btn-secondary group px-2.5 py-1 text-xs"
 				aria-pressed="false"
 				title="Cambiar entre modo claro y modo noche"
 			>
-				Modo noche
+				<span class="theme-celestial relative inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center" aria-hidden="true">
+					<svg class="theme-moon absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 24 24">
+						<path
+							class="theme-moon-body"
+							d="M19.8 14.5A8.2 8.2 0 0 1 9.5 4.2a8.4 8.4 0 1 0 10.3 10.3Z"
+							stroke-width="2.2"
+							stroke-linejoin="round"
+							stroke-linecap="round"
+						/>
+						<path
+							class="theme-moon-star"
+							d="M17.5 3.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"
+						/>
+						<circle class="theme-moon-dot" cx="20.2" cy="10.2" r="1.15" />
+					</svg>
+					<svg class="theme-sun absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 24 24">
+						<g class="theme-sun-rays" stroke-width="2.4" stroke-linecap="round">
+							<line x1="12" y1="1.8" x2="12" y2="4.3" />
+							<line x1="12" y1="19.7" x2="12" y2="22.2" />
+							<line x1="1.8" y1="12" x2="4.3" y2="12" />
+							<line x1="19.7" y1="12" x2="22.2" y2="12" />
+							<line x1="4.8" y1="4.8" x2="6.6" y2="6.6" />
+							<line x1="17.4" y1="17.4" x2="19.2" y2="19.2" />
+							<line x1="19.2" y1="4.8" x2="17.4" y2="6.6" />
+							<line x1="6.6" y1="17.4" x2="4.8" y2="19.2" />
+						</g>
+						<circle class="theme-sun-core" cx="12" cy="12" r="5" stroke-width="2.2" />
+						<circle class="theme-sun-highlight" cx="10.4" cy="10.4" r="1.1" />
+					</svg>
+				</span>
+				<span id="theme-toggle-label">Modo noche</span>
 			</button>
 			<div
 				class="inline-flex items-center gap-1.5 border-2 border-ink bg-paper px-2 py-0.5 text-xs text-graphite"
