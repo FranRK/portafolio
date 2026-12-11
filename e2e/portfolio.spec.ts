@@ -105,10 +105,11 @@ test.describe('Portfolio Terminal E2E', () => {
 
     // Toggle night mode from TopBar icon-only button (positioned right after Consola) with equal height
     await expect(page.locator('#toggle-terminal-btn + #toggle-theme-btn')).toBeVisible();
-    await expect(page.locator('#toggle-theme-btn + #toggle-lang-btn')).toBeVisible();
+    await expect(page.locator('header #toggle-lang-btn')).toHaveCount(0);
+    await expect(page.locator('footer #toggle-lang-btn')).toBeVisible();
     const terminalBox = await page.locator('#toggle-terminal-btn').boundingBox();
     const themeBox = await page.locator('#toggle-theme-btn').boundingBox();
-    const langBox = await page.locator('#toggle-lang-btn').boundingBox();
+    const langBox = await page.locator('footer #toggle-lang-btn').boundingBox();
     expect(terminalBox).not.toBeNull();
     expect(themeBox).not.toBeNull();
     expect(langBox).not.toBeNull();
