@@ -58,6 +58,7 @@ import { PROFILE } from '../data/profile';
 
 		<form
 			id="visual-contact-form"
+			novalidate
 			class="comic-panel flex flex-col justify-between gap-3.5 p-6 shadow-comic-pop"
 		>
 			<div class="flex flex-col gap-3.5">
@@ -69,7 +70,7 @@ import { PROFILE } from '../data/profile';
 						name="name"
 						required
 						placeholder="Tu nombre"
-						class="w-full border-2 border-ink bg-paper px-3 py-2 text-[13px] text-ink placeholder:text-muted focus:bg-sheet"
+						class="comic-field"
 					/>
 				</div>
 				<div class="flex flex-col gap-1">
@@ -80,7 +81,7 @@ import { PROFILE } from '../data/profile';
 						name="email"
 						required
 						placeholder="tu@email.com"
-						class="w-full border-2 border-ink bg-paper px-3 py-2 text-[13px] text-ink placeholder:text-muted focus:bg-sheet"
+						class="comic-field"
 					/>
 				</div>
 				<div class="flex flex-col gap-1">
@@ -91,7 +92,7 @@ import { PROFILE } from '../data/profile';
 						rows={3}
 						required
 						placeholder="Contame sobre tu proyecto, propuesta o consulta"
-						class="w-full border-2 border-ink bg-paper px-3 py-2 text-[13px] text-ink placeholder:text-muted focus:bg-sheet"
+						class="comic-field"
 					></textarea>
 				</div>
 			</div>

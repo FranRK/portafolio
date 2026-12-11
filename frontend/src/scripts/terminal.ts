@@ -522,11 +522,11 @@ export function initTerminal(): TerminalController {
 
 	function renderContact(container: HTMLElement): void {
 		const form = document.createElement('form');
+		form.noValidate = true;
 		form.className = 'contact-form mt-1 flex max-w-[540px] flex-col gap-2.5 py-2';
 
 		const uid = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-		const inputClasses =
-			'w-full border-2 border-dashed border-ink bg-notebook px-2.5 py-1.5 font-hand text-[15px] text-ink placeholder:text-muted focus:bg-sheet';
+		const inputClasses = 'notebook-field';
 
 		const nameField = document.createElement('div');
 		nameField.className = 'flex flex-col gap-1';

@@ -97,8 +97,80 @@
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--color-cobalt);
+		outline: 3px solid var(--color-pop);
 		outline-offset: 2px;
+	}
+
+	::selection {
+		background-color: var(--color-comic);
+		color: var(--color-stamp);
+	}
+
+	input,
+	textarea,
+	button,
+	select {
+		font: inherit;
+		caret-color: var(--color-pop);
+	}
+}
+
+/* Custom Pop-Comic Scrollbar */
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+::-webkit-scrollbar-track {
+	background-color: var(--color-paper);
+	border-left: 2px solid var(--color-ink);
+	border-top: 2px solid var(--color-ink);
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: var(--color-comic);
+	border: 2px solid var(--color-ink);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background-color: var(--color-pop);
+}
+
+::-webkit-scrollbar-thumb:active {
+	background-color: var(--color-cobalt);
+}
+
+::-webkit-scrollbar-corner {
+	background-color: var(--color-ink);
+}
+
+.notebook-paper::-webkit-scrollbar {
+	width: 10px;
+}
+
+.notebook-paper::-webkit-scrollbar-track {
+	background-color: var(--color-notebook);
+	border-left: 2px dashed var(--color-ink);
+	border-top: none;
+}
+
+.notebook-paper::-webkit-scrollbar-thumb {
+	background-color: var(--color-pop);
+	border: 2px solid var(--color-ink);
+}
+
+.notebook-paper::-webkit-scrollbar-thumb:hover {
+	background-color: var(--color-comic);
+}
+
+@supports (-moz-appearance: none) {
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-comic) var(--color-paper);
+	}
+
+	.notebook-paper {
+		scrollbar-color: var(--color-pop) var(--color-notebook);
 	}
 }
 
@@ -164,6 +236,93 @@
 			color-mix(in srgb, var(--color-pop) 38%, transparent) 41px,
 			transparent 41px
 		);
+	}
+
+	.comic-field {
+		@apply w-full appearance-none rounded-none border-2 border-ink bg-paper px-3 py-2 text-[13px] text-ink placeholder:text-muted transition-[box-shadow,background-color,border-color,transform] duration-150;
+		outline: none;
+	}
+
+	.comic-field:focus,
+	.comic-field:focus-visible {
+		outline: none;
+		background-color: var(--color-sheet);
+		border-color: var(--color-ink);
+		box-shadow: var(--shadow-comic-sm);
+		transform: translate(-1px, -1px);
+	}
+
+	.comic-field.is-invalid,
+	.comic-field[aria-invalid='true'] {
+		border-color: var(--color-pop);
+		box-shadow: var(--shadow-btn-pop);
+	}
+
+	.notebook-field {
+		@apply w-full appearance-none rounded-none border-2 border-dashed border-ink bg-notebook px-2.5 py-1.5 font-hand text-[15px] text-ink placeholder:text-muted transition-[box-shadow,background-color,border-color] duration-150;
+		outline: none;
+	}
+
+	.notebook-field:focus,
+	.notebook-field:focus-visible {
+		outline: none;
+		background-color: var(--color-sheet);
+		border-style: solid;
+		box-shadow: var(--shadow-comic-xs);
+	}
+
+	.notebook-field.is-invalid,
+	.notebook-field[aria-invalid='true'] {
+		border-style: solid;
+		border-color: var(--color-pop);
+		box-shadow: 2px 2px 0 var(--color-pop);
+	}
+
+	textarea.comic-field,
+	textarea.notebook-field {
+		resize: vertical;
+		min-height: 86px;
+	}
+
+	textarea.comic-field::-webkit-resizer,
+	textarea.notebook-field::-webkit-resizer {
+		background: linear-gradient(
+			135deg,
+			transparent 45%,
+			var(--color-ink) 45%,
+			var(--color-ink) 56%,
+			transparent 56%,
+			transparent 68%,
+			var(--color-pop) 68%,
+			var(--color-pop) 82%,
+			var(--color-ink) 82%
+		);
+	}
+
+	.comic-field:-webkit-autofill,
+	.comic-field:-webkit-autofill:hover,
+	.comic-field:-webkit-autofill:focus {
+		-webkit-text-fill-color: var(--color-ink);
+		box-shadow: 0 0 0 1000px var(--color-paper) inset;
+		transition: background-color 9999s ease-out 0s;
+		caret-color: var(--color-pop);
+	}
+
+	.comic-field:focus:-webkit-autofill {
+		box-shadow: 0 0 0 1000px var(--color-sheet) inset, var(--shadow-comic-sm);
+	}
+
+	.notebook-field:-webkit-autofill,
+	.notebook-field:-webkit-autofill:hover,
+	.notebook-field:-webkit-autofill:focus {
+		-webkit-text-fill-color: var(--color-ink);
+		box-shadow: 0 0 0 1000px var(--color-notebook) inset;
+		transition: background-color 9999s ease-out 0s;
+		caret-color: var(--color-pop);
+	}
+
+	.field-error-badge {
+		@apply inline-flex w-fit items-center gap-1.5 border-2 border-ink bg-comic px-2 py-0.5 font-display text-[11px] font-extrabold text-stamp shadow-comic-xs;
 	}
 }
 

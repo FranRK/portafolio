@@ -200,13 +200,23 @@ test.describe('Portfolio Terminal E2E', () => {
     await page.locator('#close-terminal-btn').click();
     await expect(page.locator('#terminal-panel')).toBeHidden();
 
-    // Flip to Contacto spread (Pliego 04) and submit visual contact form (POST /api/contact)
+    // Flip to Contacto spread (Pliego 04) and verify custom validation + submit visual contact form (POST /api/contact)
     await page.locator('header a[data-spread-tab="contacto"]').click();
     await expect(page.locator('#contacto')).toBeVisible();
     await expect(page.locator('#spread-counter')).toHaveText('Pliego 04 / 04');
+
+    // Empty submission triggers comic custom validation instead of native browser tooltip
+    await page.locator('#visual-submit').click();
+    await expect(page.locator('#visual-name')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('#visual-contact-form [data-field-error]')).toHaveCount(3);
+    await expect(page.locator('#visual-feedback')).toContainText('Revisá los campos marcados.');
+
     await page.locator('#visual-name').fill('Fran Test');
+    await expect(page.locator('#visual-name')).not.toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('#visual-contact-form [data-field-error]')).toHaveCount(2);
     await page.locator('#visual-email').fill('fran@example.com');
     await page.locator('#visual-message').fill('Mensaje E2E desde Playwright');
+    await expect(page.locator('#visual-contact-form [data-field-error]')).toHaveCount(0);
 
     const contactResponsePromise = page.waitForResponse(
       (res) => res.url().includes('/api/contact') && res.request().method() === 'POST'

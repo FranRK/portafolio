@@ -1,5 +1,72 @@
 import { type ContactPayload, postContactMessage } from './api';
 
+type FieldControl = HTMLInputElement | HTMLTextAreaElement;
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function setFieldError(control: FieldControl, message: string | null): void {
+	const wrapper = control.parentElement;
+	if (!wrapper) return;
+
+	const existing = wrapper.querySelector<HTMLElement>('[data-field-error]');
+	if (!message) {
+		control.removeAttribute('aria-invalid');
+		control.classList.remove('is-invalid');
+		existing?.remove();
+		return;
+	}
+
+	control.setAttribute('aria-invalid', 'true');
+	control.classList.add('is-invalid');
+
+	const badge = existing ?? document.createElement('span');
+	badge.setAttribute('data-field-error', 'true');
+	badge.setAttribute('role', 'alert');
+	badge.className = 'field-error-badge mt-1';
+	badge.textContent = `! ${message}`;
+	if (!existing) {
+		wrapper.appendChild(badge);
+	}
+}
+
+function validateFields(
+	nameInput: HTMLInputElement,
+	emailInput: HTMLInputElement,
+	msgInput: HTMLTextAreaElement
+): FieldControl | null {
+	const name = nameInput.value.trim();
+	const email = emailInput.value.trim();
+	const message = msgInput.value.trim();
+
+	let firstInvalid: FieldControl | null = null;
+
+	if (!name) {
+		setFieldError(nameInput, 'Completá tu nombre');
+		firstInvalid ??= nameInput;
+	} else {
+		setFieldError(nameInput, null);
+	}
+
+	if (!email) {
+		setFieldError(emailInput, 'Completá tu email');
+		firstInvalid ??= emailInput;
+	} else if (!EMAIL_PATTERN.test(email)) {
+		setFieldError(emailInput, 'Ingresá un email válido');
+		firstInvalid ??= emailInput;
+	} else {
+		setFieldError(emailInput, null);
+	}
+
+	if (!message) {
+		setFieldError(msgInput, 'Escribí un mensaje');
+		firstInvalid ??= msgInput;
+	} else {
+		setFieldError(msgInput, null);
+	}
+
+	return firstInvalid;
+}
+
 export function attachContactHandler(
 	form: HTMLFormElement,
 	nameInput: HTMLInputElement,
@@ -9,24 +76,36 @@ export function attachContactHandler(
 	feedback: HTMLElement,
 	onDone?: () => void
 ): void {
+	for (const control of [nameInput, emailInput, msgInput]) {
+		control.addEventListener('input', () => {
+			setFieldError(control, null);
+			if (feedback.classList.contains('text-crimson')) {
+				feedback.textContent = '';
+			}
+		});
+	}
+
 	form.addEventListener('submit', async (event: SubmitEvent) => {
 		event.preventDefault();
+
+		const errClass = 'font-semibold text-crimson';
+		const pendingClass = 'font-semibold text-cobalt';
+		const okClass = 'font-semibold text-mint';
+
+		const firstInvalid = validateFields(nameInput, emailInput, msgInput);
+		if (firstInvalid) {
+			feedback.className = errClass;
+			feedback.textContent = 'Revisá los campos marcados.';
+			firstInvalid.focus();
+			onDone?.();
+			return;
+		}
 
 		const payload: ContactPayload = {
 			name: nameInput.value.trim(),
 			email: emailInput.value.trim(),
 			message: msgInput.value.trim()
 		};
-
-		const errClass = 'font-semibold text-crimson';
-		const pendingClass = 'font-semibold text-cobalt';
-		const okClass = 'font-semibold text-mint';
-
-		if (!payload.name || !payload.email || !payload.message) {
-			feedback.className = errClass;
-			feedback.textContent = 'Completá nombre, email y mensaje.';
-			return;
-		}
 
 		submitBtn.disabled = true;
 		feedback.className = pendingClass;
@@ -37,6 +116,9 @@ export function attachContactHandler(
 			feedback.className = okClass;
 			feedback.textContent = 'Mensaje enviado correctamente.';
 			form.reset();
+			for (const control of [nameInput, emailInput, msgInput]) {
+				setFieldError(control, null);
+			}
 		} catch (error) {
 			const message = error instanceof Error ? error.message : 'Error al enviar';
 			feedback.className = errClass;
