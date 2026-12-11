@@ -1,13 +1,74 @@
 ---
 import { PROJECTS } from '../data/projects';
 
-const CARD_SHADOWS = [
-	'shadow-comic-pop',
-	'shadow-comic-yellow',
-	'shadow-comic-cobalt',
-	'shadow-comic-cobalt',
-	'shadow-comic-pop'
-] as const;
+interface CardTheme {
+	panel: string;
+	tag: string;
+	meta: string;
+	title: string;
+	summary: string;
+	divider: string;
+	chip: string;
+	detailBtn: string;
+	repoBtn: string;
+	liveBtn: string;
+	hoverShadow: string;
+}
+
+const CARD_THEMES: readonly CardTheme[] = [
+	{
+		panel: 'bg-panel-pop shadow-comic-yellow',
+		tag: 'border-2 border-ink bg-comic text-stamp',
+		meta: 'text-on-panel/90',
+		title: 'text-on-panel hover:text-comic',
+		summary: 'text-on-panel/95',
+		divider: 'border-on-panel/30',
+		chip: 'border border-ink bg-sticker text-sticker-ink',
+		detailBtn:
+			'border-2 border-ink bg-comic text-stamp shadow-comic-sm hover:bg-sticker hover:text-sticker-ink hover:shadow-comic-md',
+		repoBtn:
+			'border-2 border-ink bg-sticker text-sticker-ink shadow-comic-sm hover:bg-comic hover:text-stamp hover:shadow-comic-md',
+		liveBtn:
+			'border-2 border-ink bg-panel-cobalt text-on-panel shadow-comic-sm hover:bg-comic hover:text-stamp hover:shadow-comic-md',
+		hoverShadow: 'shadow-comic-pop'
+	},
+	{
+		panel: 'bg-comic shadow-comic-cobalt',
+		tag: 'border-2 border-stamp bg-sticker text-sticker-ink',
+		meta: 'text-stamp/80',
+		title: 'text-stamp hover:text-panel-cobalt',
+		summary: 'text-stamp/95',
+		divider: 'border-stamp/20',
+		chip: 'border border-stamp bg-sticker text-sticker-ink',
+		detailBtn:
+			'border-2 border-stamp bg-panel-pop text-on-panel shadow-comic-sm hover:bg-panel-cobalt hover:text-on-panel hover:shadow-comic-md',
+		repoBtn:
+			'border-2 border-stamp bg-sticker text-sticker-ink shadow-comic-sm hover:bg-panel-cobalt hover:text-on-panel hover:shadow-comic-md',
+		liveBtn:
+			'border-2 border-stamp bg-panel-cobalt text-on-panel shadow-comic-sm hover:bg-sticker hover:text-sticker-ink hover:shadow-comic-md',
+		hoverShadow: 'shadow-comic-yellow'
+	},
+	{
+		panel: 'bg-panel-cobalt shadow-comic-yellow',
+		tag: 'border-2 border-ink bg-comic text-stamp',
+		meta: 'text-on-panel/85',
+		title: 'text-on-panel hover:text-comic',
+		summary: 'text-on-panel/95',
+		divider: 'border-on-panel/25',
+		chip: 'border border-ink bg-sticker text-sticker-ink',
+		detailBtn:
+			'border-2 border-ink bg-panel-pop text-on-panel shadow-comic-sm hover:bg-comic hover:text-stamp hover:shadow-comic-md',
+		repoBtn:
+			'border-2 border-ink bg-sticker text-sticker-ink shadow-comic-sm hover:bg-comic hover:text-stamp hover:shadow-comic-md',
+		liveBtn:
+			'border-2 border-ink bg-comic text-stamp shadow-comic-sm hover:bg-sticker hover:text-sticker-ink hover:shadow-comic-md',
+		hoverShadow: 'shadow-comic-cobalt'
+	}
+];
+
+const CARD_THEME_ORDER = [0, 1, 2, 2, 0] as const;
+const CARD_BTN_BASE =
+	'inline-flex cursor-pointer items-center justify-center gap-1.5 px-3 py-1 font-display text-xs font-bold no-underline transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:no-underline active:translate-x-[2px] active:translate-y-[2px] active:shadow-none';
 ---
 
 <section
@@ -39,7 +100,7 @@ const CARD_SHADOWS = [
 					project.hasDetailPage || Boolean(project.repoUrl) || Boolean(project.liveUrl);
 				const screenshots = project.detail?.screenshots ?? [];
 				const gridSpan = index < 3 ? 'md:col-span-2' : 'md:col-span-3';
-				const shadowClass = CARD_SHADOWS[index % CARD_SHADOWS.length];
+				const theme = CARD_THEMES[CARD_THEME_ORDER[index % CARD_THEME_ORDER.length]];
 				const verticalAnchor =
 					index < 3 ? 'top-[calc(100%+10px)]' : 'bottom-[calc(100%+10px)]';
 				const horizontalAnchor =
@@ -51,47 +112,47 @@ const CARD_SHADOWS = [
 
 				return (
 					<article
-						class={`project-card comic-panel group relative flex h-full flex-col justify-between gap-3.5 p-4 transition-all hover:z-30 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-comic-ink-lg focus-within:z-30 ${gridSpan} ${shadowClass}`}
+						class={`project-card comic-panel group relative flex h-full flex-col justify-between gap-3.5 p-4 transition-all hover:z-30 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-comic-ink-lg focus-within:z-30 ${gridSpan} ${theme.panel}`}
 					>
 						<div class="flex flex-col gap-2">
 							<div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-								<span class="border-2 border-ink bg-sheet px-2 py-0.5 font-display text-[11px] font-bold text-ink">
+								<span class={`px-2 py-0.5 font-display text-[11px] font-bold ${theme.tag}`}>
 									{project.category}
 								</span>
-								<span class="font-medium text-muted">
+								<span class={`font-medium ${theme.meta}`}>
 									{project.year} · {project.role}
 								</span>
 							</div>
 
-							<h3 class="m-0 font-display text-xl leading-tight font-extrabold text-ink">
+							<h3 class="m-0 font-display text-xl leading-tight font-extrabold">
 								{primaryHref ? (
 									<a
 										href={primaryHref}
 										target={isExternalPrimary ? '_blank' : undefined}
 										rel={isExternalPrimary ? 'noopener noreferrer' : undefined}
-										class="project-title text-ink hover:text-pop hover:no-underline"
+										class={`project-title hover:no-underline ${theme.title}`}
 									>
 										{project.title}
 									</a>
 								) : (
-									<span class="project-title text-ink">{project.title}</span>
+									<span class={`project-title ${theme.title}`}>{project.title}</span>
 								)}
 							</h3>
 
-							<p class="m-0 text-[13px] leading-relaxed text-graphite">{project.summary}</p>
+							<p class={`m-0 text-[13px] leading-relaxed ${theme.summary}`}>{project.summary}</p>
 						</div>
 
 						<div class="mt-auto flex flex-col gap-2.5">
 							<div class="flex flex-wrap gap-1.5">
 								{project.stack.map((tech) => (
-									<span class="comic-chip">{tech}</span>
+									<span class={`comic-chip ${theme.chip}`}>{tech}</span>
 								))}
 							</div>
 
 							{hasFooterActions && (
-								<div class="flex flex-wrap items-center gap-2 border-t border-ink/15 pt-2.5 text-xs">
+								<div class={`flex flex-wrap items-center gap-2 border-t pt-2.5 text-xs ${theme.divider}`}>
 									{project.hasDetailPage && (
-										<a href={`/proyectos/${project.slug}`} class="btn-primary px-3 py-1 text-xs">
+										<a href={`/proyectos/${project.slug}`} class={`${CARD_BTN_BASE} ${theme.detailBtn}`}>
 											Ver detalle
 										</a>
 									)}
@@ -100,7 +161,7 @@ const CARD_SHADOWS = [
 											href={project.repoUrl}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="btn-secondary px-3 py-1 text-xs"
+											class={`${CARD_BTN_BASE} ${theme.repoBtn}`}
 										>
 											GitHub
 										</a>
@@ -110,7 +171,7 @@ const CARD_SHADOWS = [
 											href={project.liveUrl}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="btn-secondary bg-comic px-3 py-1 text-xs text-stamp"
+											class={`${CARD_BTN_BASE} ${theme.liveBtn}`}
 										>
 											Demo en vivo
 										</a>
@@ -121,7 +182,7 @@ const CARD_SHADOWS = [
 
 						{screenshots.length > 0 && (
 							<div
-								class={`project-hover-preview comic-panel pointer-events-none absolute z-30 hidden w-[min(480px,42vw)] p-2.5 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 md:block ${shadowClass} ${verticalAnchor} ${horizontalAnchor}`}
+								class={`project-hover-preview comic-panel pointer-events-none absolute z-30 hidden w-[min(480px,42vw)] bg-sheet p-2.5 text-ink opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 md:block ${theme.hoverShadow} ${verticalAnchor} ${horizontalAnchor}`}
 								aria-hidden="true"
 							>
 								<div class="mb-2 flex items-center justify-between text-[11px] font-bold text-ink">

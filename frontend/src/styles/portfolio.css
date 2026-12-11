@@ -7,12 +7,16 @@
 	--color-graphite: #454959;
 	--color-muted: #5c6070;
 	--color-pop: #ff2e63;
+	--color-panel-pop: #e11d54;
 	--color-comic: #ffe14d;
 	--color-cobalt: #2563eb;
 	--color-panel-cobalt: #2563eb;
 	--color-mint: #15803d;
 	--color-crimson: #dc2626;
 	--color-stamp: #12131a;
+	--color-sticker: #ffffff;
+	--color-sticker-ink: #12131a;
+	--color-on-panel: #ffffff;
 	--color-shadow-ink: #12131a;
 	--color-notebook: #fffdf5;
 	--color-notebook-prompt: #fff9e8;
