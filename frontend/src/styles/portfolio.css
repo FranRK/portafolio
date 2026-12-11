@@ -330,18 +330,169 @@
 	display: none !important;
 }
 
-.spread-section.is-active {
-	animation: spread-enter 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+.magazine-stage {
+	overflow-x: clip;
 }
 
-@keyframes spread-enter {
+.magazine-book {
+	position: relative;
+}
+
+.spread-section {
+	transform-origin: left center;
+	backface-visibility: hidden;
+	will-change: transform, opacity;
+}
+
+.spread-section.is-flipping-out-forward,
+.spread-section.is-flipping-in-backward {
+	background-color: var(--color-paper);
+	background-image: radial-gradient(
+		color-mix(in srgb, var(--color-ink) 10%, transparent) 1.25px,
+		transparent 1.25px
+	);
+	background-size: 14px 14px;
+	border-left: 3px solid var(--color-ink);
+	border-right: 2px solid color-mix(in srgb, var(--color-ink) 35%, transparent);
+	padding: 0 10px 10px;
+}
+
+.spread-section.is-flipping-out-forward {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	min-height: 100%;
+	z-index: 20;
+	pointer-events: none;
+	box-shadow: 16px 8px 30px color-mix(in srgb, var(--color-ink) 26%, transparent);
+	animation: page-turn-out-forward 0.56s cubic-bezier(0.32, 0.08, 0.22, 1) forwards;
+}
+
+.spread-section.is-flipping-out-forward::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: linear-gradient(
+		to right,
+		color-mix(in srgb, var(--color-ink) 16%, transparent) 0%,
+		transparent 18%,
+		transparent 68%,
+		color-mix(in srgb, var(--color-ink) 18%, transparent) 100%
+	);
+	animation: page-shadow-fade-in 0.56s ease forwards;
+}
+
+.spread-section.is-flipping-in-forward {
+	position: relative;
+	z-index: 10;
+	animation: page-uncover-forward 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.spread-section.is-flipping-in-backward {
+	position: relative;
+	z-index: 20;
+	flex: 1 0 auto;
+	min-height: 100%;
+	box-shadow: 16px 8px 30px color-mix(in srgb, var(--color-ink) 26%, transparent);
+	animation: page-turn-in-backward 0.56s cubic-bezier(0.22, 0.88, 0.3, 1) both;
+}
+
+.spread-section.is-flipping-in-backward::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: linear-gradient(
+		to right,
+		color-mix(in srgb, var(--color-ink) 16%, transparent) 0%,
+		transparent 18%,
+		transparent 68%,
+		color-mix(in srgb, var(--color-ink) 18%, transparent) 100%
+	);
+	animation: page-shadow-fade-out 0.56s ease forwards;
+}
+
+.spread-section.is-staying-under-backward {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 10;
+	pointer-events: none;
+	animation: page-cover-backward 0.56s ease both;
+}
+
+@keyframes page-turn-out-forward {
+	0% {
+		opacity: 1;
+		transform: perspective(2800px) rotateY(0deg) scale(1);
+	}
+	45% {
+		opacity: 1;
+		transform: perspective(2800px) rotateY(-42deg) skewY(-0.8deg) scale(0.92);
+	}
+	82% {
+		opacity: 0.94;
+		transform: perspective(2800px) rotateY(-78deg) skewY(-1.4deg) scale(0.9);
+	}
+	100% {
+		opacity: 0;
+		transform: perspective(2800px) rotateY(-95deg) skewY(-1.6deg) scale(0.88);
+	}
+}
+
+@keyframes page-uncover-forward {
+	0% {
+		filter: brightness(0.9);
+	}
+	100% {
+		filter: brightness(1);
+	}
+}
+
+@keyframes page-turn-in-backward {
+	0% {
+		opacity: 0.85;
+		transform: perspective(2800px) rotateY(-84deg) skewY(-1.4deg) scale(0.9);
+	}
+	48% {
+		opacity: 1;
+		transform: perspective(2800px) rotateY(-36deg) skewY(-0.7deg) scale(0.93);
+	}
+	100% {
+		opacity: 1;
+		transform: perspective(2800px) rotateY(0deg) skewY(0deg) scale(1);
+	}
+}
+
+@keyframes page-cover-backward {
+	0% {
+		opacity: 1;
+		filter: brightness(1);
+	}
+	100% {
+		opacity: 0.55;
+		filter: brightness(0.9);
+	}
+}
+
+@keyframes page-shadow-fade-in {
 	from {
 		opacity: 0;
-		transform: translateX(10px);
 	}
 	to {
 		opacity: 1;
-		transform: translateX(0);
+	}
+}
+
+@keyframes page-shadow-fade-out {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
 	}
 }
 
@@ -386,7 +537,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.spread-section.is-active {
+	.spread-section.is-flipping-out-forward,
+	.spread-section.is-flipping-in-forward,
+	.spread-section.is-flipping-in-backward,
+	.spread-section.is-staying-under-backward {
 		animation: none;
 	}
 
