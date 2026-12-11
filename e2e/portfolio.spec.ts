@@ -103,8 +103,13 @@ test.describe('Portfolio Terminal E2E', () => {
     await page.locator('#open-terminal-hero-btn').click();
     await expect(page.locator('#terminal-panel')).toBeHidden();
 
-    // Toggle night mode from TopBar icon-only button (positioned right after Consola) with comic Moon/Sun
+    // Toggle night mode from TopBar icon-only button (positioned right after Consola) with equal height
     await expect(page.locator('#toggle-terminal-btn + #toggle-theme-btn')).toBeVisible();
+    const terminalBox = await page.locator('#toggle-terminal-btn').boundingBox();
+    const themeBox = await page.locator('#toggle-theme-btn').boundingBox();
+    expect(terminalBox).not.toBeNull();
+    expect(themeBox).not.toBeNull();
+    expect(Math.abs((themeBox?.height ?? 0) - (terminalBox?.height ?? 0))).toBeLessThanOrEqual(1);
     await expect(page.locator('#toggle-theme-btn')).toHaveText('');
     await expect(page.locator('#toggle-theme-btn')).toHaveAttribute('aria-label', 'Cambiar a modo noche');
     await expect(page.locator('#toggle-theme-btn .theme-moon')).toHaveCSS('opacity', '1');

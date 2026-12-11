@@ -81,7 +81,7 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 			</span>
 		</span>
 
-		<div class="flex flex-wrap items-center gap-2.5">
+		<div class="flex flex-wrap items-center gap-2">
 			<a
 				href={PROFILE.linkedinUrl}
 				target="_blank"
@@ -101,7 +101,7 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 			<button
 				type="button"
 				id="toggle-terminal-btn"
-				class="shell-toggle-btn btn-secondary px-2.5 py-1 text-xs"
+				class="shell-toggle-btn btn-secondary h-7 px-2.5 py-0 text-xs leading-none"
 				aria-expanded="false"
 				aria-controls="terminal-panel"
 				title="Abrir o cerrar consola Dev (Ctrl + .)"
@@ -111,12 +111,12 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 			<button
 				type="button"
 				id="toggle-theme-btn"
-				class="btn-secondary group px-2 py-1"
+				class="btn-secondary group h-7 w-7 p-0 leading-none"
 				aria-pressed="false"
 				aria-label="Cambiar a modo noche"
 				title="Cambiar entre modo claro y modo noche"
 			>
-				<span class="theme-celestial relative inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center" aria-hidden="true">
+				<span class="theme-celestial relative inline-flex h-4 w-4 shrink-0 items-center justify-center" aria-hidden="true">
 					<svg class="theme-moon absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 24 24">
 						<path
 							class="theme-moon-body"
@@ -148,7 +148,7 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 				</span>
 			</button>
 			<div
-				class="inline-flex items-center gap-1.5 border-2 border-ink bg-paper px-2 py-0.5 text-xs text-graphite"
+				class="inline-flex h-7 items-center gap-1.5 border-2 border-ink bg-paper px-2 text-xs leading-none text-graphite"
 				title="Estado del backend en vivo"
 			>
 				<span id="health-dot" class="health-dot size-2 shrink-0 border border-ink bg-comic" aria-hidden="true"></span>
