@@ -17,7 +17,7 @@ interface CardTheme {
 
 const CARD_THEMES: readonly CardTheme[] = [
 	{
-		panel: 'bg-panel-pop shadow-comic-yellow',
+		panel: 'bg-panel-pop shadow-comic-yellow hover:shadow-comic-yellow-vibrant',
 		tag: 'border-2 border-ink bg-comic text-stamp',
 		meta: 'text-on-panel/90',
 		title: 'text-on-panel hover:text-comic',
@@ -33,7 +33,7 @@ const CARD_THEMES: readonly CardTheme[] = [
 		hoverShadow: 'shadow-comic-pop'
 	},
 	{
-		panel: 'bg-comic shadow-comic-cobalt',
+		panel: 'bg-comic shadow-comic-cobalt hover:shadow-comic-cobalt-vibrant',
 		tag: 'border-2 border-stamp bg-sticker text-sticker-ink',
 		meta: 'text-stamp/80',
 		title: 'text-stamp hover:text-panel-cobalt',
@@ -49,7 +49,7 @@ const CARD_THEMES: readonly CardTheme[] = [
 		hoverShadow: 'shadow-comic-yellow'
 	},
 	{
-		panel: 'bg-panel-cobalt shadow-comic-yellow',
+		panel: 'bg-panel-cobalt shadow-comic-yellow hover:shadow-comic-yellow-vibrant',
 		tag: 'border-2 border-ink bg-comic text-stamp',
 		meta: 'text-on-panel/85',
 		title: 'text-on-panel hover:text-comic',
@@ -112,7 +112,7 @@ const CARD_BTN_BASE =
 
 				return (
 					<article
-						class={`project-card comic-panel group relative flex h-full flex-col justify-between gap-3.5 p-4 transition-all hover:z-30 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-comic-ink-lg focus-within:z-30 ${gridSpan} ${theme.panel}`}
+						class={`project-card comic-panel group relative flex h-full flex-col justify-between gap-3.5 p-4 transition-all hover:z-30 hover:-translate-x-1 hover:-translate-y-1 focus-within:z-30 ${primaryHref ? 'cursor-pointer' : ''} ${gridSpan} ${theme.panel}`}
 					>
 						<div class="flex flex-col gap-2">
 							<div class="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -130,7 +130,7 @@ const CARD_BTN_BASE =
 										href={primaryHref}
 										target={isExternalPrimary ? '_blank' : undefined}
 										rel={isExternalPrimary ? 'noopener noreferrer' : undefined}
-										class={`project-title hover:no-underline ${theme.title}`}
+										class={`project-title project-card-link hover:no-underline ${theme.title}`}
 										data-i18n={`project.${project.slug}.title`}
 									>
 										{project.title}
@@ -151,7 +151,7 @@ const CARD_BTN_BASE =
 							</div>
 
 							{hasFooterActions && (
-								<div class={`flex flex-wrap items-center gap-2 border-t pt-2.5 text-xs ${theme.divider}`}>
+								<div class={`relative z-10 flex flex-wrap items-center gap-2 border-t pt-2.5 text-xs ${theme.divider}`}>
 									{project.hasDetailPage && (
 										<a href={`/proyectos/${project.slug}`} class={`${CARD_BTN_BASE} ${theme.detailBtn}`} data-i18n="projects.viewDetail">
 											Ver detalle

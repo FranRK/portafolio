@@ -28,6 +28,9 @@
 	--shadow-comic-pop: 6px 6px 0 var(--color-pop);
 	--shadow-comic-yellow: 6px 6px 0 var(--color-comic);
 	--shadow-comic-cobalt: 6px 6px 0 var(--color-cobalt);
+	--shadow-comic-pop-vibrant: 10px 10px 0 #ff0a54;
+	--shadow-comic-yellow-vibrant: 10px 10px 0 #ffea00;
+	--shadow-comic-cobalt-vibrant: 10px 10px 0 #0077ff;
 	--shadow-comic-ink-lg: 8px 8px 0 var(--color-shadow-ink);
 
 	--font-display: 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -337,6 +340,13 @@
 
 	.field-error-badge {
 		@apply inline-flex w-fit items-center gap-1.5 border-2 border-ink bg-comic px-2 py-0.5 font-display text-[11px] font-extrabold text-stamp shadow-comic-xs;
+	}
+
+	.project-card-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
 	}
 
 	.comic-callout {

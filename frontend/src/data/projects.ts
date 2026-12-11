@@ -78,7 +78,7 @@ export const PROJECTS: Project[] = [
 		summary:
 			'Implementación del clásico Mario Bros desarrollada en Java para la Universidad Nacional del Sur, aplicando programación orientada a objetos, físicas básicas, colisiones y gestión de niveles.',
 		category: 'Java · UNS',
-		year: '2025',
+		year: '2024',
 		role: 'Proyecto universitario (UNS)',
 		stack: ['Java', 'POO', 'Arquitectura de juegos', 'Colisiones y entidades'],
 		featured: true,
@@ -180,7 +180,7 @@ export const PROJECTS: Project[] = [
 		summary:
 			'Aplicación web desarrollada en equipo durante la cursada en la UNS, combinando frontend interactivo, integración de servicios y flujo colaborativo con Git.',
 		category: 'Desarrollo Web · UNS',
-		year: '2025',
+		year: '2026',
 		role: 'Desarrollo web en grupo',
 		stack: ['Web Full-Stack', 'HTML/CSS/JS', 'Trabajo colaborativo'],
 		featured: false,

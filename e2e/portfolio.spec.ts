@@ -63,13 +63,17 @@ test.describe('Portfolio Terminal E2E', () => {
     await page.locator('#edition-number-btn').click();
     await expect(page.locator('#edition-easter-egg')).toBeHidden();
 
-    // Curated projects showcase renders selected projects
+    // Curated projects showcase renders selected projects with 2024 for MarioBros-UNS and 2026 for others
     await expect(page.locator('#projects-showcase .project-card')).toHaveCount(5);
     await expect(page.locator('#projects-showcase')).toContainText('EcoAhorro Bahía');
     await expect(page.locator('#projects-showcase')).toContainText('Equipo de EcoAhorro');
 
-    // Hovering EcoAhorro and MarioBros cards reveals their screenshot previews
     const marioCard = page.locator('#projects-showcase .project-card', { hasText: 'MarioBros-UNS' });
+    await expect(marioCard).toContainText('2024');
+    const teamCard = page.locator('#projects-showcase .project-card', { hasText: 'Proyecto Web en Grupo' });
+    await expect(teamCard).toContainText('2026');
+
+    // Hovering EcoAhorro and MarioBros cards reveals screenshot previews and vibrant hover shadow
     await marioCard.hover();
     await expect(marioCard.locator('.project-hover-preview')).toHaveCSS('opacity', '1');
     await expect(marioCard.locator('.project-hover-preview img')).toHaveCount(3);
@@ -283,8 +287,13 @@ test.describe('Portfolio Terminal E2E', () => {
     await page.locator('#close-wip-btn').click();
     await expect(page.locator('#proyectos')).toBeVisible();
 
-    // Navigate to EcoAhorro detail page and verify authors and screenshots
-    await page.locator('#projects-showcase a[href="/proyectos/ecoahorro"]').first().click();
+    // Navigate to EcoAhorro detail page by clicking anywhere on its card body (stretched link)
+    const ecoSummaryBox = await page
+      .locator('#projects-showcase .project-card', { hasText: 'EcoAhorro Bahía' })
+      .locator('p')
+      .boundingBox();
+    expect(ecoSummaryBox).not.toBeNull();
+    await page.mouse.click((ecoSummaryBox?.x ?? 0) + 20, (ecoSummaryBox?.y ?? 0) + 12);
     await expect(page).toHaveURL(/\/proyectos\/ecoahorro\/?$/);
     await expect(page.getByRole('heading', { level: 1, name: 'EcoAhorro Bahía' })).toBeVisible();
     await expect(page.locator('main')).toContainText('Ignacio Tomás Hermida');
