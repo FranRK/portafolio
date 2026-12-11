@@ -9,24 +9,69 @@
 	--color-pop: #ff2e63;
 	--color-comic: #ffe14d;
 	--color-cobalt: #2563eb;
+	--color-panel-cobalt: #2563eb;
 	--color-mint: #15803d;
 	--color-crimson: #dc2626;
+	--color-stamp: #12131a;
+	--color-shadow-ink: #12131a;
 	--color-notebook: #fffdf5;
 	--color-notebook-prompt: #fff9e8;
 
-	--shadow-comic-xs: 2px 2px 0 var(--color-ink);
-	--shadow-comic-sm: 3px 3px 0 var(--color-ink);
-	--shadow-comic-md: 4px 4px 0 var(--color-ink);
+	--shadow-comic-xs: 2px 2px 0 var(--color-shadow-ink);
+	--shadow-comic-sm: 3px 3px 0 var(--color-shadow-ink);
+	--shadow-comic-md: 4px 4px 0 var(--color-shadow-ink);
 	--shadow-btn-pop: 4px 4px 0 var(--color-pop);
 	--shadow-comic-pop: 6px 6px 0 var(--color-pop);
 	--shadow-comic-yellow: 6px 6px 0 var(--color-comic);
 	--shadow-comic-cobalt: 6px 6px 0 var(--color-cobalt);
-	--shadow-comic-ink-lg: 8px 8px 0 var(--color-ink);
+	--shadow-comic-ink-lg: 8px 8px 0 var(--color-shadow-ink);
 
 	--font-display: 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 	--font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	--font-hand: 'Patrick Hand', cursive, sans-serif;
+}
+
+:root {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	--color-paper: #12141c;
+	--color-sheet: #1b1e2b;
+	--color-ink: #f4f3ee;
+	--color-graphite: #cbd0df;
+	--color-muted: #9aa2ba;
+	--color-pop: #ff3b6e;
+	--color-comic: #ffe14d;
+	--color-cobalt: #60a5fa;
+	--color-panel-cobalt: #1d4ed8;
+	--color-mint: #4ade80;
+	--color-crimson: #f87171;
+	--color-notebook: #181b27;
+	--color-notebook-prompt: #121520;
+	--color-shadow-ink: #3b82f6;
+	color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		--color-paper: #12141c;
+		--color-sheet: #1b1e2b;
+		--color-ink: #f4f3ee;
+		--color-graphite: #cbd0df;
+		--color-muted: #9aa2ba;
+		--color-pop: #ff3b6e;
+		--color-comic: #ffe14d;
+		--color-cobalt: #60a5fa;
+		--color-panel-cobalt: #1d4ed8;
+		--color-mint: #4ade80;
+		--color-crimson: #f87171;
+		--color-notebook: #181b27;
+		--color-notebook-prompt: #121520;
+		--color-shadow-ink: #3b82f6;
+		color-scheme: dark;
+	}
 }
 
 @layer base {
@@ -72,15 +117,15 @@
 	}
 
 	.btn-primary {
-		@apply inline-flex cursor-pointer items-center justify-center gap-1.5 border-2 border-ink bg-pop px-4 py-1.5 font-display text-[13px] font-bold text-white no-underline shadow-comic-sm transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-ink hover:text-comic hover:no-underline hover:shadow-btn-pop active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-55;
+		@apply inline-flex cursor-pointer items-center justify-center gap-1.5 border-2 border-ink bg-pop px-4 py-1.5 font-display text-[13px] font-bold text-white no-underline shadow-comic-sm transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-comic hover:text-stamp hover:no-underline hover:shadow-btn-pop active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-55;
 	}
 
 	.btn-secondary {
-		@apply inline-flex cursor-pointer items-center justify-center gap-1.5 border-2 border-ink bg-sheet px-4 py-1.5 font-sans text-[13px] font-bold text-ink no-underline shadow-comic-sm transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-comic hover:text-ink hover:no-underline hover:shadow-comic-md active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-55;
+		@apply inline-flex cursor-pointer items-center justify-center gap-1.5 border-2 border-ink bg-sheet px-4 py-1.5 font-sans text-[13px] font-bold text-ink no-underline shadow-comic-sm transition-all hover:-translate-x-[1px] hover:-translate-y-[1px] hover:bg-comic hover:text-stamp hover:no-underline hover:shadow-comic-md active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-55;
 	}
 
 	.comic-tag {
-		@apply inline-flex items-center border-2 border-ink bg-comic px-2 py-0.5 font-display text-xs font-bold text-ink;
+		@apply inline-flex items-center border-2 border-ink bg-comic px-2 py-0.5 font-display text-xs font-bold text-stamp;
 	}
 
 	.comic-chip {
@@ -92,7 +137,7 @@
 	}
 
 	.spread-tab.is-active {
-		@apply border-ink bg-comic text-ink shadow-comic-xs;
+		@apply border-ink bg-comic text-stamp shadow-comic-xs;
 	}
 
 	.notebook-panel {
@@ -158,9 +203,9 @@
 }
 
 .shell-toggle-btn.is-active {
-	background-color: var(--color-ink);
+	background-color: var(--color-comic);
 	border-color: var(--color-ink);
-	color: var(--color-comic);
+	color: var(--color-stamp);
 	box-shadow: none;
 	transform: translate(1px, 1px);
 }

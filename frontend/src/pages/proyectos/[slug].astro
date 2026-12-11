@@ -35,6 +35,20 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 		/>
 		<meta name="description" content={`${project.title} — ${project.summary}`} />
 		<title>{project.title} · {PROFILE.name}</title>
+		<script is:inline>
+			(() => {
+				try {
+					const saved = localStorage.getItem('portfolio-theme');
+					const theme =
+						saved === 'light' || saved === 'dark'
+							? saved
+							: window.matchMedia('(prefers-color-scheme: dark)').matches
+								? 'dark'
+								: 'light';
+					document.documentElement.dataset.theme = theme;
+				} catch {}
+			})();
+		</script>
 	</head>
 	<body>
 		<div class="comic-halftone flex min-h-dvh w-full flex-col bg-paper">
@@ -45,7 +59,7 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 					<a href="/#proyectos" class="btn-secondary px-3 py-1 text-xs">
 						← Volver a proyectos
 					</a>
-					<span class="border-2 border-ink bg-comic px-2.5 py-0.5 font-display text-xs font-extrabold text-ink shadow-comic-xs">
+					<span class="border-2 border-ink bg-comic px-2.5 py-0.5 font-display text-xs font-extrabold text-stamp shadow-comic-xs">
 						ARTÍCULO · {project.slug.toUpperCase()}
 					</span>
 				</div>
@@ -85,7 +99,7 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 									href={project.liveUrl}
 									target="_blank"
 									rel="noopener noreferrer"
-									class="btn-secondary bg-comic"
+									class="btn-secondary bg-comic text-stamp"
 								>
 									Abrir demo en vivo
 								</a>
@@ -132,7 +146,7 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 								<aside class="flex flex-col gap-5">
 									<div class="comic-panel overflow-hidden shadow-comic-yellow">
 										<div class="border-b-2 border-ink bg-comic px-4 py-2">
-											<h2 class="m-0 font-display text-xs font-extrabold tracking-wide text-ink uppercase">
+											<h2 class="m-0 font-display text-xs font-extrabold tracking-wide text-stamp uppercase">
 												Stack utilizado
 											</h2>
 										</div>
@@ -145,7 +159,7 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 
 									{project.detail.authors && project.detail.authors.length > 0 && (
 										<div class="comic-panel overflow-hidden shadow-comic-cobalt">
-											<div class="border-b-2 border-ink bg-cobalt px-4 py-2 text-white">
+											<div class="border-b-2 border-ink bg-panel-cobalt px-4 py-2 text-white">
 												<h2 class="m-0 font-display text-xs font-extrabold tracking-wide uppercase">
 													Autores
 												</h2>

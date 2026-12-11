@@ -5,6 +5,7 @@ const TICKER_MESSAGES = [
 	'tip: open github | open linkedin',
 	'tip: open projects portafolio — abre el repo',
 	'tip: open projects mariobros-uns --web — abre la ficha',
+	'tip: mode dark | light | system — cambia el tema',
 	'tip: clear — limpia la consola'
 ] as const;
 

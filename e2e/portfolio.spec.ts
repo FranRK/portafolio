@@ -94,6 +94,15 @@ test.describe('Portfolio Terminal E2E', () => {
     await page.locator('#open-terminal-hero-btn').click();
     await expect(page.locator('#terminal-panel')).toBeHidden();
 
+    // Toggle night mode from TopBar button (positioned right after Consola)
+    await expect(page.locator('#toggle-terminal-btn + #toggle-theme-btn')).toBeVisible();
+    await page.locator('#toggle-theme-btn').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('#toggle-theme-btn')).toHaveText('Modo día');
+    await page.locator('#toggle-theme-btn').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('#toggle-theme-btn')).toHaveText('Modo noche');
+
     // Open optional terminal drawer via topbar toggle button
     await page.locator('#toggle-terminal-btn').click();
     await expect(page.locator('#terminal-panel')).toBeVisible();
@@ -161,6 +170,26 @@ test.describe('Portfolio Terminal E2E', () => {
       'abriendo https://github.com/FranRK/portafolio'
     );
     await projectPopup.close();
+
+    // Run mode command in console (dark / light / system auto-detection)
+    await commandInput.fill('mode dark');
+    await expect(page.locator('#command-highlight .text-mint')).toHaveText('mode');
+    await commandInput.press('Enter');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('#terminal-output')).toContainText('modo nocturno activado');
+
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await commandInput.fill('mode light');
+    await commandInput.press('Enter');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+    await commandInput.fill('mode system');
+    await commandInput.press('Enter');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('#terminal-output')).toContainText('tema automático según sistema (dark)');
+
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
     // Run clear command
     await commandInput.fill('clear');

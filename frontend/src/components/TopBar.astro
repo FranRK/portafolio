@@ -18,7 +18,7 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 				data-spread-tab="sobre-mi"
 				class="inline-flex items-center gap-2 font-display text-sm font-extrabold tracking-tight text-ink hover:no-underline"
 			>
-				<span class="border-2 border-ink bg-comic px-1.5 py-0.5 text-xs font-extrabold text-ink shadow-comic-xs">
+				<span class="border-2 border-ink bg-comic px-1.5 py-0.5 text-xs font-extrabold text-stamp shadow-comic-xs">
 					N.º 05
 				</span>
 				<span>REVISTA {PROFILE.shortHandle.toUpperCase()}</span>
@@ -88,6 +88,15 @@ const { activeSection = 'sobre-mi' } = Astro.props;
 				title="Abrir o cerrar consola Dev (Ctrl + .)"
 			>
 				Consola
+			</button>
+			<button
+				type="button"
+				id="toggle-theme-btn"
+				class="btn-secondary px-2.5 py-1 text-xs"
+				aria-pressed="false"
+				title="Cambiar entre modo claro y modo noche"
+			>
+				Modo noche
 			</button>
 			<div
 				class="inline-flex items-center gap-1.5 border-2 border-ink bg-paper px-2 py-0.5 text-xs text-graphite"

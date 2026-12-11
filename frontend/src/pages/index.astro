@@ -34,6 +34,20 @@ import '../styles/portfolio.css';
 			content={`${PROFILE.role}. Portafolio tipo revista interactiva con proyectos, stack técnico y contacto.`}
 		/>
 		<title>{PROFILE.name} — Portafolio</title>
+		<script is:inline>
+			(() => {
+				try {
+					const saved = localStorage.getItem('portfolio-theme');
+					const theme =
+						saved === 'light' || saved === 'dark'
+							? saved
+							: window.matchMedia('(prefers-color-scheme: dark)').matches
+								? 'dark'
+								: 'light';
+					document.documentElement.dataset.theme = theme;
+				} catch {}
+			})();
+		</script>
 	</head>
 	<body>
 		<div class="comic-halftone flex min-h-dvh w-full flex-col justify-between bg-paper">

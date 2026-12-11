@@ -3,6 +3,7 @@ import { PROJECTS, type Project } from '../data/projects';
 import { type GithubRepo, fetchGithubRepos } from './api';
 import { attachContactHandler } from './contactForm';
 import { appendLine, createSafeLink } from './dom';
+import { getThemeState, setThemePreference, type ThemePreference } from './theme';
 import { createTypewriter, type TypeSegment } from './typewriter';
 
 const AVAILABLE_COMMANDS = [
@@ -12,11 +13,12 @@ const AVAILABLE_COMMANDS = [
 	'open',
 	'stack',
 	'contact',
+	'mode',
 	'clear',
 	'help'
 ] as const;
 
-const VALID_COMMANDS = new Set<string>([...AVAILABLE_COMMANDS, 'about']);
+const VALID_COMMANDS = new Set<string>([...AVAILABLE_COMMANDS, 'about', 'theme']);
 
 interface HelpCommandSpec {
 	keywords: readonly string[];
@@ -39,6 +41,7 @@ const HELP_SPECS: readonly HelpCommandSpec[] = [
 	},
 	{ keywords: ['stack'], description: 'muestra stack técnico' },
 	{ keywords: ['contact'], description: 'despliega formulario de contacto' },
+	{ keywords: ['mode'], args: '<light|dark|system>', description: 'cambia entre modo claro y noche' },
 	{ keywords: ['clear'], description: 'limpia la consola' }
 ];
 
@@ -329,7 +332,7 @@ export function initTerminal(): TerminalController {
 				lang.textContent = repo.language ?? '-';
 
 				const stars = document.createElement('span');
-				stars.className = 'border border-ink bg-comic px-1 text-[11px] font-bold text-ink';
+				stars.className = 'border border-ink bg-comic px-1 text-[11px] font-bold text-stamp';
 				stars.textContent = `★${repo.stargazers_count}`;
 
 				const desc = document.createElement('span');
@@ -474,6 +477,49 @@ export function initTerminal(): TerminalController {
 		);
 	}
 
+	async function handleMode(container: HTMLElement, args: string[]): Promise<void> {
+		const raw = args[0]?.toLowerCase() ?? '';
+		if (!raw) {
+			const { preference, resolved } = getThemeState();
+			const source = preference === 'system' ? 'sistema' : 'manual';
+			await typewriter.typeLines(container, [
+				{
+					text: `tema actual: ${resolved} (${source})`,
+					className: 'font-semibold text-mint'
+				},
+				{ text: 'uso: mode <light|dark|system>', className: 'text-muted' }
+			]);
+			return;
+		}
+
+		let nextPref: ThemePreference | null = null;
+		if (raw === 'light' || raw === 'claro' || raw === 'dia' || raw === 'día') {
+			nextPref = 'light';
+		} else if (raw === 'dark' || raw === 'oscuro' || raw === 'noche') {
+			nextPref = 'dark';
+		} else if (raw === 'system' || raw === 'auto' || raw === 'sistema') {
+			nextPref = 'system';
+		}
+
+		if (!nextPref) {
+			await typewriter.typeLine(
+				container,
+				`modo inválido: "${raw}" — uso: mode <light|dark|system>`,
+				'font-semibold text-crimson'
+			);
+			return;
+		}
+
+		const resolved = setThemePreference(nextPref);
+		const msg =
+			nextPref === 'system'
+				? `tema automático según sistema (${resolved})`
+				: nextPref === 'dark'
+					? 'modo nocturno activado (dark)'
+					: 'modo claro activado (light)';
+		await typewriter.typeLine(container, msg, 'font-semibold text-mint');
+	}
+
 	function renderContact(container: HTMLElement): void {
 		const form = document.createElement('form');
 		form.className = 'contact-form mt-1 flex max-w-[540px] flex-col gap-2.5 py-2';
@@ -581,6 +627,10 @@ export function initTerminal(): TerminalController {
 				break;
 			case 'contact':
 				renderContact(body);
+				break;
+			case 'mode':
+			case 'theme':
+				await handleMode(body, args);
 				break;
 			case 'help':
 				await renderHelp(body);

@@ -2,6 +2,7 @@ import { attachContactHandler } from './contactForm';
 import { initMagazineSpreads } from './magazine';
 import { refreshHealth } from './showcase';
 import { initTerminal } from './terminal';
+import { initTheme } from './theme';
 import { initCommandTicker } from './ticker';
 
 function initWipModal(): { isOpen: () => boolean; close: () => void } {
@@ -28,6 +29,7 @@ function initWipModal(): { isOpen: () => boolean; close: () => void } {
 }
 
 export function initPortfolio(): void {
+	initTheme();
 	const wip = initWipModal();
 	const terminal = initTerminal();
 	initMagazineSpreads();
