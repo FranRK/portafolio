@@ -9,12 +9,18 @@ export interface ProjectScreenshot {
 	caption: string;
 }
 
+export interface ProjectRepoLink {
+	label: string;
+	url: string;
+}
+
 export interface ProjectDetail {
 	overview: string[];
 	highlights: string[];
 	architecture?: string;
 	authors?: ProjectAuthor[];
 	screenshots?: ProjectScreenshot[];
+	relatedRepos?: ProjectRepoLink[];
 }
 
 export interface Project {
@@ -175,16 +181,69 @@ export const PROJECTS: Project[] = [
 		}
 	},
 	{
-		slug: 'proyecto-web-uns',
-		title: 'Proyecto Web en Grupo',
+		slug: 'repairdash',
+		title: 'RepairDash · Feedback App',
 		summary:
-			'Aplicación web desarrollada en equipo durante la cursada en la UNS, combinando frontend interactivo, integración de servicios y flujo colaborativo con Git.',
-		category: 'Desarrollo Web · UNS',
+			'Microservicio de reputación, reviews mutuas y resolución de disputas para el ecosistema RepairDash (IAW 2026), integrado con Control Plane y Analytics Dashboard.',
+		category: 'Ingeniería Web · UNS',
 		year: '2026',
-		role: 'Desarrollo web en grupo',
-		stack: ['Web Full-Stack', 'HTML/CSS/JS', 'Trabajo colaborativo'],
-		featured: false,
-		hasDetailPage: false
+		role: 'Equipo RepairDash',
+		stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Clerk', 'Cloudinary'],
+		featured: true,
+		hasDetailPage: true,
+		repoUrl: 'https://github.com/IAW-2026/proyecto-a-feedback-repairdash',
+		liveUrl: 'https://proyecto-a-feedback-repairdash.vercel.app/bienvenida',
+		detail: {
+			overview: [
+				'Proyecto de Ingeniería de Aplicaciones Web (IAW 2026, UNS) estructurado en tres etapas: planificación de arquitectura y contratos OpenAPI (Etapa 1), desarrollo individual de microservicios web en Next.js 16 + PostgreSQL/Prisma + Clerk y posterior integración colaborativa en Etapa 3.',
+				'Feedback App centraliza las reviews mutuas entre clientes y técnicos, bloqueo por reseñas pendientes, creación de reportes de disputa con evidencia multimedia en Cloudinary y resolución administrativa, conectándose además con los paneles compartidos Control Plane y Analytics Dashboard (Recharts) del ecosistema RepairDash.'
+			],
+			highlights: [
+				'Reviews mutuas y sistema de reputación promedio con validación Zod y bloqueo ante reviews pendientes sin completar.',
+				'Gestión de reportes y disputas con adjuntos multi-imagen en Cloudinary y resolución administrativa mediante rol feedbackAdmin en Clerk.',
+				'Integración multi-servicio en Etapa 3 mediante APIs consolidadas para el Control Plane y el Analytics Dashboard con timeout, retries y circuit breaker.'
+			],
+			architecture:
+				'Etapa 1 (Contratos OpenAPI) → Feedback App (Next.js 16 + React 19 + Prisma/PostgreSQL + Clerk + Cloudinary) ↔ Microservicios RepairDash (Driver, Rider, Payments, Promotions) → Control Plane & Analytics Dashboard (Etapa 3) desplegados en Vercel.',
+			authors: [
+				{ name: 'Francisco Valentín Recalde' },
+				{ name: 'Manuel Tejada Paronetto' },
+				{ name: 'Luca David Fueyo' },
+				{ name: 'David Felder' },
+				{ name: 'Valentina Payarola' }
+			],
+			relatedRepos: [
+				{
+					label: 'Etapa 1 · Documentación y contratos',
+					url: 'https://github.com/IAW-2026/proyecto-a-etapa-1-repairdash'
+				},
+				{
+					label: 'Etapa 3 · Control Plane',
+					url: 'https://github.com/IAW-2026/etapa-3-control-plane-repairdash'
+				},
+				{
+					label: 'Etapa 3 · Analytics Dashboard',
+					url: 'https://github.com/IAW-2026/etapa-3-analytics-dashboard-repairdash'
+				}
+			],
+			screenshots: [
+				{
+					src: '/images/projects/repairdash/bienvenida.png',
+					alt: 'Pantalla de bienvenida de RepairDash Feedback App con acceso Rider y Driver mediante Clerk',
+					caption: 'Bienvenida · Acceso Rider / Driver e inicio de sesión con Clerk'
+				},
+				{
+					src: '/images/projects/repairdash/inicio.png',
+					alt: 'Panel principal autenticado de Feedback App mostrando valoración promedio, reviews pendientes y reportes',
+					caption: 'Inicio · Resumen de valoración promedio, pendientes y disputas'
+				},
+				{
+					src: '/images/projects/repairdash/detalle.png',
+					alt: 'Vista Mis Reportes de RepairDash con seguimiento de reportes enviados y recibidos',
+					caption: 'Reportes · Seguimiento de disputas enviadas, recibidas y resolución'
+				}
+			]
+		}
 	},
 	{
 		slug: 'cleanust',

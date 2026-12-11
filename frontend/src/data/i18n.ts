@@ -80,6 +80,7 @@ export const STATIC_TRANSLATIONS: Record<Language, Record<string, string>> = {
 		'detail.architecture': 'Arquitectura',
 		'detail.stack': 'Stack utilizado',
 		'detail.authors': 'Autores',
+		'detail.ecosystemRepos': 'Repos del ecosistema',
 		'detail.gallery': 'GALERÍA',
 		'detail.screenshots': 'Capturas del proyecto',
 		'detail.backZine': '← Volver a la revista',
@@ -143,11 +144,29 @@ export const STATIC_TRANSLATIONS: Record<Language, Record<string, string>> = {
 		'project.ecoahorro.shot.1': 'Producto · Comparativa entre supermercados e historial de precios',
 		'project.ecoahorro.shot.2': 'Sucursales · Mapa interactivo Leaflet de tiendas en Bahía Blanca',
 
-		'project.proyecto-web-uns.title': 'Proyecto Web en Grupo',
-		'project.proyecto-web-uns.category': 'Desarrollo Web · UNS',
-		'project.proyecto-web-uns.role': 'Desarrollo web en grupo',
-		'project.proyecto-web-uns.summary':
-			'Aplicación web desarrollada en equipo durante la cursada en la UNS, combinando frontend interactivo, integración de servicios y flujo colaborativo con Git.',
+		'project.repairdash.title': 'RepairDash · Feedback App',
+		'project.repairdash.category': 'Ingeniería Web · UNS',
+		'project.repairdash.role': 'Equipo RepairDash',
+		'project.repairdash.summary':
+			'Microservicio de reputación, reviews mutuas y resolución de disputas para el ecosistema RepairDash (IAW 2026), integrado con Control Plane y Analytics Dashboard.',
+		'project.repairdash.overview.0':
+			'Proyecto de Ingeniería de Aplicaciones Web (IAW 2026, UNS) estructurado en tres etapas: planificación de arquitectura y contratos OpenAPI (Etapa 1), desarrollo individual de microservicios web en Next.js 16 + PostgreSQL/Prisma + Clerk y posterior integración colaborativa en Etapa 3.',
+		'project.repairdash.overview.1':
+			'Feedback App centraliza las reviews mutuas entre clientes y técnicos, bloqueo por reseñas pendientes, creación de reportes de disputa con evidencia multimedia en Cloudinary y resolución administrativa, conectándose además con los paneles compartidos Control Plane y Analytics Dashboard (Recharts) del ecosistema RepairDash.',
+		'project.repairdash.highlight.0':
+			'Reviews mutuas y sistema de reputación promedio con validación Zod y bloqueo ante reviews pendientes sin completar.',
+		'project.repairdash.highlight.1':
+			'Gestión de reportes y disputas con adjuntos multi-imagen en Cloudinary y resolución administrativa mediante rol feedbackAdmin en Clerk.',
+		'project.repairdash.highlight.2':
+			'Integración multi-servicio en Etapa 3 mediante APIs consolidadas para el Control Plane y el Analytics Dashboard con timeout, retries y circuit breaker.',
+		'project.repairdash.architecture':
+			'Etapa 1 (Contratos OpenAPI) → Feedback App (Next.js 16 + React 19 + Prisma/PostgreSQL + Clerk + Cloudinary) ↔ Microservicios RepairDash (Driver, Rider, Payments, Promotions) → Control Plane & Analytics Dashboard (Etapa 3) desplegados en Vercel.',
+		'project.repairdash.repo.0': 'Etapa 1 · Documentación y contratos',
+		'project.repairdash.repo.1': 'Etapa 3 · Control Plane',
+		'project.repairdash.repo.2': 'Etapa 3 · Analytics Dashboard',
+		'project.repairdash.shot.0': 'Bienvenida · Acceso Rider / Driver e inicio de sesión con Clerk',
+		'project.repairdash.shot.1': 'Inicio · Resumen de valoración promedio, pendientes y disputas',
+		'project.repairdash.shot.2': 'Reportes · Seguimiento de disputas enviadas, recibidas y resolución',
 
 		'project.cleanust.role': 'Autor',
 		'project.cleanust.summary':
@@ -236,6 +255,7 @@ export const STATIC_TRANSLATIONS: Record<Language, Record<string, string>> = {
 		'detail.architecture': 'Architecture',
 		'detail.stack': 'Tech stack',
 		'detail.authors': 'Authors',
+		'detail.ecosystemRepos': 'Ecosystem repos',
 		'detail.gallery': 'GALLERY',
 		'detail.screenshots': 'Project screenshots',
 		'detail.backZine': '← Back to zine',
@@ -299,11 +319,29 @@ export const STATIC_TRANSLATIONS: Record<Language, Record<string, string>> = {
 		'project.ecoahorro.shot.1': 'Product · Supermarket price comparison and historical chart',
 		'project.ecoahorro.shot.2': 'Stores · Interactive Leaflet map of Bahía Blanca branches',
 
-		'project.proyecto-web-uns.title': 'Team Web Project',
-		'project.proyecto-web-uns.category': 'Web Dev · UNS',
-		'project.proyecto-web-uns.role': 'Team web development',
-		'project.proyecto-web-uns.summary':
-			'Web application built collaboratively during coursework at UNS, combining interactive frontend views, service integration and Git team workflows.',
+		'project.repairdash.title': 'RepairDash · Feedback App',
+		'project.repairdash.category': 'Web Engineering · UNS',
+		'project.repairdash.role': 'RepairDash Team',
+		'project.repairdash.summary':
+			'Mutual reviews, reputation and dispute resolution microservice for the RepairDash ecosystem (IAW 2026), integrated with Control Plane and Analytics Dashboard.',
+		'project.repairdash.overview.0':
+			'Web Applications Engineering (IAW 2026, UNS) three-stage project: architecture planning and OpenAPI contracts (Stage 1), individual Next.js 16 + PostgreSQL/Prisma + Clerk microservices (Stage 2), and multi-service integration in Stage 3.',
+		'project.repairdash.overview.1':
+			'Feedback App centralises mutual reviews between riders and drivers, blocking pending reviews, dispute reports with multi-image Cloudinary evidence and admin resolution, while feeding the shared Control Plane and Recharts Analytics Dashboard across RepairDash.',
+		'project.repairdash.highlight.0':
+			'Mutual reviews and average reputation scoring with Zod validation and enforcement for pending incomplete reviews.',
+		'project.repairdash.highlight.1':
+			'Dispute reporting with multi-image evidence stored in Cloudinary and admin resolution via the feedbackAdmin Clerk role.',
+		'project.repairdash.highlight.2':
+			'Stage 3 cross-service API integration powering the shared Control Plane and Analytics Dashboard with timeouts, retries and circuit breakers.',
+		'project.repairdash.architecture':
+			'Stage 1 (OpenAPI contracts) → Feedback App (Next.js 16 + React 19 + Prisma/PostgreSQL + Clerk + Cloudinary) ↔ RepairDash Microservices (Driver, Rider, Payments, Promotions) → Control Plane & Analytics Dashboard (Stage 3) on Vercel.',
+		'project.repairdash.repo.0': 'Stage 1 · Architecture & API contracts',
+		'project.repairdash.repo.1': 'Stage 3 · Control Plane',
+		'project.repairdash.repo.2': 'Stage 3 · Analytics Dashboard',
+		'project.repairdash.shot.0': 'Welcome · Rider / Driver access and Clerk authentication',
+		'project.repairdash.shot.1': 'Home · Average rating overview, pending reviews and disputes',
+		'project.repairdash.shot.2': 'Reports · Tracking sent and received disputes and resolutions',
 
 		'project.cleanust.role': 'Author',
 		'project.cleanust.summary':

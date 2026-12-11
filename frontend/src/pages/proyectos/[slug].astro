@@ -182,6 +182,31 @@ const GALLERY_SHADOWS = ['shadow-comic-pop', 'shadow-comic-yellow', 'shadow-comi
 											</ul>
 										</div>
 									)}
+
+									{project.detail.relatedRepos && project.detail.relatedRepos.length > 0 && (
+										<div class="comic-panel overflow-hidden shadow-comic-pop">
+											<div class="border-b-2 border-ink bg-panel-pop px-4 py-2 text-on-panel">
+												<h2 class="m-0 font-display text-xs font-extrabold tracking-wide uppercase" data-i18n="detail.ecosystemRepos">
+													Repos del ecosistema
+												</h2>
+											</div>
+											<ul class="m-0 flex list-none flex-col gap-2 p-4 text-[13px]">
+												{project.detail.relatedRepos.map((repo, idx) => (
+													<li>
+														<a
+															href={repo.url}
+															target="_blank"
+															rel="noopener noreferrer"
+															class="inline-flex items-center gap-1.5 font-semibold text-cobalt hover:text-pop"
+															data-i18n={`project.${project.slug}.repo.${idx}`}
+														>
+															{repo.label}
+														</a>
+													</li>
+												))}
+											</ul>
+										</div>
+									)}
 								</aside>
 							</div>
 
