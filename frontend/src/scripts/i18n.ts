@@ -1,7 +1,18 @@
 import { type Language, STATIC_TRANSLATIONS } from '../data/i18n';
 
 const LANG_STORAGE_KEY = 'portfolio-lang';
+const LANG_TRANSITION_MS = 380;
 const listeners = new Set<(lang: Language) => void>();
+
+type ViewTransitionDocument = Document & {
+	startViewTransition?: (updateCallback: () => void) => {
+		ready: Promise<void>;
+		finished: Promise<void>;
+	};
+};
+
+let fallbackLangTimer: number | null = null;
+let btnFlipTimer: number | null = null;
 
 export function getLanguage(): Language {
 	if (typeof document !== 'undefined') {
@@ -46,6 +57,21 @@ function syncLangButton(lang: Language): void {
 	);
 }
 
+function triggerButtonFlip(): void {
+	const btn = document.getElementById('toggle-lang-btn');
+	if (!btn) return;
+	if (btnFlipTimer !== null) {
+		window.clearTimeout(btnFlipTimer);
+	}
+	btn.classList.remove('is-lang-flipping');
+	void btn.offsetWidth;
+	btn.classList.add('is-lang-flipping');
+	btnFlipTimer = window.setTimeout(() => {
+		btn.classList.remove('is-lang-flipping');
+		btnFlipTimer = null;
+	}, LANG_TRANSITION_MS);
+}
+
 export function applyTranslations(lang: Language): void {
 	const dict = STATIC_TRANSLATIONS[lang];
 
@@ -81,15 +107,81 @@ export function applyTranslations(lang: Language): void {
 }
 
 export function setLanguage(lang: Language): void {
+	const prevLang = getLanguage();
+	const reducedMotion =
+		typeof window.matchMedia === 'function' &&
+		window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 	try {
 		window.localStorage.setItem(LANG_STORAGE_KEY, lang);
 	} catch {
 		// Ignore storage write errors
 	}
-	applyTranslations(lang);
-	for (const cb of listeners) {
-		cb(lang);
+
+	const applyAll = () => {
+		applyTranslations(lang);
+		for (const cb of listeners) {
+			cb(lang);
+		}
+	};
+
+	if (prevLang === lang || reducedMotion) {
+		applyAll();
+		return;
 	}
+
+	triggerButtonFlip();
+
+	const vtDoc = document as ViewTransitionDocument;
+	if (typeof vtDoc.startViewTransition === 'function') {
+		const goingEnglish = lang === 'en';
+		const transition = vtDoc.startViewTransition(applyAll);
+		transition.ready
+			.then(() => {
+				document.documentElement.animate(
+					{
+						clipPath: goingEnglish
+							? ['inset(0 100% 0 0)', 'inset(0 0% 0 0)']
+							: ['inset(0 0 0 100%)', 'inset(0 0 0 0%)'],
+						transform: goingEnglish
+							? ['translateX(-14px)', 'translateX(0px)']
+							: ['translateX(14px)', 'translateX(0px)']
+					},
+					{
+						duration: LANG_TRANSITION_MS,
+						easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+						pseudoElement: '::view-transition-new(root)'
+					}
+				);
+				document.documentElement.animate(
+					{
+						opacity: [1, 0.45],
+						transform: goingEnglish
+							? ['translateX(0px)', 'translateX(10px)']
+							: ['translateX(0px)', 'translateX(-10px)']
+					},
+					{
+						duration: LANG_TRANSITION_MS,
+						easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+						pseudoElement: '::view-transition-old(root)'
+					}
+				);
+			})
+			.catch(() => {
+				// Ignore skipped/aborted transitions on rapid clicks
+			});
+		return;
+	}
+
+	if (fallbackLangTimer !== null) {
+		window.clearTimeout(fallbackLangTimer);
+	}
+	document.documentElement.classList.add('lang-transitioning');
+	applyAll();
+	fallbackLangTimer = window.setTimeout(() => {
+		document.documentElement.classList.remove('lang-transitioning');
+		fallbackLangTimer = null;
+	}, LANG_TRANSITION_MS);
 }
 
 export function onLanguageChange(callback: (lang: Language) => void): () => void {

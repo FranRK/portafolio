@@ -671,6 +671,40 @@ html.theme-transitioning * {
 		box-shadow 0.32s ease !important;
 }
 
+/* Language switch horizontal flip & fallback sweep */
+#toggle-lang-btn.is-lang-flipping {
+	animation: lang-stamp-flip 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes lang-stamp-flip {
+	0% {
+		transform: perspective(400px) rotateX(0deg) scale(1);
+	}
+	45% {
+		transform: perspective(400px) rotateX(72deg) scale(0.94);
+	}
+	100% {
+		transform: perspective(400px) rotateX(0deg) scale(1);
+	}
+}
+
+html.lang-transitioning main,
+html.lang-transitioning header,
+html.lang-transitioning footer {
+	animation: lang-fallback-sweep 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lang-fallback-sweep {
+	0% {
+		opacity: 0.45;
+		transform: translateX(8px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
 .ticker-viewport {
 	overflow: hidden;
 }
@@ -692,7 +726,11 @@ html.theme-transitioning * {
 	.spread-section.is-flipping-in-forward,
 	.spread-section.is-flipping-in-backward,
 	.spread-section.is-staying-under-backward,
-	.comic-callout {
+	.comic-callout,
+	#toggle-lang-btn.is-lang-flipping,
+	html.lang-transitioning main,
+	html.lang-transitioning header,
+	html.lang-transitioning footer {
 		animation: none;
 	}
 
