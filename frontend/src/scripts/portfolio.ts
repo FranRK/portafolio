@@ -28,9 +28,58 @@ function initWipModal(): { isOpen: () => boolean; close: () => void } {
 	return { isOpen, close };
 }
 
+function initEditionEasterEgg(): { isOpen: () => boolean; close: () => void } {
+	const triggerBtn = document.getElementById('edition-number-btn') as HTMLButtonElement | null;
+	const callout = document.getElementById('edition-easter-egg');
+	let hideTimer: number | null = null;
+
+	function isOpen(): boolean {
+		return Boolean(callout && !callout.hidden);
+	}
+
+	function close(): void {
+		if (!callout) return;
+		if (hideTimer !== null) {
+			window.clearTimeout(hideTimer);
+			hideTimer = null;
+		}
+		callout.hidden = true;
+		triggerBtn?.setAttribute('aria-expanded', 'false');
+	}
+
+	function open(): void {
+		if (!callout) return;
+		if (hideTimer !== null) {
+			window.clearTimeout(hideTimer);
+		}
+		callout.hidden = false;
+		triggerBtn?.setAttribute('aria-expanded', 'true');
+		hideTimer = window.setTimeout(close, 3600);
+	}
+
+	triggerBtn?.addEventListener('click', (event: MouseEvent) => {
+		event.stopPropagation();
+		if (isOpen()) {
+			close();
+		} else {
+			open();
+		}
+	});
+
+	document.addEventListener('click', (event: MouseEvent) => {
+		if (!isOpen()) return;
+		const target = event.target as Node | null;
+		if (target && (callout?.contains(target) || triggerBtn?.contains(target))) return;
+		close();
+	});
+
+	return { isOpen, close };
+}
+
 export function initPortfolio(): void {
 	initTheme();
 	const wip = initWipModal();
+	const editionEgg = initEditionEasterEgg();
 	const terminal = initTerminal();
 	initMagazineSpreads();
 	initCommandTicker();
@@ -39,6 +88,8 @@ export function initPortfolio(): void {
 		if (event.key !== 'Escape') return;
 		if (wip.isOpen()) {
 			wip.close();
+		} else if (editionEgg.isOpen()) {
+			editionEgg.close();
 		} else if (terminal.isOpen()) {
 			terminal.close();
 		}

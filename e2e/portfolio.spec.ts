@@ -59,6 +59,15 @@ test.describe('Portfolio Terminal E2E', () => {
     await expect(page.locator('#proyectos')).toBeVisible();
     await expect(page.locator('#spread-counter')).toHaveText('Pliego 02 / 04');
 
+    // TopBar edition number N.º 17 triggers tiny easter egg without changing active spread
+    await expect(page.locator('#edition-number-btn')).toHaveText('N.º 17');
+    await page.locator('#edition-number-btn').click();
+    await expect(page.locator('#edition-easter-egg')).toBeVisible();
+    await expect(page.locator('#edition-easter-egg')).toContainText('17 · es mi número favorito');
+    await expect(page.locator('#proyectos')).toBeVisible();
+    await page.locator('#edition-number-btn').click();
+    await expect(page.locator('#edition-easter-egg')).toBeHidden();
+
     // Curated projects showcase renders selected projects
     await expect(page.locator('#projects-showcase .project-card')).toHaveCount(5);
     await expect(page.locator('#projects-showcase')).toContainText('EcoAhorro Bahía');
